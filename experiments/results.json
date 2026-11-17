@@ -1,0 +1,118 @@
+{
+  "host": "Darwin 23.6.0 arm64",
+  "orders_per_trial": 500,
+  "trials_per_mode": 3,
+  "steady_trials": {
+    "wal_only": [
+      {
+        "client_events": 1099,
+        "p50_us": 368.916,
+        "p99_us": 746.208,
+        "client_events_per_second": 2276.503,
+        "orders_matching_venue": 500
+      },
+      {
+        "client_events": 1105,
+        "p50_us": 797.0,
+        "p99_us": 1345.292,
+        "client_events_per_second": 1046.233,
+        "orders_matching_venue": 500
+      },
+      {
+        "client_events": 1102,
+        "p50_us": 931.334,
+        "p99_us": 1463.541,
+        "client_events_per_second": 936.145,
+        "orders_matching_venue": 500
+      }
+    ],
+    "sync": [
+      {
+        "client_events": 1099,
+        "p50_us": 820.5,
+        "p99_us": 1104.208,
+        "client_events_per_second": 1088.82,
+        "orders_matching_venue": 500
+      },
+      {
+        "client_events": 1105,
+        "p50_us": 1193.5,
+        "p99_us": 1676.917,
+        "client_events_per_second": 802.912,
+        "orders_matching_venue": 500
+      },
+      {
+        "client_events": 1102,
+        "p50_us": 1943.75,
+        "p99_us": 2512.416,
+        "client_events_per_second": 507.263,
+        "orders_matching_venue": 500
+      }
+    ],
+    "async": [
+      {
+        "client_events": 1099,
+        "p50_us": 552.5,
+        "p99_us": 1171.458,
+        "client_events_per_second": 1375.949,
+        "orders_matching_venue": 500
+      },
+      {
+        "client_events": 1105,
+        "p50_us": 712.417,
+        "p99_us": 1363.5,
+        "client_events_per_second": 1227.287,
+        "orders_matching_venue": 500
+      },
+      {
+        "client_events": 1102,
+        "p50_us": 862.041,
+        "p99_us": 1622.208,
+        "client_events_per_second": 985.158,
+        "orders_matching_venue": 500
+      }
+    ]
+  },
+  "steady_medians": {
+    "wal_only": {
+      "p50_us": 797.0,
+      "p99_us": 1345.292,
+      "client_events_per_second": 1046.233
+    },
+    "sync": {
+      "p50_us": 1193.5,
+      "p99_us": 1676.917,
+      "client_events_per_second": 802.912
+    },
+    "async": {
+      "p50_us": 712.417,
+      "p99_us": 1363.5,
+      "client_events_per_second": 1227.287
+    }
+  },
+  "change_from_wal_only_percent": {
+    "sync": {
+      "p50_us": 49.75,
+      "p99_us": 24.65,
+      "client_events_per_second": -23.26
+    },
+    "async": {
+      "p50_us": -10.61,
+      "p99_us": 1.35,
+      "client_events_per_second": 17.31
+    }
+  },
+  "fault_trials": {
+    "wal_restart_ms": 6.424,
+    "sync": {
+      "recovery_ms": 4.134,
+      "acknowledged_orders_absent_before_retry": 0,
+      "rejoined_orders_matching_venue": 3
+    },
+    "async": {
+      "recovery_ms": 3.997,
+      "acknowledged_orders_absent_before_retry": 1,
+      "rejoined_orders_matching_venue": 3
+    }
+  }
+}

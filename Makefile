@@ -1,0 +1,19 @@
+CXXFLAGS ?= -O2
+CPPFLAGS += -Isrc
+CXXFLAGS += -std=c++20 -Wall -Wextra -Wpedantic -pthread
+
+.PHONY: all test benchmark
+all: build/oms
+
+SOURCES := src/main.cpp src/orders.cpp src/services.cpp src/storage.cpp src/tcp.cpp
+HEADERS := $(wildcard src/*.hpp)
+
+build/oms: $(SOURCES) $(HEADERS)
+	mkdir -p build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SOURCES) $(LDFLAGS) -o $@
+
+test: build/oms
+	python3 experiments/evaluate.py test --binary build/oms
+
+benchmark: build/oms
+	python3 experiments/evaluate.py benchmark --binary build/oms $(BENCHMARK_ARGS)
