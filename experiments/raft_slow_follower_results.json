@@ -1,0 +1,42 @@
+{
+  "before": {
+    "host": "Darwin 23.6.0 arm64",
+    "orders_per_trial": 25,
+    "trials": [
+      {
+        "p50_ms": 185.252,
+        "p99_ms": 187.904
+      },
+      {
+        "p50_ms": 185.021,
+        "p99_ms": 193.595
+      },
+      {
+        "p50_ms": 185.585,
+        "p99_ms": 187.286
+      }
+    ],
+    "median_p50_ms": 185.252,
+    "median_p99_ms": 187.904
+  },
+  "after": {
+    "host": "Darwin 23.6.0 arm64",
+    "orders_per_trial": 25,
+    "trials": [
+      {
+        "p50_ms": 1.635,
+        "p99_ms": 2.734
+      },
+      {
+        "p50_ms": 1.724,
+        "p99_ms": 3.026
+      },
+      {
+        "p50_ms": 1.723,
+        "p99_ms": 2.25
+      }
+    ],
+    "median_p50_ms": 1.723,
+    "median_p99_ms": 2.734
+  }
+}

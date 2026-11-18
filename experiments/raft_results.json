@@ -1,0 +1,429 @@
+{
+  "host": "Darwin 23.6.0 arm64",
+  "orders_per_trial": 250,
+  "trials_per_mode": 4,
+  "steady_trials": {
+    "wal_only": [
+      {
+        "client_events": 545,
+        "p50_us": 226.958,
+        "p99_us": 2531.833,
+        "client_events_per_second": 2769.729,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 554,
+        "p50_us": 457.292,
+        "p99_us": 737.417,
+        "client_events_per_second": 1568.576,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 547,
+        "p50_us": 562.791,
+        "p99_us": 895.416,
+        "client_events_per_second": 1595.815,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 551,
+        "p50_us": 695.209,
+        "p99_us": 1143.209,
+        "client_events_per_second": 1274.284,
+        "orders_matching_venue": 250
+      }
+    ],
+    "sync": [
+      {
+        "client_events": 545,
+        "p50_us": 454.083,
+        "p99_us": 643.042,
+        "client_events_per_second": 2223.423,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 554,
+        "p50_us": 666.458,
+        "p99_us": 918.292,
+        "client_events_per_second": 1223.55,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 547,
+        "p50_us": 1138.292,
+        "p99_us": 1570.5,
+        "client_events_per_second": 827.32,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 551,
+        "p50_us": 1366.375,
+        "p99_us": 1841.125,
+        "client_events_per_second": 703.694,
+        "orders_matching_venue": 250
+      }
+    ],
+    "async": [
+      {
+        "client_events": 545,
+        "p50_us": 284.125,
+        "p99_us": 532.291,
+        "client_events_per_second": 3145.727,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 554,
+        "p50_us": 395.042,
+        "p99_us": 695.208,
+        "client_events_per_second": 2274.566,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 547,
+        "p50_us": 484.542,
+        "p99_us": 858.708,
+        "client_events_per_second": 1828.95,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 551,
+        "p50_us": 741.25,
+        "p99_us": 1434.75,
+        "client_events_per_second": 1089.196,
+        "orders_matching_venue": 250
+      }
+    ],
+    "raft": [
+      {
+        "client_events": 545,
+        "p50_us": 863.666,
+        "p99_us": 1741.5,
+        "client_events_per_second": 1141.323,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 554,
+        "p50_us": 1201.125,
+        "p99_us": 1738.875,
+        "client_events_per_second": 834.737,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 547,
+        "p50_us": 1484.375,
+        "p99_us": 2122.916,
+        "client_events_per_second": 670.154,
+        "orders_matching_venue": 250
+      },
+      {
+        "client_events": 551,
+        "p50_us": 1834.0,
+        "p99_us": 5839.667,
+        "client_events_per_second": 500.577,
+        "orders_matching_venue": 250
+      }
+    ]
+  },
+  "steady_medians": {
+    "wal_only": {
+      "p50_us": 510.042,
+      "p99_us": 1019.312,
+      "client_events_per_second": 1582.196
+    },
+    "sync": {
+      "p50_us": 902.375,
+      "p99_us": 1244.396,
+      "client_events_per_second": 1025.435
+    },
+    "async": {
+      "p50_us": 439.792,
+      "p99_us": 776.958,
+      "client_events_per_second": 2051.758
+    },
+    "raft": {
+      "p50_us": 1342.75,
+      "p99_us": 1932.208,
+      "client_events_per_second": 752.446
+    }
+  },
+  "change_from_wal_only_percent": {
+    "sync": {
+      "p50_us": 76.92,
+      "p99_us": 22.08,
+      "client_events_per_second": -35.19
+    },
+    "async": {
+      "p50_us": -13.77,
+      "p99_us": -23.78,
+      "client_events_per_second": 29.68
+    },
+    "raft": {
+      "p50_us": 163.26,
+      "p99_us": 89.56,
+      "client_events_per_second": -52.44
+    }
+  },
+  "fault_trials_per_mode": 12,
+  "fault_trials": {
+    "wal_only": [
+      {
+        "recovery_ms": 5.823
+      },
+      {
+        "recovery_ms": 14.01
+      },
+      {
+        "recovery_ms": 9.544
+      },
+      {
+        "recovery_ms": 10.134
+      },
+      {
+        "recovery_ms": 5.915
+      },
+      {
+        "recovery_ms": 11.402
+      },
+      {
+        "recovery_ms": 8.949
+      },
+      {
+        "recovery_ms": 9.999
+      },
+      {
+        "recovery_ms": 7.501
+      },
+      {
+        "recovery_ms": 10.521
+      },
+      {
+        "recovery_ms": 7.984
+      },
+      {
+        "recovery_ms": 6.236
+      }
+    ],
+    "sync": [
+      {
+        "recovery_ms": 3.357,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.509,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 6.967,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.306,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.242,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.314,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.288,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 4.191,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.385,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 6.75,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.434,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.421,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      }
+    ],
+    "async": [
+      {
+        "recovery_ms": 3.487,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.044,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.533,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.337,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.867,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.561,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.999,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.365,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.945,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 6.753,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 4.12,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 3.403,
+        "acknowledged_orders_absent_before_retry": 1,
+        "rejoined_orders_matching_venue": 3
+      }
+    ],
+    "raft": [
+      {
+        "recovery_ms": 356.412,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 858.566,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 384.679,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 355.097,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 375.973,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 428.33,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 444.328,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 386.625,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 358.268,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 439.799,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 498.232,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      },
+      {
+        "recovery_ms": 395.585,
+        "acknowledged_orders_absent_before_retry": 0,
+        "rejoined_orders_matching_venue": 3
+      }
+    ]
+  },
+  "fault_summary": {
+    "wal_only": {
+      "recovery_ms": {
+        "median": 9.247,
+        "min": 5.823,
+        "max": 14.01
+      }
+    },
+    "sync": {
+      "recovery_ms": {
+        "median": 3.403,
+        "min": 3.242,
+        "max": 6.967
+      },
+      "acknowledged_orders_absent_before_retry": 0,
+      "rejoined_orders_matching_venue": 36
+    },
+    "async": {
+      "recovery_ms": {
+        "median": 3.547,
+        "min": 3.044,
+        "max": 6.753
+      },
+      "acknowledged_orders_absent_before_retry": 12,
+      "rejoined_orders_matching_venue": 36
+    },
+    "raft": {
+      "recovery_ms": {
+        "median": 391.105,
+        "min": 355.097,
+        "max": 858.566
+      },
+      "acknowledged_orders_absent_before_retry": 0,
+      "rejoined_orders_matching_venue": 36
+    }
+  }
+}

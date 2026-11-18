@@ -1,0 +1,262 @@
+{
+  "host": "Darwin 23.6.0 arm64",
+  "orders_per_rate": 250,
+  "load_trials": [
+    {
+      "offered_orders_per_second": 100,
+      "completed_orders_per_second": 100.223,
+      "max_driver_queue": 1,
+      "outcomes": {
+        "SUCCESS": 250
+      },
+      "venue_orders": 250,
+      "latency_ms": {
+        "scheduled_to_reply": {
+          "p50": 4.344,
+          "p99": 13.124
+        },
+        "scheduler_lateness": {
+          "p50": 2.002,
+          "p99": 2.528
+        },
+        "driver_queue": {
+          "p50": 0.018,
+          "p99": 0.257
+        },
+        "transport_and_server_queue": {
+          "p50": 0.299,
+          "p99": 5.343
+        },
+        "server_processing": {
+          "p50": 2.147,
+          "p99": 3.6
+        },
+        "before_intent": {
+          "p50": 1.06,
+          "p99": 2.117
+        },
+        "durable_intent": {
+          "p50": 0.385,
+          "p99": 0.739
+        },
+        "venue_rpc": {
+          "p50": 0.198,
+          "p99": 0.415
+        },
+        "durable_report": {
+          "p50": 0.382,
+          "p99": 0.676
+        }
+      }
+    },
+    {
+      "offered_orders_per_second": 300,
+      "completed_orders_per_second": 299.875,
+      "max_driver_queue": 1,
+      "outcomes": {
+        "SUCCESS": 250
+      },
+      "venue_orders": 250,
+      "latency_ms": {
+        "scheduled_to_reply": {
+          "p50": 3.205,
+          "p99": 4.473
+        },
+        "scheduler_lateness": {
+          "p50": 0.669,
+          "p99": 0.816
+        },
+        "driver_queue": {
+          "p50": 0.014,
+          "p99": 0.224
+        },
+        "transport_and_server_queue": {
+          "p50": 0.278,
+          "p99": 0.821
+        },
+        "server_processing": {
+          "p50": 2.248,
+          "p99": 3.206
+        },
+        "before_intent": {
+          "p50": 1.117,
+          "p99": 1.77
+        },
+        "durable_intent": {
+          "p50": 0.419,
+          "p99": 0.73
+        },
+        "venue_rpc": {
+          "p50": 0.231,
+          "p99": 0.443
+        },
+        "durable_report": {
+          "p50": 0.441,
+          "p99": 0.748
+        }
+      }
+    },
+    {
+      "offered_orders_per_second": 700,
+      "completed_orders_per_second": 591.186,
+      "max_driver_queue": 10,
+      "outcomes": {
+        "SUCCESS": 250
+      },
+      "venue_orders": 250,
+      "latency_ms": {
+        "scheduled_to_reply": {
+          "p50": 37.329,
+          "p99": 66.771
+        },
+        "scheduler_lateness": {
+          "p50": 0.288,
+          "p99": 0.347
+        },
+        "driver_queue": {
+          "p50": 0.016,
+          "p99": 15.166
+        },
+        "transport_and_server_queue": {
+          "p50": 35.369,
+          "p99": 53.622
+        },
+        "server_processing": {
+          "p50": 1.634,
+          "p99": 3.216
+        },
+        "before_intent": {
+          "p50": 0.768,
+          "p99": 1.604
+        },
+        "durable_intent": {
+          "p50": 0.352,
+          "p99": 0.559
+        },
+        "venue_rpc": {
+          "p50": 0.158,
+          "p99": 0.31
+        },
+        "durable_report": {
+          "p50": 0.353,
+          "p99": 0.586
+        }
+      }
+    },
+    {
+      "offered_orders_per_second": 1400,
+      "completed_orders_per_second": 502.346,
+      "max_driver_queue": 132,
+      "outcomes": {
+        "SUCCESS": 250
+      },
+      "venue_orders": 250,
+      "latency_ms": {
+        "scheduled_to_reply": {
+          "p50": 165.986,
+          "p99": 317.495
+        },
+        "scheduler_lateness": {
+          "p50": 0.145,
+          "p99": 0.18
+        },
+        "driver_queue": {
+          "p50": 103.689,
+          "p99": 257.347
+        },
+        "transport_and_server_queue": {
+          "p50": 60.711,
+          "p99": 64.641
+        },
+        "server_processing": {
+          "p50": 1.945,
+          "p99": 2.921
+        },
+        "before_intent": {
+          "p50": 0.95,
+          "p99": 1.383
+        },
+        "durable_intent": {
+          "p50": 0.404,
+          "p99": 0.596
+        },
+        "venue_rpc": {
+          "p50": 0.191,
+          "p99": 0.348
+        },
+        "durable_report": {
+          "p50": 0.402,
+          "p99": 0.642
+        }
+      }
+    }
+  ],
+  "venue_recovery_trials": [
+    {
+      "crash_to_safe_ms": 9.26,
+      "venue_restored_to_safe_ms": 4.643
+    },
+    {
+      "crash_to_safe_ms": 6.316,
+      "venue_restored_to_safe_ms": 2.978
+    },
+    {
+      "crash_to_safe_ms": 8.21,
+      "venue_restored_to_safe_ms": 4.811
+    },
+    {
+      "crash_to_safe_ms": 6.915,
+      "venue_restored_to_safe_ms": 3.236
+    },
+    {
+      "crash_to_safe_ms": 7.58,
+      "venue_restored_to_safe_ms": 4.62
+    }
+  ],
+  "venue_recovery_summary": {
+    "crash_to_safe_ms": {
+      "median": 7.58,
+      "min": 6.316,
+      "max": 9.26
+    },
+    "venue_restored_to_safe_ms": {
+      "median": 4.62,
+      "min": 2.978,
+      "max": 4.811
+    }
+  },
+  "raft_venue_recovery_trials": [
+    {
+      "crash_to_election_ms": 503.667,
+      "crash_to_safe_ms": 506.552
+    },
+    {
+      "crash_to_election_ms": 514.775,
+      "crash_to_safe_ms": 518.867
+    },
+    {
+      "crash_to_election_ms": 482.522,
+      "crash_to_safe_ms": 486.475
+    },
+    {
+      "crash_to_election_ms": 510.051,
+      "crash_to_safe_ms": 514.944
+    },
+    {
+      "crash_to_election_ms": 508.772,
+      "crash_to_safe_ms": 512.674
+    }
+  ],
+  "raft_venue_recovery_summary": {
+    "crash_to_election_ms": {
+      "median": 508.772,
+      "min": 482.522,
+      "max": 514.775
+    },
+    "crash_to_safe_ms": {
+      "median": 512.674,
+      "min": 486.475,
+      "max": 518.867
+    }
+  }
+}

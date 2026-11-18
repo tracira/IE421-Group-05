@@ -6,6 +6,7 @@
 #include <atomic>
 #include <chrono>
 #include <iostream>
+#include <iterator>
 #include <memory>
 #include <thread>
 
@@ -45,14 +46,35 @@ std::vector<std::string> exchange_call(const Endpoint& endpoint, const std::stri
 
 class Exchange {
 public:
-    Exchange(const std::filesystem::path& path, uint64_t max_quantity)
-        : journal_(path), max_quantity_(max_quantity) {
+    Exchange(const std::filesystem::path& path, uint64_t max_quantity, std::string session)
+        : journal_(path), max_quantity_(max_quantity), session_(std::move(session)) {
         const auto size = journal_.size();
-        for (uint64_t first = 1; first <= size; first += 256) {
+        if (size == 0 && !session_.empty()) {
+            journal_.append("V," + session_);
+        } else if (size > 0) {
+            const auto header = journal_.read(1, 1).front().payload;
+            if (session_.empty()) {
+                require(!header.starts_with("V,"), "GATEWAY_SESSION_MISMATCH");
+            } else {
+                require(header == "V," + session_, "GATEWAY_SESSION_MISMATCH");
+            }
+        }
+        for (uint64_t first = session_.empty() ? 1 : 2; first <= size; first += 256) {
             for (const auto& entry : journal_.read(first, std::min(size, first + 255))) {
+                if (entry.payload.starts_with("G,")) {
+                    const auto words = split(entry.payload, ',');
+                    require(!session_.empty() && words.size() == 3, "BAD_GATEWAY_WAL");
+                    check_id(words[2]);
+                    const auto term = number(words[1]);
+                    require(term > gateway_term_, "BAD_GATEWAY_WAL");
+                    gateway_term_ = term;
+                    gateway_owner_ = words[2];
+                    continue;
+                }
                 if (entry.payload.starts_with("S,")) {
                     auto words = split(entry.payload, ',');
-                    require(words.size() == 5 && (words.back() == "A" || words.back() == "J"),
+                    require((words.size() == 5 || words.size() == 8) &&
+                                (words.back() == "A" || words.back() == "J"),
                             "BAD_EXCHANGE_SUBMISSION");
                     const auto decision = words.back();
                     words.pop_back();
@@ -69,9 +91,37 @@ public:
     }
 
     std::optional<std::string> handle(std::string_view line) {
-        const auto words = split(line);
+        auto words = split(line);
         require(!words.empty(), "BAD_COMMAND");
+        bool fenced = false;
+        if (words[0] == "FENCED") {
+            require(words.size() >= 5 && !session_.empty() && words[1] == session_,
+                    "GATEWAY_SESSION_MISMATCH");
+            require(gateway_term_ > 0 && number(words[2]) == gateway_term_ &&
+                        words[3] == gateway_owner_, "STALE_GATEWAY");
+            words.erase(words.begin(), words.begin() + 4);
+            require(words[0] == "SUBMIT" || words[0] == "CANCEL", "BAD_GATEWAY_COMMAND");
+            fenced = true;
+        }
         const auto& command = words[0];
+        if (command == "GATEWAY_CLAIM") {
+            return claim_gateway(words);
+        }
+        if (command == "VENUE_HEAD") {
+            require(words.size() == 1, "BAD_COMMAND");
+            return "OK " + std::to_string(feed_.size());
+        }
+        if (command == "VENUE_NEXT") {
+            require(words.size() == 2, "BAD_COMMAND");
+            const auto after = number(words[1]);
+            require(after <= feed_.size(), "VENUE_CURSOR_AHEAD");
+            return after == feed_.size() ? "OK NONE" :
+                "OK " + std::to_string(after + 1) + " " + feed_[after].encode();
+        }
+        if (command == "OPEN_AT") {
+            require(words.size() == 3, "BAD_COMMAND");
+            return open_at(number(words[1]), number(words[2]));
+        }
         if (command == "STATUS") {
             require(words.size() == 1, "BAD_COMMAND");
             return "OK EXCHANGE " + std::to_string(orders_.size()) + " " +
@@ -83,12 +133,13 @@ public:
             return find_order(orders_, words[1]).view();
         }
         if (command == "NEXT") {
-            require(words.size() == 3, "BAD_COMMAND");
+            const bool identified = words.size() == 4 && words[3] == "IDENTIFIED";
+            require(words.size() == 3 || identified, "BAD_COMMAND");
             check_id(words[1]);
             const auto& order = find_order(orders_, words[1]);
             const auto after = number(words[2]);
             require(after <= order.reports.size(), "REPORT_CURSOR_AHEAD");
-            return after < order.reports.size() ? "OK " + order.reports[after].encode(' ') :
+            return after < order.reports.size() ? "OK " + order.reports[after].encode(' ', identified) :
                                                    "OK NONE";
         }
         if (command == "DROP_NEXT") {
@@ -99,6 +150,7 @@ public:
         }
 
         require(command == "SUBMIT" || command == "CANCEL" || command == "FILL", "BAD_COMMAND");
+        require(session_.empty() || fenced || command == "FILL", "GATEWAY_REQUIRED");
         const auto event = command_event(words, command == "SUBMIT" ? 'S' :
                                                 command == "CANCEL" ? 'C' : 'F');
         if (const auto found = requests_.find(event.id); found != requests_.end()) {
@@ -126,7 +178,7 @@ public:
         }
         const auto& order = orders_.at(event.order);
         const auto sequence = requests_.at(event.id).report_sequence;
-        return "OK " + order.reports.at(sequence - 1).encode(' ');
+        return "OK " + order.reports.at(sequence - 1).encode(' ', fenced);
     }
 
 private:
@@ -134,6 +186,49 @@ private:
         Event event;
         uint64_t report_sequence;
     };
+
+    std::string claim_gateway(const std::vector<std::string>& words) {
+        require(words.size() == 4 && !session_.empty() && words[1] == session_,
+                "GATEWAY_SESSION_MISMATCH");
+        const auto term = number(words[2]);
+        check_id(words[3]);
+        require(term > 0 && (term > gateway_term_ ||
+                    (term == gateway_term_ && words[3] == gateway_owner_)), "STALE_GATEWAY");
+        if (term > gateway_term_) {
+            journal_.append("G," + std::to_string(term) + "," + words[3]);
+            gateway_term_ = term;
+            gateway_owner_ = words[3];
+        }
+        return "OK";
+    }
+
+    std::string open_at(uint64_t after, uint64_t through) const {
+        require(after <= through && through <= feed_.size(), "VENUE_CURSOR_AHEAD");
+        for (auto index = after; index < through; ++index) {
+            const auto& entry = feed_[index];
+            if (entry.kind != 'S') {
+                continue;
+            }
+            const auto& reports = orders_.at(entry.order).reports;
+            const auto next = std::upper_bound(reports.begin(), reports.end(), through,
+                [](uint64_t watermark, const Event& report) {
+                    return watermark < report.execution;
+                });
+            if (next != reports.begin() && !terminal(std::prev(next)->state)) {
+                return "OK " + std::to_string(index + 1) + " " + entry.encode() + " " +
+                       std::prev(next)->encode();
+            }
+        }
+        return "OK NONE";
+    }
+
+    void publish_report(Order& order, Event report) {
+        report.venue_order = order.reports.empty() ? "venue-" + std::to_string(feed_.size()) :
+                                                    order.reports.front().venue_order;
+        report.execution = feed_.size() + 1;
+        order.reports.push_back(report);
+        feed_.push_back(std::move(report));
+    }
 
     void verify(const Event& event) const {
         require(!requests_.contains(event.id), "REQUEST_CONFLICT");
@@ -149,7 +244,8 @@ private:
     void apply_submission(const Event& event, State state) {
         auto [order, inserted] = orders_.try_emplace(event.order, event);
         require(inserted && !requests_.contains(event.id), "DUPLICATE_EXCHANGE_SUBMISSION");
-        order->second.reports.push_back({'R', {}, event.order, 0, 1, state});
+        feed_.push_back(event);
+        publish_report(order->second, {'R', {}, event.order, 0, 1, state});
         requests_.emplace(event.id, Receipt{event, 1});
     }
 
@@ -162,7 +258,7 @@ private:
             const auto state = fill ? (total == order.submission.quantity ? State::filled :
                                        State::partial) : State::cancelled;
             sequence = order.reports.size() + 1;
-            order.reports.push_back({'R', {}, event.order, total, sequence, state});
+            publish_report(order, {'R', {}, event.order, total, sequence, state});
         }
         requests_.emplace(event.id, Receipt{event, sequence});
     }
@@ -172,6 +268,10 @@ private:
     Orders orders_;
     std::map<std::string, Receipt, std::less<>> requests_;
     std::string drop_next_;
+    std::vector<Event> feed_;
+    std::string session_;
+    uint64_t gateway_term_ = 0;
+    std::string gateway_owner_;
 };
 
 class Replicator {
@@ -251,44 +351,100 @@ private:
 };
 
 class Oms {
+    struct ProcessingTrace {
+        using Clock = std::chrono::steady_clock;
+        Clock::time_point start = Clock::now();
+        uint64_t intent_begin = 0;
+        uint64_t intent = 0;
+        uint64_t send = 0;
+        uint64_t reply = 0;
+        uint64_t report = 0;
+
+        uint64_t elapsed() const {
+            return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - start)
+                .count();
+        }
+
+        std::string view() const {
+            return " TRACE " + std::to_string(intent_begin) + " " + std::to_string(intent) + " " +
+                   std::to_string(send) + " " + std::to_string(reply) + " " +
+                   std::to_string(report) + " " + std::to_string(elapsed());
+        }
+    };
+
 public:
     Oms(const std::filesystem::path& path, const Endpoint& exchange, Role role,
-        const std::optional<Endpoint>& peer, Mode mode)
-        : journal_(path), marker_(path.string() + ".promoted"), exchange_(exchange),
-          role_(std::filesystem::exists(marker_) ? Role::primary : role), mode_(mode) {
+        const std::optional<Endpoint>& peer, Mode mode, std::optional<RaftConfig> raft,
+        VenueConfig venue)
+        : marker_(path.string() + ".promoted"), exchange_(exchange), role_(role), mode_(mode),
+          venue_config_(std::move(venue)), gateway_owner_(raft ? raft->id : std::string{}) {
+        if (raft) {
+            raft_ = std::make_unique<Raft>(path, std::move(*raft));
+            apply_committed();
+            return;
+        }
+        if (std::filesystem::exists(marker_)) {
+            role_ = Role::primary;
+        }
         require(role_ == Role::primary || !peer, "BACKUP_CANNOT_HAVE_PEER");
-        const auto size = journal_.size();
+        journal_ = std::make_unique<Journal>(path);
+        const auto size = journal_->size();
         for (uint64_t first = 1; first <= size; first += 256) {
-            for (const auto& entry : journal_.read(first, std::min(size, first + 255))) {
+            for (const auto& entry : journal_->read(first, std::min(size, first + 255))) {
                 const auto event = log_event(entry.payload);
                 book_.verify(event);
                 book_.apply(event);
             }
         }
         if (peer) {
-            replica_ = std::make_unique<Replicator>(journal_, *peer, mode_);
+            replica_ = std::make_unique<Replicator>(*journal_, *peer, mode_);
         }
         if (role_ == Role::primary) {
-            recover();
+            safe_to_submit_ = recover();
         }
     }
 
-    std::string handle(std::string_view line) {
+    std::string handle(std::string_view line, ProcessingTrace* trace = nullptr) {
+        if (line.starts_with("PROFILE SUBMIT ")) {
+            ProcessingTrace measurement;
+            const auto result = handle(line.substr(8), &measurement);
+            return result + measurement.view();
+        }
         const auto words = split(line);
         require(!words.empty(), "BAD_COMMAND");
         const auto& command = words[0];
         if (command == "STATUS") {
             require(words.size() == 1, "BAD_COMMAND");
+            if (raft_) {
+                return raft_->status();
+            }
             return std::string("OK ") + (role_ == Role::primary ? "PRIMARY" : "BACKUP") + " " +
-                   std::to_string(journal_.size()) + " " +
+                   std::to_string(journal_->size()) + " " +
                    std::to_string(replica_ ? replica_->confirmed() : 0);
+        }
+        if (raft_) {
+            if (command == "RAFT_STATS") {
+                require(words.size() == 1, "BAD_COMMAND");
+                return raft_->rpc_stats();
+            }
+            if (command == "INSPECT") {
+                require(words.size() == 2, "BAD_COMMAND");
+                check_id(words[1]);
+                apply_committed();
+                return book_.order(words[1]).view();
+            }
+            require(command == "GET" || command == "RECONCILE" || command == "REPORT" ||
+                        command == "SUBMIT" || command == "CANCEL" || command == "READY" ||
+                        command == "RISK", "BAD_RAFT_CLIENT_COMMAND");
+            begin_raft_request(command == "GET" || command == "RECONCILE" ||
+                               command == "READY" || command == "RISK");
         }
         if (command == "PROMOTE") {
             require(words.size() == 1, "BAD_COMMAND");
             if (role_ == Role::backup) {
                 create_promotion_marker(marker_);
                 role_ = Role::primary;
-                recover();
+                safe_to_submit_ = recover();
             }
             return "OK PRIMARY";
         }
@@ -302,7 +458,18 @@ public:
             sync_if_required();
             return book_.order(words[1]).view();
         }
-        require(role_ == Role::primary, "NOT_PRIMARY");
+        require(raft_ || role_ == Role::primary, "NOT_PRIMARY");
+        if (command == "READY" || command == "RISK") {
+            require(venue_config_.recovery, "VENUE_RECOVERY_DISABLED");
+            if (command == "READY") {
+                require(words.size() == 1, "BAD_COMMAND");
+                refresh_before_submit(true);
+                return "OK READY";
+            }
+            require(words.size() == 2, "BAD_COMMAND");
+            check_id(words[1]);
+            return exposure(book_.orders, words[1]).view(words[1]);
+        }
         if (command == "SYNC") {
             require(words.size() == 1 && replica_, "NO_REPLICA");
             replica_->flush(true);
@@ -311,6 +478,9 @@ public:
         sync_if_required();
         if (command == "RECONCILE") {
             require(words.size() <= 2, "BAD_COMMAND");
+            if (venue_config_.recovery) {
+                sync_venue_feed();
+            }
             if (words.size() == 2) {
                 check_id(words[1]);
                 const auto& order = book_.order(words[1]);
@@ -320,22 +490,43 @@ public:
             return reconcile_all();
         }
         if (command == "REPORT") {
+            require(!venue_config_.recovery, "USE_VENUE_REPORT_STREAM");
             const auto event = command_event(words, 'R');
+            if (raft_ && event.sequence <= book_.order(event.order).reports.size()) {
+                raft_->confirm_read(raft_term_);
+                apply_committed();
+            }
             report(event);
             return book_.order(event.order).view();
         }
         require(command == "SUBMIT" || command == "CANCEL", "BAD_COMMAND");
         const auto event = command_event(words, command == "SUBMIT" ? 'S' : 'C');
+        if (event.kind == 'S' && venue_config_.recovery) {
+            refresh_before_submit();
+        }
         const auto existing = book_.requests.find(event.id);
         if (existing != book_.requests.end()) {
             require(existing->second == event, "REQUEST_CONFLICT");
+            if (raft_) {
+                raft_->confirm_read(raft_term_);
+                apply_committed();
+            }
             const auto& order = book_.order(event.order);
             reconcile(order);
             return order.view();
         }
+        if (event.kind == 'S' && !venue_config_.gateway_session.empty()) {
+            check_trade_risk(event, book_.orders, venue_config_.limits);
+        }
+        if (trace) {
+            trace->intent_begin = trace->elapsed();
+        }
         persist(event);
+        if (trace) {
+            trace->intent = trace->elapsed();
+        }
         const auto& order = book_.order(event.order);
-        ensure_submission(order);
+        ensure_submission(order, trace, event.kind == 'S');
         if (event.kind == 'C') {
             finish_cancel(order);
         }
@@ -343,6 +534,46 @@ public:
     }
 
 private:
+    void apply_committed() {
+        for (const auto& payload : raft_->committed_after(applied_)) {
+            if (payload != raft_noop) {
+                const auto event = log_event(payload);
+                book_.verify(event);
+                book_.apply(event);
+            }
+            ++applied_;
+        }
+    }
+
+    void begin_raft_request(bool confirm_quorum) {
+        raft_term_ = raft_->ready(confirm_quorum);
+        apply_committed();
+        if (reconciled_term_ != raft_term_ || (venue_config_.recovery && !safe_to_submit_)) {
+            safe_to_submit_ = recover();
+            if (safe_to_submit_) {
+                reconciled_term_ = raft_term_;
+            }
+            raft_->check_leader(raft_term_);
+        }
+    }
+
+    void require_ready() {
+        if (!raft_ && !safe_to_submit_) {
+            safe_to_submit_ = recover();
+        }
+        require(safe_to_submit_, "RECOVERY_PENDING");
+    }
+
+    void refresh_before_submit(bool verify_gateway = false) {
+        require_ready();
+        safe_to_submit_ = false;
+        if (verify_gateway) {
+            claim_gateway();
+        }
+        sync_venue_feed();
+        safe_to_submit_ = true;
+    }
+
     void sync_if_required() {
         if (mode_ == Mode::sync && replica_) {
             replica_->flush();
@@ -351,30 +582,35 @@ private:
 
     void persist(const Event& event) {
         book_.verify(event);
-        journal_.append(event.encode());
+        if (raft_) {
+            raft_->propose(event.encode(), raft_term_);
+            apply_committed();
+            return;
+        }
+        journal_->append(event.encode());
         book_.apply(event);
         sync_if_required();
     }
 
     std::string prefix_reply(uint64_t index) const {
-        return "OK " + std::to_string(index) + " " + std::to_string(journal_.digest(index));
+        return "OK " + std::to_string(index) + " " + std::to_string(journal_->digest(index));
     }
 
     std::string head(const std::vector<std::string>& words) const {
         require(words.size() == 1, "BAD_COMMAND");
-        return prefix_reply(journal_.size());
+        return prefix_reply(journal_->size());
     }
 
     std::string append(const std::vector<std::string>& words) {
         require(words.size() >= 4 && words.size() <= 35, "BAD_APPEND");
         auto index = number(words[1]);
-        const auto existing = journal_.size();
+        const auto existing = journal_->size();
         require(index > 0 && index - 1 <= existing, "LOG_GAP");
-        require(number(words[2]) == journal_.digest(index - 1), "DIVERGED");
+        require(number(words[2]) == journal_->digest(index - 1), "DIVERGED");
         for (size_t offset = 3; offset < words.size(); ++offset, ++index) {
             const auto& payload = words[offset];
             if (index <= existing) {
-                require(journal_.read(index, index).front().payload == payload, "DIVERGED");
+                require(journal_->read(index, index).front().payload == payload, "DIVERGED");
             } else {
                 persist(log_event(payload));
             }
@@ -386,28 +622,123 @@ private:
         const auto& order = book_.order(event.order);
         require(event.sequence > 0, "BAD_SEQUENCE");
         if (event.sequence <= order.reports.size()) {
-            require(order.reports[event.sequence - 1] == event, "REPORT_CONFLICT");
+            require(same_report(order.reports[event.sequence - 1], event), "REPORT_CONFLICT");
         } else {
             persist(event);
         }
     }
 
-    void ensure_submission(const Order& order) {
+    std::vector<std::string> venue(const std::string& command) const {
+        if (raft_) {
+            raft_->check_leader(raft_term_);
+        }
+        return exchange_call(exchange_, command);
+    }
+
+    void claim_gateway() {
+        if (venue_config_.gateway_session.empty()) {
+            return;
+        }
+        const auto reply = venue("GATEWAY_CLAIM " + venue_config_.gateway_session + " " +
+                                std::to_string(raft_term_) + " " + gateway_owner_);
+        require(reply.empty(), "BAD_EXCHANGE_REPLY");
+        claimed_term_ = raft_term_;
+    }
+
+    std::vector<std::string> venue_trade(std::string command) const {
+        if (!venue_config_.gateway_session.empty()) {
+            require(claimed_term_ == raft_term_ && claimed_term_ != 0, "GATEWAY_NOT_READY");
+            command = "FENCED " + venue_config_.gateway_session + " " + std::to_string(raft_term_) +
+                      " " + gateway_owner_ + " " + command;
+        }
+        return venue(command);
+    }
+
+    uint64_t sync_venue_feed() {
+        const auto position = venue("VENUE_HEAD");
+        require(position.size() == 1, "BAD_VENUE_FEED");
+        const auto head = number(position.front());
+        require(head >= book_.venue_cursor, "VENUE_CURSOR_AHEAD");
+        for (auto cursor = book_.venue_cursor; cursor < head; ++cursor) {
+            const auto row = venue("VENUE_NEXT " + std::to_string(cursor));
+            require(row.size() == 2 && number(row[0]) == cursor + 1, "BAD_VENUE_FEED");
+            const auto event = log_event(row[1]);
+            if (event.kind == 'S') {
+                if (const auto found = book_.orders.find(event.order); found != book_.orders.end()) {
+                    require(found->second.submission == event, "VENUE_SUBMISSION_CONFLICT");
+                } else {
+                    persist(event);
+                }
+            } else {
+                require(event.kind == 'R' && event.execution == cursor + 1, "BAD_VENUE_FEED");
+                report(event);
+            }
+        }
+        if (head > book_.venue_cursor) {
+            persist({'W', {}, {}, 0, head});
+        }
+        return head;
+    }
+
+    void verify_open_orders(uint64_t watermark) const {
+        uint64_t cursor = 0;
+        size_t count = 0;
+        while (cursor < watermark) {
+            const auto row = venue("OPEN_AT " + std::to_string(cursor) + " " +
+                                   std::to_string(watermark));
+            if (row.size() == 1 && row.front() == "NONE") {
+                break;
+            }
+            require(row.size() == 3, "BAD_VENUE_SNAPSHOT");
+            const auto next = number(row[0]);
+            require(cursor < next && next <= watermark, "BAD_VENUE_SNAPSHOT");
+            const auto submission = log_event(row[1]);
+            const auto report = log_event(row[2]);
+            require(submission.kind == 'S' && report.kind == 'R' && report.execution > 0 &&
+                        report.execution <= watermark && !terminal(report.state),
+                    "BAD_VENUE_SNAPSHOT");
+            const auto& local = book_.order(submission.order);
+            require(local.submission == submission && !local.reports.empty() &&
+                        same_report(local.reports.back(), report), "VENUE_SNAPSHOT_CONFLICT");
+            cursor = next;
+            ++count;
+        }
+        const auto known_open = std::count_if(book_.orders.begin(), book_.orders.end(),
+            [](const auto& entry) {
+                return !entry.second.reports.empty() && !entry.second.terminal();
+            });
+        require(count == static_cast<size_t>(known_open), "VENUE_SNAPSHOT_CONFLICT");
+    }
+
+    void ensure_submission(const Order& order, ProcessingTrace* trace = nullptr,
+                           bool risk_checked = false) {
         if (!order.reports.empty()) {
             return;
         }
         const auto& event = order.submission;
-        const auto words = exchange_call(exchange_, "SUBMIT " + event.id + " " + event.order +
-                                                    " " + std::to_string(event.quantity));
+        if (!risk_checked && !venue_config_.gateway_session.empty()) {
+            check_trade_risk(event, book_.orders, venue_config_.limits, true);
+        }
+        if (trace) {
+            trace->send = trace->elapsed();
+        }
+        const auto words = venue_trade("SUBMIT " + event.encode(' ').substr(2));
+        if (trace) {
+            trace->reply = trace->elapsed();
+        }
         const auto reply = Event::parse(words);
         require(reply.kind == 'R' && reply.order == event.order, "BAD_EXCHANGE_REPLY");
         report(reply);
+        if (trace) {
+            trace->report = trace->elapsed();
+        }
     }
 
     void drain_reports(const Order& order) {
         while (!order.terminal()) {
-            const auto words = exchange_call(exchange_, "NEXT " + order.submission.order + " " +
-                                                        std::to_string(order.reports.size()));
+            const auto words = venue("NEXT " + order.submission.order + " " +
+                                     std::to_string(order.reports.size()) +
+                                     (venue_config_.recovery ? " IDENTIFIED" : ""));
             if (words.size() == 1 && words.front() == "NONE") {
                 return;
             }
@@ -422,8 +753,7 @@ private:
         if (order.terminal() || order.cancel_id.empty()) {
             return;
         }
-        const auto words = exchange_call(exchange_, "CANCEL " + order.cancel_id + " " +
-                                                    order.submission.order);
+        const auto words = venue_trade("CANCEL " + order.cancel_id + " " + order.submission.order);
         require(words.empty(), "BAD_EXCHANGE_REPLY");
         drain_reports(order);
     }
@@ -434,7 +764,7 @@ private:
         finish_cancel(order);
     }
 
-    std::string reconcile_all() {
+    std::string reconcile_all(bool require_clean = false) {
         // Bound the diagnostics so even a large failure summary fits on one TCP line.
         constexpr size_t detail_limit = 100;
         size_t succeeded = 0;
@@ -453,6 +783,7 @@ private:
                 }
             }
         }
+        require(!require_clean || failed == 0, "VENUE_RECONCILIATION_INCOMPLETE");
         auto reply = "OK " + std::to_string(succeeded);
         if (failed > 0) {
             reply += " FAILED " + std::to_string(failed) + details;
@@ -463,38 +794,54 @@ private:
         return reply;
     }
 
-    void recover() {
+    bool recover() {
         try {
             sync_if_required();
-            reconcile_all();
+            if (venue_config_.recovery) {
+                claim_gateway();
+                verify_open_orders(sync_venue_feed());
+            }
+            reconcile_all(venue_config_.recovery);
+            return true;
         } catch (const TransportError& error) {
             std::cerr << "Recovery reconciliation deferred: " << error.what() << '\n';
         } catch (const CommandError& error) {
             std::cerr << "Recovery reconciliation deferred: " << error.what() << '\n';
         }
+        return false;
     }
 
-    Journal journal_;
+    std::unique_ptr<Journal> journal_;
     std::filesystem::path marker_;
     Endpoint exchange_;
     Role role_;
     Mode mode_;
     OrderBook book_;
     std::unique_ptr<Replicator> replica_;
+    std::unique_ptr<Raft> raft_;
+    uint64_t applied_ = 0;
+    uint64_t raft_term_ = 0;
+    uint64_t reconciled_term_ = 0;
+    VenueConfig venue_config_;
+    std::string gateway_owner_;
+    uint64_t claimed_term_ = 0;
+    bool safe_to_submit_ = false;
 };
 
 }  // namespace
 
 void run_exchange(const Endpoint& listen, const std::filesystem::path& wal,
-                  uint64_t max_quantity) {
-    Exchange exchange(wal, max_quantity);
+                  uint64_t max_quantity, const std::string& gateway_session) {
+    Exchange exchange(wal, max_quantity, gateway_session);
     serve(listen, [&](std::string_view command) { return exchange.handle(command); });
 }
 
 void run_oms(const Endpoint& listen, const std::filesystem::path& wal, const Endpoint& exchange,
-             Role role, const std::optional<Endpoint>& peer, Mode mode) {
-    Oms node(wal, exchange, role, peer, mode);
-    serve(listen, [&](std::string_view command) { return node.handle(command); });
+             Role role, const std::optional<Endpoint>& peer, Mode mode,
+             std::optional<RaftConfig> raft, VenueConfig venue) {
+    TcpListener client(listen);
+    Oms node(wal, exchange, role, peer, mode, std::move(raft), std::move(venue));
+    client.serve([&](std::string_view command) { return node.handle(command); });
 }
 
 }  // namespace oms

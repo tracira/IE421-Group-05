@@ -157,18 +157,39 @@ std::string request(const Endpoint& endpoint, std::string_view line, int timeout
     return receive_line(connection.fd, deadline);
 }
 
-void serve(const Endpoint& endpoint,
-           const std::function<std::optional<std::string>(std::string_view)>& handler) {
+TcpListener::TcpListener(const Endpoint& endpoint) {
     const auto local = socket_address(endpoint);
-    Socket listener(::socket(AF_INET, SOCK_STREAM, 0));
-    const int enabled = 1;
-    if (::setsockopt(listener.fd, SOL_SOCKET, SO_REUSEADDR, &enabled, sizeof(enabled)) == -1 ||
-        ::bind(listener.fd, reinterpret_cast<const sockaddr*>(&local), sizeof(local)) == -1 ||
-        ::listen(listener.fd, 128) == -1) {
-        socket_error("listen");
+    fd_ = ::socket(AF_INET, SOCK_STREAM, 0);
+    if (fd_ == -1) {
+        socket_error("socket");
     }
-    while (true) {
-        const int fd = ::accept(listener.fd, nullptr, nullptr);
+    const int enabled = 1;
+    if (::setsockopt(fd_, SOL_SOCKET, SO_REUSEADDR, &enabled, sizeof(enabled)) == -1 ||
+        ::bind(fd_, reinterpret_cast<const sockaddr*>(&local), sizeof(local)) == -1 ||
+        ::listen(fd_, 128) == -1) {
+        const int error = errno;
+        ::close(fd_);
+        socket_error("listen", error);
+    }
+}
+
+TcpListener::~TcpListener() {
+    ::close(fd_);
+}
+
+void TcpListener::serve(const Handler& handler, const std::atomic_bool* stopping) {
+    while (!stopping || !stopping->load()) {
+        if (stopping) {
+            pollfd descriptor{fd_, POLLIN, 0};
+            const int ready = ::poll(&descriptor, 1, 50);
+            if (ready == 0 || (ready == -1 && errno == EINTR)) {
+                continue;
+            }
+            if (ready == -1) {
+                socket_error("poll listener");
+            }
+        }
+        const int fd = ::accept(fd_, nullptr, nullptr);
         if (fd == -1 && (errno == EINTR || errno == ECONNABORTED)) {
             continue;
         }
@@ -191,6 +212,10 @@ void serve(const Endpoint& endpoint,
             // A disconnected client can retry using the original request identity.
         }
     }
+}
+
+void serve(const Endpoint& endpoint, const Handler& handler) {
+    TcpListener(endpoint).serve(handler);
 }
 
 }  // namespace oms

@@ -5,7 +5,7 @@ CXXFLAGS += -std=c++20 -Wall -Wextra -Wpedantic -pthread
 .PHONY: all test benchmark
 all: build/oms
 
-SOURCES := src/main.cpp src/orders.cpp src/services.cpp src/storage.cpp src/tcp.cpp
+SOURCES := src/main.cpp src/orders.cpp src/raft.cpp src/risk.cpp src/services.cpp src/storage.cpp src/tcp.cpp
 HEADERS := $(wildcard src/*.hpp)
 
 build/oms: $(SOURCES) $(HEADERS)

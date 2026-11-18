@@ -3,6 +3,7 @@
 #include "common.hpp"
 
 #include <map>
+#include <set>
 #include <utility>
 
 namespace oms {
@@ -16,13 +17,19 @@ struct Event {
     uint64_t quantity{};
     uint64_t sequence{};
     State state{};
+    std::string instrument{};
+    char side{};
+    uint64_t price{};
+    std::string venue_order{};
+    uint64_t execution{};
 
     static Event parse(const std::vector<std::string>& words);
-    std::string encode(char separator = ',') const;
+    std::string encode(char separator = ',', bool include_venue = true) const;
     bool operator==(const Event&) const = default;
 };
 
 bool terminal(State state);
+bool same_report(const Event& first, const Event& second);
 
 struct Order {
     explicit Order(Event submission) : submission(std::move(submission)) {}
@@ -49,6 +56,10 @@ public:
     const Order& order(const std::string& id) const { return find_order(orders, id); }
     Orders orders;
     Requests requests;
+    uint64_t venue_cursor = 0;
+
+private:
+    std::set<uint64_t> executions_;
 };
 
 }  // namespace oms

@@ -1,0 +1,105 @@
+{
+  "host": "Darwin 23.6.0 arm64",
+  "orders_per_trial": 250,
+  "trials": {
+    "immediate": [
+      {
+        "client_events": 545,
+        "p50_us": 855.458,
+        "p99_us": 1826.375,
+        "client_events_per_second": 1195.167,
+        "orders_matching_venue": 250,
+        "append_rpcs_per_order": 15.248,
+        "empty_append_rpcs_per_order": 7.624
+      },
+      {
+        "client_events": 554,
+        "p50_us": 1870.166,
+        "p99_us": 2685.125,
+        "client_events_per_second": 545.597,
+        "orders_matching_venue": 250,
+        "append_rpcs_per_order": 15.216,
+        "empty_append_rpcs_per_order": 7.608
+      },
+      {
+        "client_events": 547,
+        "p50_us": 2303.084,
+        "p99_us": 3326.958,
+        "client_events_per_second": 450.743,
+        "orders_matching_venue": 250,
+        "append_rpcs_per_order": 14.96,
+        "empty_append_rpcs_per_order": 7.48
+      },
+      {
+        "client_events": 551,
+        "p50_us": 3605.708,
+        "p99_us": 6012.083,
+        "client_events_per_second": 269.21,
+        "orders_matching_venue": 250,
+        "append_rpcs_per_order": 15.2,
+        "empty_append_rpcs_per_order": 7.6
+      }
+    ],
+    "coalesced": [
+      {
+        "client_events": 545,
+        "p50_us": 924.375,
+        "p99_us": 1855.208,
+        "client_events_per_second": 1111.001,
+        "orders_matching_venue": 250,
+        "append_rpcs_per_order": 7.624,
+        "empty_append_rpcs_per_order": 0.0
+      },
+      {
+        "client_events": 554,
+        "p50_us": 1167.208,
+        "p99_us": 1396.166,
+        "client_events_per_second": 837.593,
+        "orders_matching_venue": 250,
+        "append_rpcs_per_order": 7.616,
+        "empty_append_rpcs_per_order": 0.008
+      },
+      {
+        "client_events": 547,
+        "p50_us": 1936.916,
+        "p99_us": 2648.709,
+        "client_events_per_second": 526.271,
+        "orders_matching_venue": 250,
+        "append_rpcs_per_order": 7.48,
+        "empty_append_rpcs_per_order": 0.0
+      },
+      {
+        "client_events": 551,
+        "p50_us": 2065.459,
+        "p99_us": 3453.125,
+        "client_events_per_second": 489.976,
+        "orders_matching_venue": 250,
+        "append_rpcs_per_order": 7.6,
+        "empty_append_rpcs_per_order": 0.0
+      }
+    ]
+  },
+  "medians": {
+    "immediate": {
+      "append_rpcs_per_order": 15.208,
+      "empty_append_rpcs_per_order": 7.604,
+      "p50_us": 2086.625,
+      "p99_us": 3006.042,
+      "client_events_per_second": 498.17
+    },
+    "coalesced": {
+      "append_rpcs_per_order": 7.608,
+      "empty_append_rpcs_per_order": 0.0,
+      "p50_us": 1552.062,
+      "p99_us": 2251.958,
+      "client_events_per_second": 681.932
+    }
+  },
+  "change_percent": {
+    "append_rpcs_per_order": -49.97,
+    "empty_append_rpcs_per_order": -100.0,
+    "p50_us": -25.62,
+    "p99_us": -25.09,
+    "client_events_per_second": 36.89
+  }
+}

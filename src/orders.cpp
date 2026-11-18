@@ -28,37 +28,76 @@ State parse_state(const std::string& value) {
 
 Event Event::parse(const std::vector<std::string>& words) {
     require(!words.empty(), "BAD_EVENT");
+    if (words[0] == "W") {
+        require(words.size() == 2, "BAD_EVENT");
+        return {'W', {}, {}, 0, number(words[1])};
+    }
     if (words[0] == "R") {
-        require(words.size() == 5, "BAD_EVENT");
+        require(words.size() == 5 || words.size() == 7, "BAD_EVENT");
         check_id(words[1]);
-        return {'R', {}, words[1], number(words[4]), number(words[2]), parse_state(words[3])};
+        Event event{'R', {}, words[1], number(words[4]), number(words[2]), parse_state(words[3])};
+        if (words.size() == 7) {
+            check_id(words[5]);
+            event.venue_order = words[5];
+            event.execution = number(words[6]);
+            require(event.execution > 0, "BAD_EXECUTION_ID");
+        }
+        return event;
     }
     require(words[0] == "S" || words[0] == "C" || words[0] == "F", "BAD_EVENT");
     const char kind = words[0][0];
-    require(words.size() == (kind == 'C' ? 3U : 4U), "BAD_EVENT");
+    require(words.size() == (kind == 'C' ? 3U : 4U) ||
+                (kind == 'S' && words.size() == 7), "BAD_EVENT");
     check_id(words[1]);
     check_id(words[2]);
     const auto quantity = kind == 'C' ? 0 : number(words[3]);
     require(kind == 'C' || quantity > 0, "BAD_QUANTITY");
-    return {kind, words[1], words[2], quantity};
+    Event event{kind, words[1], words[2], quantity};
+    if (words.size() == 7) {
+        check_id(words[4]);
+        require(words[5] == "BUY" || words[5] == "SELL", "BAD_SIDE");
+        event.instrument = words[4];
+        event.side = words[5] == "BUY" ? 'B' : 'S';
+        event.price = number(words[6]);
+        require(event.price > 0, "BAD_PRICE");
+    }
+    return event;
 }
 
-std::string Event::encode(char separator) const {
+std::string Event::encode(char separator, bool include_venue) const {
     auto encoded = std::string(1, kind) + separator;
+    if (kind == 'W') {
+        return encoded + std::to_string(sequence);
+    }
     if (kind == 'R') {
         encoded += order + separator + std::to_string(sequence) + separator;
         encoded += name(state);
-        return encoded + separator + std::to_string(quantity);
+        encoded += separator + std::to_string(quantity);
+        if (include_venue && execution != 0) {
+            encoded += separator + venue_order + separator + std::to_string(execution);
+        }
+        return encoded;
     }
     encoded += id + separator + order;
     if (kind != 'C') {
         encoded += separator + std::to_string(quantity);
+    }
+    if (!instrument.empty()) {
+        encoded += separator + instrument + separator + (side == 'B' ? "BUY" : "SELL") +
+                   separator + std::to_string(price);
     }
     return encoded;
 }
 
 bool terminal(State state) {
     return state == State::filled || state == State::cancelled || state == State::rejected;
+}
+
+bool same_report(const Event& first, const Event& second) {
+    return first.order == second.order && first.sequence == second.sequence &&
+           first.state == second.state && first.quantity == second.quantity &&
+           (first.execution == 0 || second.execution == 0 ||
+            (first.execution == second.execution && first.venue_order == second.venue_order));
 }
 
 bool Order::terminal() const {
@@ -85,6 +124,10 @@ const Order& find_order(const Orders& orders, const std::string& id) {
 }
 
 void OrderBook::verify(const Event& event) const {
+    if (event.kind == 'W') {
+        require(event.sequence > venue_cursor, "VENUE_CURSOR_REGRESSION");
+        return;
+    }
     if (event.kind == 'S') {
         require(!orders.contains(event.order), "ORDER_CONFLICT");
         require(!requests.contains(event.id), "REQUEST_CONFLICT");
@@ -99,6 +142,12 @@ void OrderBook::verify(const Event& event) const {
     }
     require(event.kind == 'R', "BAD_EVENT");
     require(event.sequence == current.reports.size() + 1, "REPORT_GAP");
+    if (event.execution != 0) {
+        require(!executions_.contains(event.execution), "EXECUTION_ID_CONFLICT");
+        if (!current.reports.empty() && current.reports.back().execution != 0) {
+            require(event.venue_order == current.reports.back().venue_order, "VENUE_ORDER_CONFLICT");
+        }
+    }
     if (current.reports.empty()) {
         require(event.quantity == 0 && (event.state == State::open || event.state == State::rejected),
                 "INVALID_TRANSITION");
@@ -126,6 +175,12 @@ void OrderBook::apply(const Event& event) {
             break;
         case 'R':
             orders.at(event.order).reports.push_back(event);
+            if (event.execution != 0) {
+                executions_.insert(event.execution);
+            }
+            break;
+        case 'W':
+            venue_cursor = event.sequence;
             break;
         default:
             throw std::logic_error("unsupported OMS event");

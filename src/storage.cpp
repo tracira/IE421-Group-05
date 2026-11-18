@@ -13,6 +13,8 @@ namespace oms {
 namespace {
 
 constexpr uint32_t max_payload = 512;
+constexpr size_t legacy_header_size = 12;
+constexpr size_t header_size = legacy_header_size + 4;
 constexpr uint64_t initial_digest = 14695981039346656037ULL;
 constexpr uint64_t digest_prime = 1099511628211ULL;
 
@@ -117,25 +119,46 @@ Journal::Journal(const std::filesystem::path& path)
         sync_parent(path);
         off_t valid_end = 0;
         while (true) {
-            std::array<char, 12> header{};
-            const size_t count = read_all(fd_, header.data(), header.size());
+            std::array<char, header_size> header{};
+            const size_t count = read_all(fd_, header.data(), legacy_header_size);
             if (count == 0) {
                 break;
             }
-            if (count < header.size()) {
+            if (count < legacy_header_size) {
                 if (::ftruncate(fd_, valid_end) == -1) {
                     io_error("truncate incomplete WAL record");
                 }
                 break;
             }
-            const auto length = decode32(header.data() + 4);
-            if (std::string_view(header.data(), 4) != "OMS1" || length == 0 ||
-                length > max_payload) {
+            const std::string_view version(header.data(), 4);
+            if (version != "OMS1" && version != "OMS2") {
                 throw std::runtime_error("invalid WAL header at record " +
+                                         std::to_string(entries_.size() + 1));
+            }
+            if (version == "OMS2") {
+                if (read_all(fd_, header.data() + legacy_header_size, 4) != 4) {
+                    if (::ftruncate(fd_, valid_end) == -1) {
+                        io_error("truncate incomplete WAL header");
+                    }
+                    break;
+                }
+                if (decode32(header.data() + legacy_header_size) !=
+                    checksum(std::string_view(header.data(), legacy_header_size))) {
+                    throw std::runtime_error("WAL header checksum mismatch at record " +
+                                             std::to_string(entries_.size() + 1));
+                }
+            }
+            const auto length = decode32(header.data() + 4);
+            if (length == 0 || length > max_payload) {
+                throw std::runtime_error("invalid WAL length at record " +
                                          std::to_string(entries_.size() + 1));
             }
             std::string payload(length, '\0');
             if (read_all(fd_, payload.data(), payload.size()) != payload.size()) {
+                if (version == "OMS1") {
+                    throw std::runtime_error("ambiguous OMS1 WAL tail at record " +
+                                             std::to_string(entries_.size() + 1));
+                }
                 if (::ftruncate(fd_, valid_end) == -1) {
                     io_error("truncate incomplete WAL payload");
                 }
@@ -148,7 +171,8 @@ Journal::Journal(const std::filesystem::path& path)
             const auto previous = entries_.empty() ? initial_digest : entries_.back().digest;
             const auto digest = chain_digest(previous, payload);
             entries_.push_back({std::move(payload), digest});
-            valid_end += static_cast<off_t>(header.size() + length);
+            valid_end += static_cast<off_t>((version == "OMS2" ? header_size : legacy_header_size) +
+                                            length);
         }
         // A previous process may have died before syncing its last complete record.
         sync_file(fd_);
@@ -167,10 +191,12 @@ void Journal::append(const std::string& payload) {
         throw std::logic_error("invalid WAL payload size");
     }
     std::lock_guard lock(mutex_);
-    std::string frame(12, '\0');
-    frame.replace(0, 4, "OMS1");
+    std::string frame(header_size, '\0');
+    frame.replace(0, 4, "OMS2");
     encode32(frame.data() + 4, static_cast<uint32_t>(payload.size()));
     encode32(frame.data() + 8, checksum(payload));
+    encode32(frame.data() + legacy_header_size,
+             checksum(std::string_view(frame.data(), legacy_header_size)));
     frame += payload;
     write_all(fd_, frame);
     sync_file(fd_);
