@@ -16,6 +16,7 @@ import tempfile
 import threading
 import time
 import zlib
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
@@ -1088,6 +1089,241 @@ def venue_benchmark(binary, rates, orders, recovery_trials):
     }
 
 
+def failover_load_commands(events, phase):
+    # Each fill and cancel has its own pre-existing order, so workers can run concurrently.
+    updates = {}
+    for index in range(10):
+        order = f"seed-{phase * 10 + index}"
+        command = "FILL" if index % 2 == 0 else "CANCEL"
+        quantity = " 4" if command == "FILL" else ""
+        updates[(index + 1) * events // 11] = f"{command} update-{order} {order}{quantity}"
+    return [updates.get(index, f"SUBMIT load-{phase}-{index} load-{phase}-{index} 10 ES BUY 100")
+            for index in range(events)]
+
+
+def wait_for_arrival(scheduled_ns):
+    remaining = scheduled_ns - time.perf_counter_ns()
+    if remaining > 0:
+        time.sleep(remaining / 1_000_000_000)
+
+
+def venue_working_count(exchange, watermark):
+    cursor = 0
+    count = 0
+    while cursor < watermark:
+        page = ok(rpc(exchange, f"OPEN_AT {cursor} {watermark}")).split()
+        if page == ["OK", "NONE"]:
+            break
+        next_cursor = int(page[1])
+        if not cursor < next_cursor <= watermark:
+            raise AssertionError(f"invalid open-order cursor {page}")
+        cursor = next_cursor
+        count += 1
+    return count
+
+
+def audit_failover_orders(exchange, leader, commands, *, require_all=False):
+    instruments = {}
+    order_count = 0
+    for command in commands:
+        action, _, order, *arguments = command.split()
+        if action != "SUBMIT":
+            continue
+        _, instrument, side, _ = arguments
+        exposure = instruments.setdefault(instrument, [0, 0, 0])
+        venue = rpc(exchange, f"GET {order}")
+        expect(rpc(leader, f"GET {order}"), venue)
+        if venue == "ERR UNKNOWN_ORDER" and not require_all:
+            continue
+        _, _, state, filled, quantity, _ = ok(venue).split()
+        order_count += 1
+        filled, quantity = int(filled), int(quantity)
+        exposure[0] += filled if side == "BUY" else -filled
+        if state in ("OPEN", "PARTIAL"):
+            exposure[1 if side == "BUY" else 2] += quantity - filled
+    for instrument, (net, buy, sell) in instruments.items():
+        expect(rpc(leader, f"RISK {instrument}"),
+               f"OK RISK {instrument} {net} {buy} {sell} {abs(net) + buy + sell}")
+    expect(int(ok(rpc(exchange, "STATUS")).split()[2]), order_count)
+    return order_count
+
+
+def expect_failover_update(port, command):
+    action, _, order, *_ = command.split()
+    state, filled, sequence = {
+        "SUBMIT": ("OPEN", 0, 1),
+        "FILL": ("PARTIAL", 4, 2),
+        "CANCEL": ("CANCELLED", 0, 2),
+    }[action]
+    expect(rpc(port, f"GET {order}"), f"OK {order} {state} {filled} 10 {sequence}")
+
+
+def raft_failover_load_trial(binary, offered_rate, working_orders, events):
+    before = failover_load_commands(events, phase=0)
+    after = failover_load_commands(events, phase=1)
+    seed = [f"SUBMIT seed-{index} seed-{index} 10 ES {('BUY', 'SELL')[index % 2]} 100"
+            for index in range(working_orders)]
+    outage_fills = [f"FILL outage-{index} seed-{index} 4" for index in range(20, 25)]
+    probe = "SUBMIT resume resume 1 PROBE BUY 100"
+    flags = ("--gateway-session", "failover-load")
+    with lab(binary) as cluster, ThreadPoolExecutor(max_workers=32) as workers:
+        exchange = cluster.start("exchange", "exchange", flags=flags)
+        addresses = raft_addresses(cluster)
+        for name in addresses:
+            start_raft_node(cluster, name, addresses, exchange, extra_flags=flags + (
+                "--risk-max-exposure", str(10 * (working_orders + 2 * events)),
+            ))
+        old_name, old_leader, old_term = raft_leader(addresses)
+        expect(rpc(old_leader, "READY"), "OK READY")
+        for command in seed:
+            ok(rpc(old_leader, command))
+
+        dispatch_lock = threading.Lock()
+        fill_lock = threading.Lock()
+        crashed = threading.Event()
+        pending = 0
+        peak_pending = 0
+
+        def dispatch_old(command):
+            nonlocal pending
+            with dispatch_lock:
+                pending -= 1
+                if crashed.is_set():
+                    return "DEFERRED"
+            if command.startswith("FILL "):
+                with fill_lock:
+                    if crashed.is_set():
+                        return "DEFERRED"
+                    ok(rpc(exchange, command))
+                return "SUCCESS"
+            try:
+                reply = rpc(old_leader, command, timeout=2)
+            except OSError:
+                return "TRANSPORT_ERROR"
+            if reply in ("ERR UNAVAILABLE", "ERR RAFT_NO_QUORUM"):
+                return reply.removeprefix("ERR ")
+            ok(reply)
+            return "SUCCESS"
+
+        start = time.perf_counter_ns()
+        futures = []
+        for index, command in enumerate(before):
+            wait_for_arrival(start + index * 1_000_000_000 // offered_rate)
+            with dispatch_lock:
+                pending += 1
+                peak_pending = max(peak_pending, pending)
+            futures.append(workers.submit(dispatch_old, command))
+
+        wait_for_arrival(start + events * 1_000_000_000 // offered_rate)
+        with fill_lock:
+            with dispatch_lock:
+                pending_at_crash = pending
+                crash = time.perf_counter_ns()
+                crashed.set()
+            cluster.kill(old_name)
+        crash_watermark = int(ok(rpc(exchange, "VENUE_HEAD")).split()[1])
+
+        def observe_election():
+            _, leader_port, _ = raft_leader(addresses, excluded=(old_name,), after_term=old_term,
+                                            require_committed=False)
+            return leader_port, time.perf_counter_ns()
+
+        # Election polling runs while fills are applied. Client writes stay queued until the audit.
+        with ThreadPoolExecutor(max_workers=1) as observer:
+            election = observer.submit(observe_election)
+            for command in outage_fills:
+                _, _, order, _ = command.split()
+                expect(rpc(exchange, command), f"OK R {order} 2 PARTIAL 4")
+            outage_watermark = int(ok(rpc(exchange, "VENUE_HEAD")).split()[1])
+            leader, elected = election.result()
+
+        expect(rpc(leader, "READY"), "OK READY")
+        ready = time.perf_counter_ns()
+        # READY can finish committed intents at the venue as well as replay existing reports.
+        recovery_watermark = int(ok(rpc(exchange, "VENUE_HEAD")).split()[1])
+        expect(rpc(leader, probe), "OK resume OPEN 0 1 1")
+        resumed = time.perf_counter_ns()
+
+        initial_outcomes = [future.result() for future in futures]
+        # The probe adds one submission and its report. The audited book must otherwise
+        # represent the venue state that was available when the leader answered READY.
+        expect(rpc(exchange, "VENUE_HEAD"), f"OK {recovery_watermark + 2}")
+        audited_count = audit_failover_orders(exchange, leader, seed + before + [probe])
+        for command in outage_fills:
+            expect_failover_update(leader, command)
+        for command, outcome in zip(before, initial_outcomes):
+            if outcome == "SUCCESS":
+                expect_failover_update(leader, command)
+        working_at_crash = venue_working_count(exchange, crash_watermark)
+
+        def send(command):
+            port = exchange if command.startswith("FILL ") else leader
+            return ok(rpc(port, command, timeout=10))
+
+        # Always replay one known successful request as an explicit idempotency check.
+        send(seed[0])
+        retries = [workers.submit(send, command) for command, outcome in zip(before, initial_outcomes)
+                   if outcome != "SUCCESS"]
+        post_crash_start = start + events * 1_000_000_000 // offered_rate
+        queued_while_unavailable = 0
+        for index, command in enumerate(after):
+            scheduled = post_crash_start + index * 1_000_000_000 // offered_rate
+            queued_while_unavailable += scheduled < ready
+            wait_for_arrival(scheduled)
+            retries.append(workers.submit(send, command))
+        for future in retries:
+            future.result()
+        expect(rpc(leader, "READY"), "OK READY")
+        final_commands = seed + before + outage_fills + [probe] + after
+        expected_orders = sum(command.startswith("SUBMIT ") for command in final_commands)
+        expect(audit_failover_orders(exchange, leader, final_commands, require_all=True),
+               expected_orders)
+        # One venue receipt per unique command. Replays must not add a receipt or a fill.
+        expect(rpc(exchange, "STATUS"), f"OK EXCHANGE {expected_orders} {len(final_commands)}")
+        for command in before + outage_fills + after:
+            expect_failover_update(exchange, command)
+
+        return {
+            "working_orders_at_crash": working_at_crash,
+            "max_precrash_driver_queue": peak_pending,
+            "precrash_driver_queue_at_kill": pending_at_crash,
+            "scheduled_arrivals_before_ready": queued_while_unavailable,
+            "initial_outcomes": dict(Counter(initial_outcomes)),
+            "venue_events_added_during_recovery": recovery_watermark - outage_watermark,
+            "orders_audited_at_recovery": audited_count,
+            "orders_audited_after_retries": expected_orders,
+            "crash_to_election_ms": round((elected - crash) / 1_000_000, 3),
+            "crash_to_ready_ms": round((ready - crash) / 1_000_000, 3),
+            "crash_to_first_new_order_ms": round((resumed - crash) / 1_000_000, 3),
+            "election_to_ready_ms": round((ready - elected) / 1_000_000, 3),
+        }
+
+
+def raft_failover_load_benchmark(binary, rates, working_orders, events, trials):
+    conditions = []
+    for size in working_orders:
+        for rate in rates:
+            print(f"Raft failover with {size} seeded orders at {rate} events/s", file=sys.stderr,
+                  flush=True)
+            results = [raft_failover_load_trial(binary, rate, size, events) for _ in range(trials)]
+            conditions.append({
+                "seeded_working_orders": size,
+                "offered_events_per_second": rate,
+                "trials": results,
+                "summary": {field: timing_summary([trial[field] for trial in results]) for field in (
+                    "crash_to_election_ms", "crash_to_ready_ms", "crash_to_first_new_order_ms",
+                    "election_to_ready_ms", "working_orders_at_crash", "max_precrash_driver_queue",
+                    "precrash_driver_queue_at_kill",
+                )},
+            })
+    return {
+        "host": f"{platform.system()} {platform.release()} {platform.machine()}",
+        "events_per_phase": events,
+        "trials_per_condition": trials,
+        "conditions": conditions,
+    }
+
+
 def raft_slow_follower_benchmark(binary, orders, trials):
     samples = [raft_slow_follower_trial(binary, orders) for _ in range(trials)]
     return {
@@ -1190,15 +1426,18 @@ def benchmark(binary, orders, trials, fault_trials, include_raft=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=[
-        "test", "benchmark", "raft-slow-follower", "raft-commit", "venue-load",
+        "test", "benchmark", "raft-slow-follower", "raft-commit", "venue-load", "raft-failover-load",
     ])
     parser.add_argument("--binary", default="build/oms", type=Path)
-    parser.add_argument("--orders", default=500, type=int)
+    parser.add_argument("--orders", default=500, type=int,
+                        help="workload size (events per phase for raft-failover-load)")
     parser.add_argument("--trials", default=3, type=int)
     parser.add_argument("--fault-trials", default=1, type=int)
     parser.add_argument("--include-raft", action="store_true")
     parser.add_argument("--baseline-binary", type=Path, help="baseline executable for raft-commit")
-    parser.add_argument("--rates", default="100,300,700,1400", help="offered rates for venue-load")
+    parser.add_argument("--rates", help="comma-separated offered rates for the load benchmarks")
+    parser.add_argument("--working-orders", default="25,250",
+                        help="comma-separated seeded working-order counts for raft-failover-load")
     parser.add_argument("--output", type=Path, help="save the benchmark JSON")
     args = parser.parse_args()
     binary = args.binary.resolve()
@@ -1238,14 +1477,25 @@ def main():
                 parser.error("raft-commit requires a baseline executable with RAFT_STATS")
             data = raft_commit_benchmark(args.baseline_binary.resolve(), binary, args.orders,
                                          args.trials)
-        elif args.action == "venue-load":
+        elif args.action in ("venue-load", "raft-failover-load"):
+            default_rates = "100,300,700,1400" if args.action == "venue-load" else "200,1400"
             try:
-                rates = [int(rate) for rate in args.rates.split(",")]
+                rates = [int(rate) for rate in (default_rates if args.rates is None else args.rates).split(",")]
             except ValueError:
                 parser.error("rates must be comma-separated positive integers")
             if min(rates) < 1:
                 parser.error("rates must be comma-separated positive integers")
-            data = venue_benchmark(binary, rates, args.orders, args.fault_trials)
+            if args.action == "venue-load":
+                data = venue_benchmark(binary, rates, args.orders, args.fault_trials)
+            else:
+                try:
+                    working_orders = [int(size) for size in args.working_orders.split(",")]
+                except ValueError:
+                    parser.error("working-order counts must be comma-separated integers")
+                if min(working_orders) < 25 or args.orders < 11:
+                    parser.error("raft-failover-load needs at least 25 working orders and 11 events per phase")
+                data = raft_failover_load_benchmark(binary, rates, working_orders, args.orders,
+                                                    args.trials)
         else:
             data = benchmark(binary, args.orders, args.trials, args.fault_trials, args.include_raft)
         result = json.dumps(data, indent=2) + "\n"

@@ -1,0 +1,859 @@
+{
+  "host": "Darwin 27.2.0 arm64",
+  "events_per_phase": 200,
+  "trials_per_condition": 10,
+  "conditions": [
+    {
+      "seeded_working_orders": 25,
+      "offered_events_per_second": 200,
+      "trials": [
+        {
+          "working_orders_at_crash": 210,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 105,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 216,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 440.781,
+          "crash_to_ready_ms": 521.793,
+          "crash_to_first_new_order_ms": 523.224,
+          "election_to_ready_ms": 81.012
+        },
+        {
+          "working_orders_at_crash": 210,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 121,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 216,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 518.387,
+          "crash_to_ready_ms": 602.907,
+          "crash_to_first_new_order_ms": 604.451,
+          "election_to_ready_ms": 84.521
+        },
+        {
+          "working_orders_at_crash": 210,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 94,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 216,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 379.47,
+          "crash_to_ready_ms": 467.692,
+          "crash_to_first_new_order_ms": 469.116,
+          "election_to_ready_ms": 88.221
+        },
+        {
+          "working_orders_at_crash": 210,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 123,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 216,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 527.365,
+          "crash_to_ready_ms": 609.798,
+          "crash_to_first_new_order_ms": 611.192,
+          "election_to_ready_ms": 82.434
+        },
+        {
+          "working_orders_at_crash": 210,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 122,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 216,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 516.821,
+          "crash_to_ready_ms": 605.591,
+          "crash_to_first_new_order_ms": 607.056,
+          "election_to_ready_ms": 88.77
+        },
+        {
+          "working_orders_at_crash": 210,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 106,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 216,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 425.207,
+          "crash_to_ready_ms": 528.594,
+          "crash_to_first_new_order_ms": 530.537,
+          "election_to_ready_ms": 103.387
+        },
+        {
+          "working_orders_at_crash": 210,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 109,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 216,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 452.136,
+          "crash_to_ready_ms": 542.174,
+          "crash_to_first_new_order_ms": 546.185,
+          "election_to_ready_ms": 90.038
+        },
+        {
+          "working_orders_at_crash": 210,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 115,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 216,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 487.264,
+          "crash_to_ready_ms": 571.886,
+          "crash_to_first_new_order_ms": 575.672,
+          "election_to_ready_ms": 84.623
+        },
+        {
+          "working_orders_at_crash": 210,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 127,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 216,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 536.558,
+          "crash_to_ready_ms": 631.21,
+          "crash_to_first_new_order_ms": 632.717,
+          "election_to_ready_ms": 94.652
+        },
+        {
+          "working_orders_at_crash": 210,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 119,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 216,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 492.791,
+          "crash_to_ready_ms": 591.131,
+          "crash_to_first_new_order_ms": 592.473,
+          "election_to_ready_ms": 98.339
+        }
+      ],
+      "summary": {
+        "crash_to_election_ms": {
+          "median": 490.028,
+          "min": 379.47,
+          "max": 536.558
+        },
+        "crash_to_ready_ms": {
+          "median": 581.508,
+          "min": 467.692,
+          "max": 631.21
+        },
+        "crash_to_first_new_order_ms": {
+          "median": 584.072,
+          "min": 469.116,
+          "max": 632.717
+        },
+        "election_to_ready_ms": {
+          "median": 88.495,
+          "min": 81.012,
+          "max": 103.387
+        },
+        "working_orders_at_crash": {
+          "median": 210.0,
+          "min": 210,
+          "max": 210
+        },
+        "max_precrash_driver_queue": {
+          "median": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "precrash_driver_queue_at_kill": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "seeded_working_orders": 25,
+      "offered_events_per_second": 1400,
+      "trials": [
+        {
+          "working_orders_at_crash": 99,
+          "max_precrash_driver_queue": 88,
+          "precrash_driver_queue_at_kill": 87,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 81,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 87
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 102,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 399.138,
+          "crash_to_ready_ms": 450.094,
+          "crash_to_first_new_order_ms": 452.182,
+          "election_to_ready_ms": 50.956
+        },
+        {
+          "working_orders_at_crash": 100,
+          "max_precrash_driver_queue": 87,
+          "precrash_driver_queue_at_kill": 86,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 82,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 86
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 103,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 484.709,
+          "crash_to_ready_ms": 522.245,
+          "crash_to_first_new_order_ms": 523.91,
+          "election_to_ready_ms": 37.536
+        },
+        {
+          "working_orders_at_crash": 84,
+          "max_precrash_driver_queue": 104,
+          "precrash_driver_queue_at_kill": 104,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 64,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 104
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 86,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 563.152,
+          "crash_to_ready_ms": 605.225,
+          "crash_to_first_new_order_ms": 606.65,
+          "election_to_ready_ms": 42.073
+        },
+        {
+          "working_orders_at_crash": 110,
+          "max_precrash_driver_queue": 77,
+          "precrash_driver_queue_at_kill": 76,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 92,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 76
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 113,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 557.667,
+          "crash_to_ready_ms": 643.023,
+          "crash_to_first_new_order_ms": 644.882,
+          "election_to_ready_ms": 85.356
+        },
+        {
+          "working_orders_at_crash": 108,
+          "max_precrash_driver_queue": 79,
+          "precrash_driver_queue_at_kill": 78,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 90,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 78
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 111,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 496.43,
+          "crash_to_ready_ms": 552.447,
+          "crash_to_first_new_order_ms": 554.079,
+          "election_to_ready_ms": 56.017
+        },
+        {
+          "working_orders_at_crash": 88,
+          "max_precrash_driver_queue": 101,
+          "precrash_driver_queue_at_kill": 101,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 67,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 101
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 90,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 469.113,
+          "crash_to_ready_ms": 522.862,
+          "crash_to_first_new_order_ms": 525.397,
+          "election_to_ready_ms": 53.749
+        },
+        {
+          "working_orders_at_crash": 90,
+          "max_precrash_driver_queue": 99,
+          "precrash_driver_queue_at_kill": 99,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 69,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 99
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 92,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 521.014,
+          "crash_to_ready_ms": 565.314,
+          "crash_to_first_new_order_ms": 567.011,
+          "election_to_ready_ms": 44.301
+        },
+        {
+          "working_orders_at_crash": 111,
+          "max_precrash_driver_queue": 75,
+          "precrash_driver_queue_at_kill": 75,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 93,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 75
+          },
+          "venue_events_added_during_recovery": 2,
+          "orders_audited_at_recovery": 115,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 507.098,
+          "crash_to_ready_ms": 571.628,
+          "crash_to_first_new_order_ms": 572.919,
+          "election_to_ready_ms": 64.531
+        },
+        {
+          "working_orders_at_crash": 96,
+          "max_precrash_driver_queue": 91,
+          "precrash_driver_queue_at_kill": 90,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 78,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 90
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 99,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 431.814,
+          "crash_to_ready_ms": 487.706,
+          "crash_to_first_new_order_ms": 489.517,
+          "election_to_ready_ms": 55.892
+        },
+        {
+          "working_orders_at_crash": 113,
+          "max_precrash_driver_queue": 74,
+          "precrash_driver_queue_at_kill": 73,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 95,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 73
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 116,
+          "orders_audited_after_retries": 406,
+          "crash_to_election_ms": 377.294,
+          "crash_to_ready_ms": 429.18,
+          "crash_to_first_new_order_ms": 430.994,
+          "election_to_ready_ms": 51.887
+        }
+      ],
+      "summary": {
+        "crash_to_election_ms": {
+          "median": 490.57,
+          "min": 377.294,
+          "max": 563.152
+        },
+        "crash_to_ready_ms": {
+          "median": 537.654,
+          "min": 429.18,
+          "max": 643.023
+        },
+        "crash_to_first_new_order_ms": {
+          "median": 539.738,
+          "min": 430.994,
+          "max": 644.882
+        },
+        "election_to_ready_ms": {
+          "median": 52.818,
+          "min": 37.536,
+          "max": 85.356
+        },
+        "working_orders_at_crash": {
+          "median": 99.5,
+          "min": 84,
+          "max": 113
+        },
+        "max_precrash_driver_queue": {
+          "median": 87.5,
+          "min": 74,
+          "max": 104
+        },
+        "precrash_driver_queue_at_kill": {
+          "median": 86.5,
+          "min": 73,
+          "max": 104
+        }
+      }
+    },
+    {
+      "seeded_working_orders": 250,
+      "offered_events_per_second": 200,
+      "trials": [
+        {
+          "working_orders_at_crash": 435,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 139,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 441,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 510.45,
+          "crash_to_ready_ms": 690.426,
+          "crash_to_first_new_order_ms": 692.625,
+          "election_to_ready_ms": 179.976
+        },
+        {
+          "working_orders_at_crash": 435,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 141,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 441,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 539.065,
+          "crash_to_ready_ms": 703.408,
+          "crash_to_first_new_order_ms": 705.884,
+          "election_to_ready_ms": 164.342
+        },
+        {
+          "working_orders_at_crash": 435,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 133,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 441,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 511.47,
+          "crash_to_ready_ms": 662.165,
+          "crash_to_first_new_order_ms": 664.102,
+          "election_to_ready_ms": 150.695
+        },
+        {
+          "working_orders_at_crash": 435,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 140,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 441,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 546.394,
+          "crash_to_ready_ms": 695.428,
+          "crash_to_first_new_order_ms": 697.519,
+          "election_to_ready_ms": 149.034
+        },
+        {
+          "working_orders_at_crash": 435,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 118,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 441,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 462.4,
+          "crash_to_ready_ms": 584.121,
+          "crash_to_first_new_order_ms": 586.152,
+          "election_to_ready_ms": 121.721
+        },
+        {
+          "working_orders_at_crash": 435,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 118,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 441,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 444.227,
+          "crash_to_ready_ms": 588.538,
+          "crash_to_first_new_order_ms": 590.726,
+          "election_to_ready_ms": 144.311
+        },
+        {
+          "working_orders_at_crash": 435,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 108,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 441,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 396.247,
+          "crash_to_ready_ms": 534.092,
+          "crash_to_first_new_order_ms": 536.112,
+          "election_to_ready_ms": 137.845
+        },
+        {
+          "working_orders_at_crash": 435,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 137,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 441,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 547.854,
+          "crash_to_ready_ms": 682.476,
+          "crash_to_first_new_order_ms": 684.764,
+          "election_to_ready_ms": 134.623
+        },
+        {
+          "working_orders_at_crash": 435,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 134,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 441,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 535.344,
+          "crash_to_ready_ms": 668.291,
+          "crash_to_first_new_order_ms": 669.71,
+          "election_to_ready_ms": 132.947
+        },
+        {
+          "working_orders_at_crash": 435,
+          "max_precrash_driver_queue": 1,
+          "precrash_driver_queue_at_kill": 0,
+          "scheduled_arrivals_before_ready": 131,
+          "initial_outcomes": {
+            "SUCCESS": 200
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 441,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 532.165,
+          "crash_to_ready_ms": 653.387,
+          "crash_to_first_new_order_ms": 655.599,
+          "election_to_ready_ms": 121.222
+        }
+      ],
+      "summary": {
+        "crash_to_election_ms": {
+          "median": 521.817,
+          "min": 396.247,
+          "max": 547.854
+        },
+        "crash_to_ready_ms": {
+          "median": 665.228,
+          "min": 534.092,
+          "max": 703.408
+        },
+        "crash_to_first_new_order_ms": {
+          "median": 666.906,
+          "min": 536.112,
+          "max": 705.884
+        },
+        "election_to_ready_ms": {
+          "median": 141.078,
+          "min": 121.222,
+          "max": 179.976
+        },
+        "working_orders_at_crash": {
+          "median": 435.0,
+          "min": 435,
+          "max": 435
+        },
+        "max_precrash_driver_queue": {
+          "median": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "precrash_driver_queue_at_kill": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "seeded_working_orders": 250,
+      "offered_events_per_second": 1400,
+      "trials": [
+        {
+          "working_orders_at_crash": 317,
+          "max_precrash_driver_queue": 97,
+          "precrash_driver_queue_at_kill": 96,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 72,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 96
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 319,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 531.891,
+          "crash_to_ready_ms": 635.048,
+          "crash_to_first_new_order_ms": 636.747,
+          "election_to_ready_ms": 103.156
+        },
+        {
+          "working_orders_at_crash": 339,
+          "max_precrash_driver_queue": 72,
+          "precrash_driver_queue_at_kill": 71,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 97,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 71
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 342,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 421.304,
+          "crash_to_ready_ms": 544.664,
+          "crash_to_first_new_order_ms": 546.606,
+          "election_to_ready_ms": 123.361
+        },
+        {
+          "working_orders_at_crash": 339,
+          "max_precrash_driver_queue": 73,
+          "precrash_driver_queue_at_kill": 71,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 97,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 71
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 342,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 449.491,
+          "crash_to_ready_ms": 642.317,
+          "crash_to_first_new_order_ms": 644.771,
+          "election_to_ready_ms": 192.826
+        },
+        {
+          "working_orders_at_crash": 334,
+          "max_precrash_driver_queue": 78,
+          "precrash_driver_queue_at_kill": 78,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 90,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 78
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 337,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 881.298,
+          "crash_to_ready_ms": 1010.479,
+          "crash_to_first_new_order_ms": 1012.122,
+          "election_to_ready_ms": 129.181
+        },
+        {
+          "working_orders_at_crash": 336,
+          "max_precrash_driver_queue": 75,
+          "precrash_driver_queue_at_kill": 75,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 93,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 75
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 339,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 568.377,
+          "crash_to_ready_ms": 662.546,
+          "crash_to_first_new_order_ms": 664.08,
+          "election_to_ready_ms": 94.168
+        },
+        {
+          "working_orders_at_crash": 314,
+          "max_precrash_driver_queue": 100,
+          "precrash_driver_queue_at_kill": 100,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 68,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 100
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 316,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 513.04,
+          "crash_to_ready_ms": 677.806,
+          "crash_to_first_new_order_ms": 682.221,
+          "election_to_ready_ms": 164.766
+        },
+        {
+          "working_orders_at_crash": 329,
+          "max_precrash_driver_queue": 82,
+          "precrash_driver_queue_at_kill": 82,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 86,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 82
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 332,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 397.66,
+          "crash_to_ready_ms": 540.123,
+          "crash_to_first_new_order_ms": 541.713,
+          "election_to_ready_ms": 142.463
+        },
+        {
+          "working_orders_at_crash": 333,
+          "max_precrash_driver_queue": 79,
+          "precrash_driver_queue_at_kill": 78,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 90,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 78
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 336,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 490.467,
+          "crash_to_ready_ms": 607.931,
+          "crash_to_first_new_order_ms": 610.386,
+          "election_to_ready_ms": 117.464
+        },
+        {
+          "working_orders_at_crash": 313,
+          "max_precrash_driver_queue": 100,
+          "precrash_driver_queue_at_kill": 100,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 68,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 100
+          },
+          "venue_events_added_during_recovery": 0,
+          "orders_audited_at_recovery": 315,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 542.727,
+          "crash_to_ready_ms": 654.228,
+          "crash_to_first_new_order_ms": 655.809,
+          "election_to_ready_ms": 111.501
+        },
+        {
+          "working_orders_at_crash": 333,
+          "max_precrash_driver_queue": 78,
+          "precrash_driver_queue_at_kill": 78,
+          "scheduled_arrivals_before_ready": 200,
+          "initial_outcomes": {
+            "SUCCESS": 90,
+            "TRANSPORT_ERROR": 32,
+            "DEFERRED": 78
+          },
+          "venue_events_added_during_recovery": 2,
+          "orders_audited_at_recovery": 337,
+          "orders_audited_after_retries": 631,
+          "crash_to_election_ms": 553.401,
+          "crash_to_ready_ms": 656.394,
+          "crash_to_first_new_order_ms": 657.967,
+          "election_to_ready_ms": 102.994
+        }
+      ],
+      "summary": {
+        "crash_to_election_ms": {
+          "median": 522.466,
+          "min": 397.66,
+          "max": 881.298
+        },
+        "crash_to_ready_ms": {
+          "median": 648.273,
+          "min": 540.123,
+          "max": 1010.479
+        },
+        "crash_to_first_new_order_ms": {
+          "median": 650.29,
+          "min": 541.713,
+          "max": 1012.122
+        },
+        "election_to_ready_ms": {
+          "median": 120.412,
+          "min": 94.168,
+          "max": 192.826
+        },
+        "working_orders_at_crash": {
+          "median": 333.0,
+          "min": 313,
+          "max": 339
+        },
+        "max_precrash_driver_queue": {
+          "median": 78.5,
+          "min": 72,
+          "max": 100
+        },
+        "precrash_driver_queue_at_kill": {
+          "median": 78.0,
+          "min": 71,
+          "max": 100
+        }
+      }
+    }
+  ]
+}

@@ -185,6 +185,25 @@ The driver scheduled 250 new submissions per rate independently of previous resp
 
 At 300 orders/s, median intent commit, venue RPC, and report commit took 0.419 ms, 0.231 ms, and 0.441 ms respectively. At 1,400 orders/s, p99 server processing was 2.921 ms while p99 driver queue time reached 257.347 ms. The higher offered rates produced a backlog in these short loopback workloads. [Venue and load trial data](experiments/venue_evaluation.json)
 
+### Fenced Raft failover under load
+
+We ran a 2×2 experiment with 25 or 250 seeded working orders at 200 or 1,400 offered events/s. Each phase scheduled 200 operations, comprising 190 submissions, five fills, and five cancels. The seeded orders gave the fill and cancel operations distinct targets. The driver killed the leader after scheduling the first phase and took a venue watermark for counting working orders at the start of the outage. The simulator applied five additional partial fills while the leader was down. Second-phase arrivals followed the same fixed schedule, with delivery held until the recovery audit finished.
+
+The driver recorded when it observed a higher-term leader and when that leader replied `READY`. It then read the venue watermark and submitted one probe order on a separate instrument. The probe timing includes that watermark read and excludes the audit. Before releasing queued requests, the audit compared the OMS and venue order states, checked the five outage fills and acknowledged operations, and independently calculated filled position and reserved exposure from venue state. After replaying uncertain requests with their original IDs and draining queued work, the harness verified all orders and checked the venue's receipt count for duplicate effects.
+
+All 40 trials passed both audits, with no duplicate effects across 20,740 final order cases. Each row summarizes ten trials on one arm64 macOS host. The timing columns show medians in milliseconds. The election-to-`READY` column uses the paired interval from each trial.
+
+| Seeded orders | Offered events/s | Working at crash | Crash to election | Election to `READY` | Crash to `READY` | Crash to first new order |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 25 | 200 | 210 | 490.0 | 88.5 | 581.5 | 584.1 |
+| 25 | 1,400 | 99.5 | 490.6 | 52.8 | 537.7 | 539.7 |
+| 250 | 200 | 435 | 521.8 | 141.1 | 665.2 | 666.9 |
+| 250 | 1,400 | 333 | 522.5 | 120.4 | 648.3 | 650.3 |
+
+Election accounted for most of the downtime in all four conditions. At both rates, the larger working book took longer to reconcile after election. At 1,400 offered events/s the driver had a median of 78–86.5 requests queued at the crash, compared with zero at 200 events/s. Fewer submissions reached the venue before the crash at the higher rate, yielding a smaller working book in each matched seed condition. The experiment therefore measures recovery for different realized book sizes and backlogs together. The dedicated probe measures when one new order can succeed. The time to drain the queued workload falls outside that interval. [Raw trial data](experiments/raft_failover_load_results.json)
+
+![Fenced Raft failover timing by offered rate and working-order count. Points show medians and lines show observed ranges.](experiments/raft_failover_load.png)
+
 ## Reproduction
 
 ```sh
@@ -193,6 +212,7 @@ make benchmark BENCHMARK_ARGS='--orders 500 --trials 3 --fault-trials 15 --outpu
 make benchmark BENCHMARK_ARGS='--include-raft --orders 250 --trials 4 --fault-trials 12 --output build/final_modes_results.json'
 python3 experiments/evaluate.py raft-slow-follower --orders 25 --trials 3 --output build/raft_slow_follower.json
 python3 experiments/evaluate.py venue-load --orders 250 --rates 100,300,700,1400 --fault-trials 5 --output build/venue_evaluation.json
+python3 experiments/evaluate.py raft-failover-load --orders 200 --working-orders 25,250 --rates 200,1400 --trials 10 --output build/raft_failover_load_results.json
 ```
 
 The [demo guide](DEMO.md) walks through the order lifecycle, the failover demonstration, and how to explain the measurements. To repeat the paired commit-announcement experiment, pass a preserved baseline executable supporting `RAFT_STATS`. [Benchmark driver](experiments/evaluate.py)
@@ -203,6 +223,7 @@ The [demo guide](DEMO.md) walks through the order lifecycle, the failover demons
 | --- | --- |
 | [Final four-mode results](experiments/final_modes_results.json) | Final build, four steady-state and 12 recovery trials per mode |
 | [Venue evaluation](experiments/venue_evaluation.json) | Time to safe trading and graded offered load |
+| [Fenced Raft failover under load](experiments/raft_failover_load_results.json) | Four load and book-size combinations, ten leader crashes each |
 | [Commit announcements](experiments/raft_commit_coalescing_results.json) | Matched immediate and coalesced announcements |
 | [Healthy follower comparison](experiments/raft_healthy_results.json) | Updated Raft and paired healthy-follower trials |
 | [Stalled follower results](experiments/raft_slow_follower_results.json) | Sequential and parallel replication with a stalled follower |
