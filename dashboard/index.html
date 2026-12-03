@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMS · Failover console</title>
+<style>
+:root{color-scheme:dark;--bg:#10161a;--panel:#172024;--line:#344247;--muted:#acbcbd;--mint:#98e6bd;--amber:#ffd38f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f1f5ee;font:16px/1.5 Inter,system-ui,sans-serif}main,header>div{max-width:1120px;margin:auto;padding:0 24px}header{border-bottom:1px solid var(--line);padding:18px 0}header>div,.hero,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:750;letter-spacing:.04em}.mark{color:var(--mint);margin-right:8px}.meta,small,th{color:var(--muted)}.hero{margin:36px 0 24px}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.06em;margin:0;line-height:1.12}h2{font-size:18px;margin:0 0 18px}.hero p{color:var(--muted);margin:7px 0 0}button{cursor:pointer;font:inherit}#run{background:var(--mint);color:#11241f;border:none;border-radius:6px;padding:11px 18px;font-weight:700}button:disabled{cursor:default;opacity:.6}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:32px}.panel{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.wide{grid-column:1/-1}.nodes,.metrics{display:flex;gap:12px}.node,.metric{flex:1}.node{border:1px solid var(--line);border-radius:6px;padding:12px 16px}.node b{text-transform:capitalize}.role{display:block;color:var(--muted);font:14px/1.7 monospace}.leader{border-color:var(--mint)}.leader .role{color:var(--mint)}.stopped .role{color:var(--amber)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid var(--line);padding:10px 3px}td:first-child,th:first-child{text-align:left}th{font-size:13px;font-weight:500}.metrics{margin:18px 0}.metric strong{display:block;font:600 26px/1.3 monospace;color:var(--mint)}.metric small{font-size:13px}.status{color:var(--mint)}#events{display:grid;gap:4px}.event{text-align:left;border:0;border-left:2px solid var(--line);background:transparent;color:var(--muted);padding:6px 10px;font-size:14px}.event[aria-current=true]{border-color:var(--mint);color:#fff;background:#23332e}.hint{color:var(--muted);font-size:14px}.row h2{margin:0}.row{margin-bottom:14px}@media(max-width:720px){.grid{grid-template-columns:1fr}.nodes{flex-wrap:wrap}.hero{align-items:flex-start;flex-direction:column}.panel{padding:17px}.meta{font-size:13px}}
+</style>
+<header><div><span class="brand"><span class="mark">▥</span> OMS Console</span><span class="meta">IE 421 &nbsp;/&nbsp; Group 05</span></div></header>
+<main><section class="hero"><div><h1>Failover console</h1><p>Three-node Raft cluster with a simulated exchange.</p></div><button id="run">▶ &nbsp; Run failover demo</button></section>
+<div class="grid"><section class="panel wide"><div class="row"><h2>Cluster</h2><small id="term">Awaiting run</small></div><div class="nodes" id="nodes"></div></section>
+<section class="panel"><div class="row"><h2>Order recovery</h2><small>ES · Buy 10</small></div><table><thead><tr><th>Source</th><th>State</th><th>Filled</th><th>Working</th></tr></thead><tbody id="orders"></tbody></table>
+<div class="metrics"><div class="metric"><small>Crash to election</small><strong id="election">—</strong></div><div class="metric"><small>Crash to READY</small><strong id="ready">—</strong></div></div><div class="hint">Reserved exposure &nbsp; <b id="risk">—</b></div></section>
+<section class="panel"><div class="row"><h2>Event timeline</h2><small class="status" id="status" role="status">Idle</small></div><div id="events"></div><p class="hint" id="hint">Start the demo to observe leader election and order recovery.</p></section></div></main>
+<script>
+const el = id => document.getElementById(id);
+let frames = [], running = false;
+function render(index) {
+  const s = frames[index] || {};
+  el('nodes').replaceChildren(...['alpha','bravo','charlie'].map(name => {
+    const role = !s.term ? 'Awaiting run' : s.stopped === name ? 'Stopped' : s.leader === name ? 'Leader' : s.leader ? 'Follower' : 'Election pending';
+    const box = document.createElement('div');
+    box.className = 'node ' + role.toLowerCase();
+    box.innerHTML = '<b>'+name+'</b><span class="role">'+role+'</span>';
+    return box;
+  }));
+  el('term').textContent = s.term ? 'Term '+s.term+' · '+s.trading : 'Awaiting run';
+  const rows = [['Exchange',s.venue,s.venue_filled,s.venue ? 10-s.venue_filled : null],['OMS',s.oms,s.oms_filled,s.working]];
+  el('orders').replaceChildren(...rows.map(row => {
+    const tr=document.createElement('tr');
+    for(const value of row) tr.insertCell().textContent=value ?? '—';
+    return tr;
+  }));
+  el('risk').textContent=s.reserved == null ? '—' : s.reserved+' units';
+  for(const [id,value] of [['election',s.election_ms],['ready',s.ready_ms]]) el(id).textContent=value == null ? '—' : value+' ms';
+  el('events').replaceChildren(...frames.map((frame,i) => {
+    const b=document.createElement('button');
+    b.className='event'; b.textContent=frame.title; b.setAttribute('aria-current',String(i===index));
+    b.onclick=()=>render(i); return b;
+  }));
+}
+el('run').onclick=async()=>{
+  if(running)return;
+  running=true; el('run').disabled=true; frames=[]; render(-1);
+  el('status').textContent='Live'; el('hint').textContent='Starting local processes…';
+  try {
+    const response=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'}});
+    if(!response.ok)throw Error(response.status===409?'Another demo is running.':'Request failed ('+response.status+').');
+    const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer='';
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      buffer+=value;
+      const lines=buffer.split('\n'); buffer=lines.pop();
+      for(const line of lines){
+        const event=JSON.parse(line);
+        if(event.error)throw Error(event.error);
+        frames.push({...frames.at(-1),...event}); render(frames.length-1);
+        el('hint').textContent='';
+      }
+    }
+    if(!frames.at(-1)?.resumed)throw Error('The run ended before trading resumed.');
+    el('status').textContent='Completed'; el('hint').textContent='Select an event to inspect its recorded state.';
+  } catch(error){el('status').textContent='Run failed';el('hint').textContent=error.message;}
+  finally{running=false;el('run').disabled=false;}
+};
+render(-1);
+</script></html>

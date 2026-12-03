@@ -158,3 +158,7 @@ Use the [technical report](REPORT.md) for the figures and the explanations of wh
 - **Performance.** Use the final four-mode comparison for healthy, single-client traffic. Use the fixed-arrival-rate experiment to show how the queue grows at higher offered rates. State that these measurements came from a single host and a simulated venue.
 
 The runnable harness and results are linked from the [README](README.md#tests-and-benchmark).
+
+## Browser dashboard
+
+Run `make dashboard` and open http://127.0.0.1:8421. Select **Run failover demo** to start a fresh local exchange and three Raft nodes. Events appear as the scenario runs. After completion, select any event to inspect the order and cluster at that point. The final snapshot stays visible after the test processes exit. Stop the dashboard with Ctrl-C.

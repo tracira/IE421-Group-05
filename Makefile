@@ -17,3 +17,7 @@ test: build/oms
 
 benchmark: build/oms
 	python3 experiments/evaluate.py benchmark --binary build/oms $(BENCHMARK_ARGS)
+
+.PHONY: dashboard
+dashboard: build/oms
+	python3 experiments/dashboard.py

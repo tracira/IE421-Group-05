@@ -618,7 +618,11 @@ def gateway_fencing_and_risk(binary):
         expect(rpc(exchange, "GET must-not-exist"), "ERR UNKNOWN_ORDER")
 
 
-def raft_venue_recovery_scenario(binary):
+def raft_venue_recovery_scenario(binary, observe=None):
+    def emit(title, **fields):
+        if observe is not None:
+            observe(title, fields)
+
     with lab(binary) as cluster:
         options = ("--gateway-session", "desk")
         exchange = cluster.start("exchange", "exchange", flags=options)
@@ -627,25 +631,33 @@ def raft_venue_recovery_scenario(binary):
             start_raft_node(cluster, name, addresses, exchange, extra_flags=options)
         old_name, old, term = raft_leader(addresses)
         expect(rpc(old, "READY"), "OK READY")
+        emit("Cluster ready", leader=old_name, term=term, trading="Ready")
         expect(rpc(exchange, "DROP_NEXT SUBMIT"), "OK")
         expect(rpc(old, "SUBMIT s1 trade 10 ES BUY 100"), "ERR UNAVAILABLE")
         expect(rpc(exchange, "GET trade"), "OK trade OPEN 0 10 1")
 
+        emit("Exchange accepted order · acknowledgment lost", venue="OPEN", venue_filled=0, trading="Acknowledgment lost")
+
         started = time.perf_counter()
         cluster.kill(old_name)
+        emit("Leader stopped", stopped=old_name, leader=None, trading="Unavailable")
         expect(venue_fill(exchange, "f1", "trade", 4), "REPORT trade 2 PARTIAL 4")
-        _, leader, _ = raft_leader(addresses, excluded=(old_name,), after_term=term,
+        emit("Exchange filled 4 units", venue="PARTIAL", venue_filled=4)
+        new_name, leader, new_term = raft_leader(addresses, excluded=(old_name,), after_term=term,
                                    require_committed=False)
         elected = time.perf_counter()
+        emit("Replacement elected", leader=new_name, term=new_term, trading="Recovering", election_ms=round((elected-started)*1000, 1))
         expect(rpc(leader, "READY"), "OK READY")
         ready = time.perf_counter()
 
         expect(rpc(leader, "GET trade"), "OK trade PARTIAL 4 10 2")
         expect(rpc(leader, "RISK ES"), "OK RISK ES 4 6 0 10")
+        emit("Order and exposure verified", oms="PARTIAL", oms_filled=4, working=6, reserved=10, trading="Ready", ready_ms=round((ready-started)*1000, 1))
         expect(rpc(leader, "RECONCILE"), "OK 1")
         expect(rpc(leader, "RISK ES"), "OK RISK ES 4 6 0 10")
         expect(rpc(exchange, "STATUS"), "OK EXCHANGE 1 2")
         expect(rpc(leader, "SUBMIT s2 fresh 1 ES SELL 100"), "OK fresh OPEN 0 1 1")
+        emit("First new order accepted", resumed=True)
         return {
             "crash_to_election_ms": round((elected - started) * 1000, 3),
             "crash_to_safe_ms": round((ready - started) * 1000, 3),
