@@ -11,7 +11,7 @@ make
 make test
 ```
 
-The 18 integration suites cover WAL corruption and recovery, both primary-backup modes, Raft failover and partitions, venue replay, stale gateway writes, and pre-trade risk. The automated venue recovery case also tests asynchronous promotion when the replacement has no local record of the order.
+The 19 integration suites and three selective-recovery fault schedules cover WAL corruption and recovery, both primary-backup modes, Raft failover and partitions, venue replay and snapshots, stale gateway writes, and pre-trade risk. The automated venue recovery case also tests asynchronous promotion when the replacement has no local record of the order.
 
 ## Start a fenced Raft cluster
 
@@ -161,4 +161,35 @@ The runnable harness and results are linked from the [README](README.md#tests-an
 
 ## Browser dashboard
 
-Run `make dashboard` and open http://127.0.0.1:8421. Select **Run failover demo** to start a fresh local exchange and three Raft nodes. Events appear as the scenario runs. After completion, select any event to inspect the order and cluster at that point. The final snapshot stays visible after the test processes exit. Stop the dashboard with Ctrl-C.
+Run `python3 -m experiments.incident_test` after `make` to exercise the guided incident without a browser. The controller in [experiments/incident.py](experiments/incident.py) can pause after the venue fills four units and resume with either `READY` or a retry of the original submission. The test checks both paths and verifies the venue feed has one submission, its opening report, and exactly one fill report.
+
+Run `make dashboard` and open http://127.0.0.1:8421. Select **Start incident**, place the order with the dropped acknowledgment, stop the original leader, and fill four units at the exchange. The trader sees **Status unknown** while the exchange shows the fill. Refresh the page during the outage to reconnect to the same session.
+
+Choose **Recover without retry** or **Retry original order**. The final trader and exchange views agree on 4 filled and 6 working. Expand **Why is trading ready?** to see the observed election, venue claim, RPC evidence, and risk check. Select an earlier timeline event to inspect what was known at that point, then use **Back to live**. **Close incident** stops the lab and leaves the timeline visible in the page.
+
+Select **One-click demo** in the navigation to run the automated presentation. After it completes, select an event to inspect the order and cluster at that point. Stop the dashboard with Ctrl-C.
+
+### Save and rerun an incident
+
+1. Select **Download recording** to save the scenario, ordered actions, observed events, and final assertions as a versioned JSON file.
+2. Select **View recording** and choose the file. The page reads it locally and uses the same timeline and order views. This also works for a recording saved before a dashboard restart. Partial and failed recordings remain inspectable.
+3. Close any live incident, open a complete recording, and select **Rerun on fresh cluster**. The rerun waits for the same observed conditions before each action and cleans up its processes when done. A different elected node or timing is fine. The comparison checks the lost reply, higher-term replacement, venue takeover, READY, order state, reserved exposure, and the durable submit and fill counts.
+4. Use **View original** to revisit the input and **Download recording** on the result to save the new trace. A mismatch shows the first differing assertion with its expected and observed values.
+
+### Guided incident API
+
+The guided session runs in the dashboard server. A client can disconnect and use `GET /api/incidents` to rediscover the active incident while the server is running. One guided session or one one-click demo can use the lab slot at a time.
+
+| Request | Use |
+| --- | --- |
+| `POST /api/incidents` with `{}` | Create a session and start the cluster. A conflict includes the active session ID when a guided session already exists. |
+| `GET /api/incidents/{id}?after=0` | Read the phase, allowed actions and their arguments, and events after the given sequence. Use the last observed sequence as the next cursor. |
+| `POST /api/incidents/{id}/actions` | Send an object such as `{"id":"place-1","action":"submit_with_lost_ack"}`. Poll for `action_finished` or resend the same object to retrieve the current outcome. |
+| `POST /api/incidents/{id}/close` with `{}` | Close the cluster after any running action finishes. The trace remains readable until server shutdown. |
+| `GET /api/incidents/{id}/recording` | Export the current trace and replay inputs. |
+| `POST /api/incidents/rerun` with a recording | Validate a complete recording and start a fresh replay session. |
+| `GET /api/incidents/{id}/source` | Read the input recording for a rerun. |
+
+Send JSON writes with `Content-Type: application/json` and `Origin: http://127.0.0.1:8421`. A caller should use a new action ID for each new operator action. To retry the trading request, use `retry_original_submission` with `"args":{"reconnect":false}` for the stopped original endpoint, or `"args":{"reconnect":true}` once the venue fill is confirmed. The trading request ID stays the same across both retries.
+
+The event journal records observation times in elapsed monotonic nanoseconds from session creation. For readiness it records the higher-term leader, first successful venue claim in that term, replay and snapshot RPCs, the `READY` response, and the order and risk checks. Reading the journal sends zero OMS or exchange commands.
