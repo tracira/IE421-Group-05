@@ -170,9 +170,15 @@ Enable `--venue-recovery on` on every OMS node in a primary-backup or Raft deplo
 
 The exchange's `VENUE_HEAD` returns the latest durable feed sequence. `VENUE_NEXT <after>` returns the next submission or identified execution report. `OPEN_AT <after> <watermark>` pages through working orders as of the selected watermark. The OMS journals its replay cursor and matches reports by order sequence, venue order ID, and execution ID. With venue recovery enabled, generate simulated fills with `FILL` and ingest them through `RECONCILE` or the refresh before the next submission.
 
+Use `--snapshot-page-size 32` on the nodes to fetch up to 32 working orders per snapshot request. The default is one working order per request. In a Raft deployment with venue recovery, `PROFILE READY` appends `RECOVERY <ran> <replay_ns> <replay_requests> <snapshot_ns> <snapshot_requests> <reconciliation_ns> <reconciliation_requests>` to the readiness reply. A value of zero for `ran` indicates the leader was already recovered and the stage counters are zero. [Controlled recovery study](REPORT.md#controlled-recovery-study)
+
+In a fenced Raft deployment, `--selective-recovery on` lets submissions and `READY <instrument>` reconcile just the requested instrument. `READY` checks global recovery. [Selective recovery protocol and assumptions](experiments/selective/PROTOCOL.md)
+
 For fenced order entry, add `--gateway-session desk` to the exchange and all three Raft nodes in the demo. Use a fresh WAL directory for the fenced demo or reuse WALs from the same session. The simulator records the leader's term and owner and checks both on every submission and cancel at the gateway. A new leader claims the gateway only after it commits an entry in its term. The gateway rejects messages from a superseded owner even if the old leader is still running. This setup assumes trusted processes and models one venue session per exchange instance.
 
 Send a limit order with `SUBMIT <request_id> <order_id> <quantity> <instrument> <BUY|SELL> <price_ticks>`. Set identical risk limits on all three nodes. The defaults are 1,000 units per order, a price band of 1–100,000 ticks, 1,000,000 tick-units of per-order notional, and 2,000 units of reserved exposure per instrument. Override them with `--risk-max-quantity`, `--risk-min-price`, `--risk-max-price`, `--risk-max-notional`, and `--risk-max-exposure`. Reserved exposure is the absolute net filled position plus working buy and sell quantities. A pending cancel continues to reserve its remaining quantity until the execution report arrives.
+
+Add `--risk-max-desk-exposure 10` to **all three fenced Raft nodes** to cap the sum of per-instrument reservations at 10 contracts. This optional cap charges each contract one unit and nets fills only within an instrument. A new order that cannot fit returns `ERR RISK_DESK_EXPOSURE`. Retries use the original ID and consume the original reservation. Treat limit and session configuration as fixed across the deployment. With selective recovery enabled, a new leader can admit an order within the conservative desk reservation before replaying other symbols. If the decision depends on another symbol, it fetches that history first. [Desk admission experiment](REPORT.md#shared-desk-risk-during-recovery)
 
 Use the client port of the elected leader for this example.
 
@@ -189,7 +195,7 @@ The last response is `OK RISK ES 4 6 0 10`. The OMS holds a net long position of
 
 ## Tests and benchmark
 
-`make test` runs 18 integration suites. They cover WAL integrity, idempotent retries, primary-backup and Raft failover, quorum reads during a partition, slow followers, venue-driven recovery, stale gateway ownership, and risk limits. The lost-client-reply tests verify that retrying a committed `SUBMIT` or `CANCEL` after failover adds no duplicate exchange operation.
+`make test` runs 19 integration suites and three selective-recovery fault schedules. They cover WAL integrity, idempotent retries, primary-backup and Raft failover, quorum reads during a partition, slow followers, venue-driven recovery, snapshot pagination, stale gateway ownership, and risk limits. The lost-client-reply tests verify that retrying a committed `SUBMIT` or `CANCEL` after failover adds no duplicate exchange operation.
 
 ```sh
 make benchmark BENCHMARK_ARGS='--include-raft --orders 250 --trials 4 --fault-trials 12 --output build/final_modes_results.json'

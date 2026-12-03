@@ -135,9 +135,10 @@ class Link(socketserver.ThreadingTCPServer):
 
     daemon_threads = True
 
-    def __init__(self, target, drop_success_for=None):
+    def __init__(self, target, drop_success_for=None, observe_reply=None):
         self.target = target
         self.drop_success_for = drop_success_for
+        self.observe_reply = observe_reply
         self.dropped_reply = None
         self.cut = threading.Event()
         self.drop_append_reply = threading.Event()
@@ -163,6 +164,8 @@ class LinkHandler(socketserver.StreamRequestHandler):
         try:
             command = frame.decode("ascii").rstrip("\n")
             reply = rpc(self.server.target, command, timeout=2)
+            if self.server.observe_reply is not None:
+                self.server.observe_reply(command, reply)
             if frame.startswith(b"APPEND ") and self.server.drop_append_reply.is_set():
                 self.server.drop_append_reply.clear()
                 return
@@ -176,8 +179,8 @@ class LinkHandler(socketserver.StreamRequestHandler):
 
 
 @contextmanager
-def link_to(target, *, drop_success_for=None):
-    with Link(target, drop_success_for) as link:
+def link_to(target, *, drop_success_for=None, observe_reply=None):
+    with Link(target, drop_success_for, observe_reply) as link:
         worker = threading.Thread(target=link.serve_forever, kwargs={"poll_interval": 0.02})
         worker.start()
         try:
@@ -1134,6 +1137,41 @@ def venue_working_count(exchange, watermark):
     return count
 
 
+def venue_snapshot_pages(binary):
+    with lab(binary) as cluster:
+        exchange = cluster.start("exchange", "exchange")
+        for index in range(34):
+            # Exercise a full page with maximum-length client identifiers.
+            order = f"{index:064d}"
+            request = f"s{order[1:]}"
+            ok(rpc(exchange, f"SUBMIT {request} {order} 10 {'E' * 64} BUY 100"))
+        watermark = int(ok(rpc(exchange, "VENUE_HEAD")).split()[1])
+        for index in (0, 32):
+            venue_fill(exchange, f"fill-{index}", f"{index:064d}", 10)
+        head = int(ok(rpc(exchange, "VENUE_HEAD")).split()[1])
+
+        def snapshot(through, page_size):
+            cursor = 0
+            records = []
+            while cursor < through:
+                command = (f"OPEN_AT {cursor} {through}" if page_size == 1 else
+                           f"OPEN_PAGE {cursor} {through} {page_size}")
+                page = ok(rpc(exchange, command)).split()[1:]
+                if page == ["NONE"]:
+                    page = []
+                records.extend(page)
+                if len(page) < 3 * page_size:
+                    break
+                cursor = int(page[-3])
+            return records
+
+        for through, count in ((watermark, 34), (head, 32)):
+            legacy = snapshot(through, 1)
+            expect(len(legacy), 3 * count)
+            expect(snapshot(through, 32), legacy)
+        expect(rpc(exchange, f"OPEN_PAGE 0 {head} 33"), "ERR BAD_SNAPSHOT_PAGE_SIZE")
+
+
 def audit_failover_orders(exchange, leader, commands, *, require_all=False):
     instruments = {}
     order_count = 0
@@ -1475,6 +1513,7 @@ def main():
             ("Raft pre-vote keeps the leader when an isolated follower rejoins", raft_pre_vote),
             ("Raft healthy quorum progresses with a stalled follower", raft_parallel_replication),
             ("Venue replay recovers missing partially filled orders before new trading", venue_recovery_scenario),
+            ("Batched venue snapshots match single-row snapshots at fixed watermarks", venue_snapshot_pages),
             ("Gateway fencing survives restart and risk retains pending-cancel exposure", gateway_fencing_and_risk),
             ("Raft recovers a fill after leader crash and validates exposure before new orders",
              raft_venue_recovery_scenario),

@@ -14,6 +14,8 @@ build/oms: $(SOURCES) $(HEADERS)
 
 test: build/oms
 	python3 experiments/evaluate.py test --binary build/oms
+	python3 -m experiments.selective.integration
+	python3 -m experiments.selective.desk
 
 benchmark: build/oms
 	python3 experiments/evaluate.py benchmark --binary build/oms $(BENCHMARK_ARGS)

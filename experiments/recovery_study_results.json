@@ -1,0 +1,2489 @@
+{
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "binary_sha256": "24f16ce7e0928218e6bb0c4d8f3404551935789f70d0eef488428ca3cdcdf6f7",
+  "known_orders": 250,
+  "seed": 42105,
+  "blocks": 10,
+  "trials": [
+    {
+      "block": 1,
+      "run": 1,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 17581958,
+      "crash_to_election_ns": 495704583,
+      "election_to_ready_ns": 137920042,
+      "stages": {
+        "replay": {
+          "ns": 73636500,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 29344625,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 30489417,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 1,
+      "run": 2,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 446735375,
+      "election_to_ready_ns": 16793833,
+      "stages": {
+        "replay": {
+          "ns": 499291,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 713500,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 10760709,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 1,
+      "run": 3,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 17880708,
+      "crash_to_election_ns": 329119166,
+      "election_to_ready_ns": 87575209,
+      "stages": {
+        "replay": {
+          "ns": 73917625,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 219000,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 9743041,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 1,
+      "run": 4,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 373575625,
+      "election_to_ready_ns": 95285292,
+      "stages": {
+        "replay": {
+          "ns": 471917,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 59432500,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 31906041,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 1,
+      "run": 5,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 17756458,
+      "crash_to_election_ns": 425732542,
+      "election_to_ready_ns": 66650833,
+      "stages": {
+        "replay": {
+          "ns": 56875917,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 3114458,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 2784959,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 1,
+      "run": 6,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 17779334,
+      "crash_to_election_ns": 360460500,
+      "election_to_ready_ns": 128021375,
+      "stages": {
+        "replay": {
+          "ns": 91697125,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 1439584,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 29971792,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 1,
+      "run": 7,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 431072542,
+      "election_to_ready_ns": 29146000,
+      "stages": {
+        "replay": {
+          "ns": 740208,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 14042833,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 9330875,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 1,
+      "run": 8,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 532826000,
+      "election_to_ready_ns": 62188750,
+      "stages": {
+        "replay": {
+          "ns": 507125,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 4934750,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 52710292,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 2,
+      "run": 9,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 554336667,
+      "election_to_ready_ns": 64091042,
+      "stages": {
+        "replay": {
+          "ns": 508042,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 4132750,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 56616542,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 2,
+      "run": 10,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18315166,
+      "crash_to_election_ns": 470158958,
+      "election_to_ready_ns": 84135000,
+      "stages": {
+        "replay": {
+          "ns": 74968166,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 2887042,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 2715750,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 2,
+      "run": 11,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 22024709,
+      "crash_to_election_ns": 430858334,
+      "election_to_ready_ns": 84999791,
+      "stages": {
+        "replay": {
+          "ns": 77832417,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 189125,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 2653417,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 2,
+      "run": 12,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 505854417,
+      "election_to_ready_ns": 17621583,
+      "stages": {
+        "replay": {
+          "ns": 414542,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 596083,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 11492000,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 2,
+      "run": 13,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18606500,
+      "crash_to_election_ns": 544300875,
+      "election_to_ready_ns": 130074375,
+      "stages": {
+        "replay": {
+          "ns": 69443334,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 27134667,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 29585500,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 2,
+      "run": 14,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 440454792,
+      "election_to_ready_ns": 93159875,
+      "stages": {
+        "replay": {
+          "ns": 542625,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 56714250,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 31999125,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 2,
+      "run": 15,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 468951917,
+      "election_to_ready_ns": 29208583,
+      "stages": {
+        "replay": {
+          "ns": 488542,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 12066833,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 12523583,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 2,
+      "run": 16,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18650250,
+      "crash_to_election_ns": 380767291,
+      "election_to_ready_ns": 131211084,
+      "stages": {
+        "replay": {
+          "ns": 93969708,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 1514417,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 31917208,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 3,
+      "run": 17,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 37395792,
+      "crash_to_election_ns": 423223375,
+      "election_to_ready_ns": 118266125,
+      "stages": {
+        "replay": {
+          "ns": 107945042,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 3295250,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 3033959,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 3,
+      "run": 18,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 451325166,
+      "election_to_ready_ns": 14493417,
+      "stages": {
+        "replay": {
+          "ns": 294791,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 5613000,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 4645416,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 3,
+      "run": 19,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18448166,
+      "crash_to_election_ns": 543788083,
+      "election_to_ready_ns": 108950542,
+      "stages": {
+        "replay": {
+          "ns": 73827834,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 1396291,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 30597958,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 3,
+      "run": 20,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 528710625,
+      "election_to_ready_ns": 17642459,
+      "stages": {
+        "replay": {
+          "ns": 473375,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 679042,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 12046041,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 3,
+      "run": 21,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18110625,
+      "crash_to_election_ns": 538244750,
+      "election_to_ready_ns": 66524958,
+      "stages": {
+        "replay": {
+          "ns": 58540834,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 220458,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 2966750,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 3,
+      "run": 22,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18094917,
+      "crash_to_election_ns": 551287625,
+      "election_to_ready_ns": 140006209,
+      "stages": {
+        "replay": {
+          "ns": 72707166,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 31197750,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 30746875,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 3,
+      "run": 23,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 554471916,
+      "election_to_ready_ns": 66878667,
+      "stages": {
+        "replay": {
+          "ns": 392834,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 3285584,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 58940709,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 3,
+      "run": 24,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 526438667,
+      "election_to_ready_ns": 105508667,
+      "stages": {
+        "replay": {
+          "ns": 545917,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 68714000,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 32381833,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 4,
+      "run": 25,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 503349959,
+      "election_to_ready_ns": 18168041,
+      "stages": {
+        "replay": {
+          "ns": 556625,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 779042,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 12327958,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 4,
+      "run": 26,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 535975167,
+      "election_to_ready_ns": 63502541,
+      "stages": {
+        "replay": {
+          "ns": 599416,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 5042500,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 53347666,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 4,
+      "run": 27,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 556083542,
+      "election_to_ready_ns": 107290667,
+      "stages": {
+        "replay": {
+          "ns": 739583,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 68835416,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 33472292,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 4,
+      "run": 28,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 17399209,
+      "crash_to_election_ns": 555875292,
+      "election_to_ready_ns": 77921750,
+      "stages": {
+        "replay": {
+          "ns": 70723000,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 199667,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 2799666,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 4,
+      "run": 29,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 19356916,
+      "crash_to_election_ns": 547701291,
+      "election_to_ready_ns": 174447209,
+      "stages": {
+        "replay": {
+          "ns": 105870459,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 32705625,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 31962458,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 4,
+      "run": 30,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 519468208,
+      "election_to_ready_ns": 10884708,
+      "stages": {
+        "replay": {
+          "ns": 209709,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 4694917,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 3976875,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 4,
+      "run": 31,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18307500,
+      "crash_to_election_ns": 394810708,
+      "election_to_ready_ns": 89151333,
+      "stages": {
+        "replay": {
+          "ns": 77770791,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 3173583,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 3775333,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 4,
+      "run": 32,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18176834,
+      "crash_to_election_ns": 440152084,
+      "election_to_ready_ns": 101475208,
+      "stages": {
+        "replay": {
+          "ns": 65754583,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 1401042,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 30947166,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 5,
+      "run": 33,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18319083,
+      "crash_to_election_ns": 432394667,
+      "election_to_ready_ns": 182347666,
+      "stages": {
+        "replay": {
+          "ns": 88255667,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 58311667,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 31880875,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 5,
+      "run": 34,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 497954583,
+      "election_to_ready_ns": 71509625,
+      "stages": {
+        "replay": {
+          "ns": 388666,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 7358125,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 59675208,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 5,
+      "run": 35,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18341417,
+      "crash_to_election_ns": 544857292,
+      "election_to_ready_ns": 83088292,
+      "stages": {
+        "replay": {
+          "ns": 71823708,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 3238208,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 3970708,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 5,
+      "run": 36,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 549930166,
+      "election_to_ready_ns": 14814750,
+      "stages": {
+        "replay": {
+          "ns": 418791,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 5154667,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 4113625,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 5,
+      "run": 37,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 494970708,
+      "election_to_ready_ns": 109521834,
+      "stages": {
+        "replay": {
+          "ns": 581541,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 71146292,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 33490709,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 5,
+      "run": 38,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18708375,
+      "crash_to_election_ns": 453833292,
+      "election_to_ready_ns": 106072541,
+      "stages": {
+        "replay": {
+          "ns": 69670083,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 1388709,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 31666459,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 5,
+      "run": 39,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 544435292,
+      "election_to_ready_ns": 18412666,
+      "stages": {
+        "replay": {
+          "ns": 485500,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 681500,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 12342834,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 5,
+      "run": 40,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 17386167,
+      "crash_to_election_ns": 508724042,
+      "election_to_ready_ns": 126314667,
+      "stages": {
+        "replay": {
+          "ns": 118621125,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 283708,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 3340208,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 6,
+      "run": 41,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 19047125,
+      "crash_to_election_ns": 445388292,
+      "election_to_ready_ns": 112045208,
+      "stages": {
+        "replay": {
+          "ns": 104742291,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 236417,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 3111500,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 6,
+      "run": 42,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18270542,
+      "crash_to_election_ns": 441832917,
+      "election_to_ready_ns": 134720916,
+      "stages": {
+        "replay": {
+          "ns": 122931125,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 4233917,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 3266459,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 6,
+      "run": 43,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 529779583,
+      "election_to_ready_ns": 103901042,
+      "stages": {
+        "replay": {
+          "ns": 561792,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 4729291,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 94741333,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 6,
+      "run": 44,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 481021292,
+      "election_to_ready_ns": 100410958,
+      "stages": {
+        "replay": {
+          "ns": 424167,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 61742584,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 33757459,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 6,
+      "run": 45,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 17918875,
+      "crash_to_election_ns": 353724750,
+      "election_to_ready_ns": 115639584,
+      "stages": {
+        "replay": {
+          "ns": 49844708,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 31201000,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 31695167,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 6,
+      "run": 46,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 512761292,
+      "election_to_ready_ns": 17570416,
+      "stages": {
+        "replay": {
+          "ns": 490125,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 680959,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 10696250,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 6,
+      "run": 47,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 497131417,
+      "election_to_ready_ns": 24916000,
+      "stages": {
+        "replay": {
+          "ns": 384083,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 8689917,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 9919708,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 6,
+      "run": 48,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 19123791,
+      "crash_to_election_ns": 553064458,
+      "election_to_ready_ns": 96978917,
+      "stages": {
+        "replay": {
+          "ns": 60270459,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 1458459,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 30570625,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 7,
+      "run": 49,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 509070708,
+      "election_to_ready_ns": 27649875,
+      "stages": {
+        "replay": {
+          "ns": 464333,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 10359667,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 11323459,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 7,
+      "run": 50,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 523613500,
+      "election_to_ready_ns": 50653958,
+      "stages": {
+        "replay": {
+          "ns": 238333,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 2336250,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 46188167,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 7,
+      "run": 51,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 19648417,
+      "crash_to_election_ns": 488843167,
+      "election_to_ready_ns": 52955833,
+      "stages": {
+        "replay": {
+          "ns": 45568958,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 2877584,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 2642791,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 7,
+      "run": 52,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 20298083,
+      "crash_to_election_ns": 516737375,
+      "election_to_ready_ns": 120313208,
+      "stages": {
+        "replay": {
+          "ns": 83619583,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 1499750,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 31730125,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 7,
+      "run": 53,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18979250,
+      "crash_to_election_ns": 497858917,
+      "election_to_ready_ns": 144083125,
+      "stages": {
+        "replay": {
+          "ns": 74516042,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 32622583,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 32819458,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 7,
+      "run": 54,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 19412083,
+      "crash_to_election_ns": 464884083,
+      "election_to_ready_ns": 66322875,
+      "stages": {
+        "replay": {
+          "ns": 59717042,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 216833,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 2879708,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 7,
+      "run": 55,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 516468042,
+      "election_to_ready_ns": 128788625,
+      "stages": {
+        "replay": {
+          "ns": 500334,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 66730792,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 57810625,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 7,
+      "run": 56,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 498419084,
+      "election_to_ready_ns": 16478875,
+      "stages": {
+        "replay": {
+          "ns": 441291,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 633125,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 11133458,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 8,
+      "run": 57,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 548102500,
+      "election_to_ready_ns": 29269333,
+      "stages": {
+        "replay": {
+          "ns": 537584,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 12022875,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 11510292,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 8,
+      "run": 58,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 3,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 847139250,
+      "election_to_ready_ns": 16497917,
+      "stages": {
+        "replay": {
+          "ns": 547292,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 739084,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 10996584,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 8,
+      "run": 59,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 17963166,
+      "crash_to_election_ns": 466488458,
+      "election_to_ready_ns": 110404625,
+      "stages": {
+        "replay": {
+          "ns": 74135958,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 1368250,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 30189917,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 8,
+      "run": 60,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 19839958,
+      "crash_to_election_ns": 488711375,
+      "election_to_ready_ns": 136950666,
+      "stages": {
+        "replay": {
+          "ns": 70583292,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 31315083,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 31360625,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 8,
+      "run": 61,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 501810666,
+      "election_to_ready_ns": 99809500,
+      "stages": {
+        "replay": {
+          "ns": 509166,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 62926542,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 32706542,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 8,
+      "run": 62,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 553059416,
+      "election_to_ready_ns": 64593417,
+      "stages": {
+        "replay": {
+          "ns": 438791,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 4935333,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 55304041,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 8,
+      "run": 63,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18196833,
+      "crash_to_election_ns": 569588875,
+      "election_to_ready_ns": 154396750,
+      "stages": {
+        "replay": {
+          "ns": 143006750,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 3513542,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 2987750,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 8,
+      "run": 64,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 17365375,
+      "crash_to_election_ns": 458534667,
+      "election_to_ready_ns": 80567833,
+      "stages": {
+        "replay": {
+          "ns": 72247000,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 205167,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 2767041,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 9,
+      "run": 65,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 440024500,
+      "election_to_ready_ns": 95337209,
+      "stages": {
+        "replay": {
+          "ns": 411708,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 58220875,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 32623500,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 9,
+      "run": 66,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 498811375,
+      "election_to_ready_ns": 10890750,
+      "stages": {
+        "replay": {
+          "ns": 248916,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 337167,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 5083709,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 9,
+      "run": 67,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18503041,
+      "crash_to_election_ns": 472054541,
+      "election_to_ready_ns": 109325625,
+      "stages": {
+        "replay": {
+          "ns": 98647166,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 3334584,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 3246875,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 9,
+      "run": 68,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18399250,
+      "crash_to_election_ns": 507977250,
+      "election_to_ready_ns": 121048542,
+      "stages": {
+        "replay": {
+          "ns": 85035750,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 1449917,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 30530917,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 9,
+      "run": 69,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18767084,
+      "crash_to_election_ns": 537783250,
+      "election_to_ready_ns": 113868625,
+      "stages": {
+        "replay": {
+          "ns": 47866167,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 31735042,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 32232333,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 9,
+      "run": 70,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 457953458,
+      "election_to_ready_ns": 74479667,
+      "stages": {
+        "replay": {
+          "ns": 504083,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 5331875,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 64860000,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 9,
+      "run": 71,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 45491250,
+      "crash_to_election_ns": 387326417,
+      "election_to_ready_ns": 81587917,
+      "stages": {
+        "replay": {
+          "ns": 74731666,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 223292,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 2899208,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 9,
+      "run": 72,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 492222333,
+      "election_to_ready_ns": 13744625,
+      "stages": {
+        "replay": {
+          "ns": 213250,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 5162000,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 5423042,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 10,
+      "run": 73,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 404150334,
+      "election_to_ready_ns": 20057791,
+      "stages": {
+        "replay": {
+          "ns": 442000,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 929208,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 12792708,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 10,
+      "run": 74,
+      "snapshot_page_size": 32,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 19246417,
+      "crash_to_election_ns": 562146875,
+      "election_to_ready_ns": 67539083,
+      "stages": {
+        "replay": {
+          "ns": 60688458,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 204084,
+          "requests": 1
+        },
+        "reconciliation": {
+          "ns": 2990792,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 10,
+      "run": 75,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 491900500,
+      "election_to_ready_ns": 29693667,
+      "stages": {
+        "replay": {
+          "ns": 527583,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 14082458,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 10615625,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 10,
+      "run": 76,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18190041,
+      "crash_to_election_ns": 546897500,
+      "election_to_ready_ns": 113386916,
+      "stages": {
+        "replay": {
+          "ns": 76598042,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 1506625,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 31125583,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 10,
+      "run": 77,
+      "snapshot_page_size": 1,
+      "working_orders": 25,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 19007958,
+      "crash_to_election_ns": 384138541,
+      "election_to_ready_ns": 55472584,
+      "stages": {
+        "replay": {
+          "ns": 47725459,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 2917750,
+          "requests": 26
+        },
+        "reconciliation": {
+          "ns": 2723666,
+          "requests": 25
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 10,
+      "run": 78,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "charlie",
+      "old_term": 1,
+      "new_leader": "alpha",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 498877250,
+      "election_to_ready_ns": 130682875,
+      "stages": {
+        "replay": {
+          "ns": 518833,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 65685541,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 60457500,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 10,
+      "run": 79,
+      "snapshot_page_size": 32,
+      "working_orders": 250,
+      "missed_reports": 0,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "alpha",
+      "old_term": 1,
+      "new_leader": "bravo",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": null,
+      "crash_to_election_ns": 560368250,
+      "election_to_ready_ns": 75330625,
+      "stages": {
+        "replay": {
+          "ns": 533125,
+          "requests": 1
+        },
+        "snapshot": {
+          "ns": 5144916,
+          "requests": 8
+        },
+        "reconciliation": {
+          "ns": 62790375,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    },
+    {
+      "block": 10,
+      "run": 80,
+      "snapshot_page_size": 1,
+      "working_orders": 250,
+      "missed_reports": 100,
+      "starting_venue_watermark": 725,
+      "starting_raft_commit": 976,
+      "old_leader": "bravo",
+      "old_term": 1,
+      "new_leader": "charlie",
+      "new_term": 2,
+      "crash_to_last_outage_fill_ns": 18106458,
+      "crash_to_election_ns": 413054083,
+      "election_to_ready_ns": 146873584,
+      "stages": {
+        "replay": {
+          "ns": 78561417,
+          "requests": 101
+        },
+        "snapshot": {
+          "ns": 31313917,
+          "requests": 251
+        },
+        "reconciliation": {
+          "ns": 30982708,
+          "requests": 250
+        }
+      },
+      "orders_verified": 250
+    }
+  ]
+}

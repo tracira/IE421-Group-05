@@ -24,19 +24,37 @@ std::string Exposure::view(const std::string& instrument) const {
            std::to_string(working_sell) + " " + std::to_string(reserved());
 }
 
+uint64_t Exposure::minimum_position() const {
+    const bool long_position = bought >= sold;
+    const auto net = long_position ? bought - sold : sold - bought;
+    const auto opposite = long_position ? working_sell : working_buy;
+    return net > opposite ? net - opposite : 0;
+}
+
+void Exposure::include(const Order& order) {
+    const bool buy = order.submission.side == 'B';
+    auto& filled = buy ? bought : sold;
+    auto& working = buy ? working_buy : working_sell;
+    filled = add(filled, order.filled());
+    if (!order.terminal()) {
+        working = add(working, order.submission.quantity - order.filled());
+    }
+}
+
 Exposure exposure(const Orders& orders, const std::string& instrument) {
     Exposure totals;
     for (const auto& [id, order] : orders) {
-        if (order.submission.instrument != instrument) {
-            continue;
+        if (order.submission.instrument == instrument) {
+            totals.include(order);
         }
-        const bool buy = order.submission.side == 'B';
-        auto& filled = buy ? totals.bought : totals.sold;
-        auto& working = buy ? totals.working_buy : totals.working_sell;
-        filled = add(filled, order.filled());
-        if (!order.terminal()) {
-            working = add(working, order.submission.quantity - order.filled());
-        }
+    }
+    return totals;
+}
+
+std::map<std::string, Exposure> desk_exposures(const Orders& orders) {
+    std::map<std::string, Exposure> totals;
+    for (const auto& [id, order] : orders) {
+        totals[order.submission.instrument].include(order);
     }
     return totals;
 }

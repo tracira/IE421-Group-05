@@ -14,9 +14,10 @@ const char* usage =
     "           [--role primary|backup] [--peer IPv4:port] [--mode sync|async] [--venue-recovery on]\n"
     "  oms node --listen IPv4:port --wal FILE --exchange IPv4:port\n"
     "           --raft-id ID --raft-listen IPv4:port --raft-peers ID@IPv4:port,ID@IPv4:port\n"
-    "           [--venue-recovery on] [--gateway-session ID]\n"
+    "           [--venue-recovery on] [--gateway-session ID] [--snapshot-page-size 1..32]\n"
+    "           [--selective-recovery on]\n"
     "           [--risk-max-quantity N] [--risk-min-price N] [--risk-max-price N]\n"
-    "           [--risk-max-notional N] [--risk-max-exposure N]\n"
+    "           [--risk-max-notional N] [--risk-max-exposure N] [--risk-max-desk-exposure N]\n"
     "  oms rpc IPv4:port COMMAND [ARGS...]\n";
 
 using Flags = std::map<std::string, std::string>;
@@ -85,12 +86,26 @@ oms::VenueConfig venue_options(Flags& flags, bool raft) {
     oms::require(recovery == "on" || recovery == "off", "BAD_VENUE_RECOVERY_OPTION");
     config.gateway_session = option(flags, "--gateway-session");
     config.recovery = recovery == "on" || !config.gateway_session.empty();
+    const auto selective = option(flags, "--selective-recovery", "off");
+    oms::require(selective == "on" || selective == "off", "BAD_SELECTIVE_RECOVERY_OPTION");
+    config.selective_recovery = selective == "on";
+    oms::require(!config.selective_recovery || (raft && !config.gateway_session.empty()),
+                 "SELECTIVE_RECOVERY_REQUIRES_FENCED_RAFT");
+    config.snapshot_page = oms::number(option(flags, "--snapshot-page-size", "1"));
+    oms::require(config.snapshot_page >= 1 &&
+                     config.snapshot_page <= oms::VenueConfig::max_snapshot_page,
+                 "BAD_SNAPSHOT_PAGE_SIZE");
     if (config.gateway_session.empty()) {
         return config;
     }
     oms::require(raft, "GATEWAY_REQUIRES_RAFT");
     oms::check_id(config.gateway_session);
     auto& limits = config.limits;
+    const auto desk_limit = option(flags, "--risk-max-desk-exposure");
+    if (!desk_limit.empty()) {
+        limits.desk_limit = oms::number(desk_limit);
+        oms::require(*limits.desk_limit > 0, "BAD_RISK_LIMIT");
+    }
     limits.max_quantity = oms::number(option(flags, "--risk-max-quantity", "1000"));
     limits.min_price = oms::number(option(flags, "--risk-min-price", "1"));
     limits.max_price = oms::number(option(flags, "--risk-max-price", "100000"));

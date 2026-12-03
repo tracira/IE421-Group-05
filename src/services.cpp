@@ -118,9 +118,34 @@ public:
             return after == feed_.size() ? "OK NONE" :
                 "OK " + std::to_string(after + 1) + " " + feed_[after].encode();
         }
+        if (command == "INSTRUMENT_CUT") {
+            require(words.size() == 3, "BAD_COMMAND");
+            const auto after = number(words[2]);
+            const auto through = feed_.size();
+            const auto [first, end] = instrument_range(words[1], after, through);
+            return "OK " + std::to_string(through) + " " + std::to_string(end - first);
+        }
+        if (command == "INSTRUMENT_EVENTS") {
+            require(words.size() == 4, "BAD_COMMAND");
+            const auto [first, end] = instrument_range(words[1], number(words[2]), number(words[3]));
+            std::string rows = "OK";
+            const auto page_end = first + std::min<size_t>(end - first, VenueConfig::instrument_page_size);
+            for (auto it = first; it != page_end; ++it) {
+                rows += " " + std::to_string(*it) + " " + feed_[*it - 1].encode();
+            }
+            return rows;
+        }
         if (command == "OPEN_AT") {
             require(words.size() == 3, "BAD_COMMAND");
-            return open_at(number(words[1]), number(words[2]));
+            const auto rows = open_page(number(words[1]), number(words[2]), 1);
+            return rows == "OK" ? "OK NONE" : rows;
+        }
+        if (command == "OPEN_PAGE") {
+            require(words.size() == 4, "BAD_COMMAND");
+            const auto limit = number(words[3]);
+            require(limit >= 1 && limit <= VenueConfig::max_snapshot_page,
+                    "BAD_SNAPSHOT_PAGE_SIZE");
+            return open_page(number(words[1]), number(words[2]), limit);
         }
         if (command == "STATUS") {
             require(words.size() == 1, "BAD_COMMAND");
@@ -182,6 +207,26 @@ public:
     }
 
 private:
+    using FeedPositions = std::vector<uint64_t>;
+
+    std::pair<FeedPositions::const_iterator, FeedPositions::const_iterator>
+    instrument_range(const std::string& instrument, uint64_t after, uint64_t through) const {
+        check_id(instrument);
+        require(after <= through && through <= feed_.size(), "VENUE_CURSOR_AHEAD");
+        static const FeedPositions empty;
+        const auto entry = instrument_feed_.find(instrument);
+        const auto& positions = entry == instrument_feed_.end() ? empty : entry->second;
+        const auto first = std::upper_bound(positions.begin(), positions.end(), after);
+        return {first, std::upper_bound(first, positions.end(), through)};
+    }
+
+    void publish(const std::string& instrument, Event event) {
+        feed_.push_back(std::move(event));
+        if (!instrument.empty()) {
+            instrument_feed_[instrument].push_back(feed_.size());
+        }
+    }
+
     struct Receipt {
         Event event;
         uint64_t report_sequence;
@@ -202,8 +247,9 @@ private:
         return "OK";
     }
 
-    std::string open_at(uint64_t after, uint64_t through) const {
+    std::string open_page(uint64_t after, uint64_t through, uint64_t limit) const {
         require(after <= through && through <= feed_.size(), "VENUE_CURSOR_AHEAD");
+        std::string rows = "OK";
         for (auto index = after; index < through; ++index) {
             const auto& entry = feed_[index];
             if (entry.kind != 'S') {
@@ -215,11 +261,14 @@ private:
                     return watermark < report.execution;
                 });
             if (next != reports.begin() && !terminal(std::prev(next)->state)) {
-                return "OK " + std::to_string(index + 1) + " " + entry.encode() + " " +
-                       std::prev(next)->encode();
+                rows += " " + std::to_string(index + 1) + " " + entry.encode() + " " +
+                        std::prev(next)->encode();
+                if (--limit == 0) {
+                    break;
+                }
             }
         }
-        return "OK NONE";
+        return rows;
     }
 
     void publish_report(Order& order, Event report) {
@@ -227,7 +276,7 @@ private:
                                                     order.reports.front().venue_order;
         report.execution = feed_.size() + 1;
         order.reports.push_back(report);
-        feed_.push_back(std::move(report));
+        publish(order.submission.instrument, std::move(report));
     }
 
     void verify(const Event& event) const {
@@ -244,7 +293,7 @@ private:
     void apply_submission(const Event& event, State state) {
         auto [order, inserted] = orders_.try_emplace(event.order, event);
         require(inserted && !requests_.contains(event.id), "DUPLICATE_EXCHANGE_SUBMISSION");
-        feed_.push_back(event);
+        publish(event.instrument, event);
         publish_report(order->second, {'R', {}, event.order, 0, 1, state});
         requests_.emplace(event.id, Receipt{event, 1});
     }
@@ -269,6 +318,7 @@ private:
     std::map<std::string, Receipt, std::less<>> requests_;
     std::string drop_next_;
     std::vector<Event> feed_;
+    std::map<std::string, FeedPositions> instrument_feed_;
     std::string session_;
     uint64_t gateway_term_ = 0;
     std::string gateway_owner_;
@@ -351,6 +401,27 @@ private:
 };
 
 class Oms {
+    struct RecoveryTrace {
+        struct Stage {
+            uint64_t ns = 0;
+            uint64_t requests = 0;
+
+            std::string view() const {
+                return " " + std::to_string(ns) + " " + std::to_string(requests);
+            }
+        };
+
+        bool ran = false;
+        Stage replay;
+        Stage snapshot;
+        Stage reconcile;
+
+        std::string view() const {
+            return " RECOVERY " + std::to_string(ran) + replay.view() +
+                   snapshot.view() + reconcile.view();
+        }
+    };
+
     struct ProcessingTrace {
         using Clock = std::chrono::steady_clock;
         Clock::time_point start = Clock::now();
@@ -404,7 +475,14 @@ public:
         }
     }
 
-    std::string handle(std::string_view line, ProcessingTrace* trace = nullptr) {
+    std::string handle(std::string_view line, ProcessingTrace* trace = nullptr,
+                       RecoveryTrace* recovery = nullptr) {
+        if (line == "PROFILE READY") {
+            require(raft_ && venue_config_.recovery, "RECOVERY_PROFILE_REQUIRES_VENUE_RAFT");
+            RecoveryTrace measurement;
+            const auto result = handle("READY", nullptr, &measurement);
+            return result + measurement.view();
+        }
         if (line.starts_with("PROFILE SUBMIT ")) {
             ProcessingTrace measurement;
             const auto result = handle(line.substr(8), &measurement);
@@ -413,6 +491,8 @@ public:
         const auto words = split(line);
         require(!words.empty(), "BAD_COMMAND");
         const auto& command = words[0];
+        const bool scoped = venue_config_.selective_recovery &&
+            (command == "SUBMIT" || ((command == "READY" || command == "RISK") && words.size() == 2));
         if (command == "STATUS") {
             require(words.size() == 1, "BAD_COMMAND");
             if (raft_) {
@@ -437,7 +517,7 @@ public:
                         command == "SUBMIT" || command == "CANCEL" || command == "READY" ||
                         command == "RISK", "BAD_RAFT_CLIENT_COMMAND");
             begin_raft_request(command == "GET" || command == "RECONCILE" ||
-                               command == "READY" || command == "RISK");
+                               command == "READY" || command == "RISK", recovery, scoped);
         }
         if (command == "PROMOTE") {
             require(words.size() == 1, "BAD_COMMAND");
@@ -462,12 +542,19 @@ public:
         if (command == "READY" || command == "RISK") {
             require(venue_config_.recovery, "VENUE_RECOVERY_DISABLED");
             if (command == "READY") {
+                if (scoped) {
+                    refresh_instrument(words[1]);
+                    return "OK READY " + words[1];
+                }
                 require(words.size() == 1, "BAD_COMMAND");
                 refresh_before_submit(true);
                 return "OK READY";
             }
             require(words.size() == 2, "BAD_COMMAND");
             check_id(words[1]);
+            if (scoped) {
+                refresh_instrument(words[1]);
+            }
             return exposure(book_.orders, words[1]).view(words[1]);
         }
         if (command == "SYNC") {
@@ -501,7 +588,10 @@ public:
         }
         require(command == "SUBMIT" || command == "CANCEL", "BAD_COMMAND");
         const auto event = command_event(words, command == "SUBMIT" ? 'S' : 'C');
-        if (event.kind == 'S' && venue_config_.recovery) {
+        if (scoped) {
+            require(!event.instrument.empty(), "RISK_REQUIRES_INSTRUMENT_SIDE_PRICE");
+            refresh_instrument(event.instrument);
+        } else if (event.kind == 'S' && venue_config_.recovery) {
             refresh_before_submit();
         }
         const auto existing = book_.requests.find(event.id);
@@ -517,6 +607,9 @@ public:
         }
         if (event.kind == 'S' && !venue_config_.gateway_session.empty()) {
             check_trade_risk(event, book_.orders, venue_config_.limits);
+            if (venue_config_.limits.desk_limit) {
+                check_desk_risk(event, scoped);
+            }
         }
         if (trace) {
             trace->intent_begin = trace->elapsed();
@@ -545,11 +638,11 @@ private:
         }
     }
 
-    void begin_raft_request(bool confirm_quorum) {
+    void begin_raft_request(bool confirm_quorum, RecoveryTrace* recovery, bool scoped) {
         raft_term_ = raft_->ready(confirm_quorum);
         apply_committed();
-        if (reconciled_term_ != raft_term_ || (venue_config_.recovery && !safe_to_submit_)) {
-            safe_to_submit_ = recover();
+        if (!scoped && (reconciled_term_ != raft_term_ || (venue_config_.recovery && !safe_to_submit_))) {
+            safe_to_submit_ = recover(recovery);
             if (safe_to_submit_) {
                 reconciled_term_ = raft_term_;
             }
@@ -632,6 +725,7 @@ private:
         if (raft_) {
             raft_->check_leader(raft_term_);
         }
+        ++venue_requests_;
         return exchange_call(exchange_, command);
     }
 
@@ -662,17 +756,7 @@ private:
         for (auto cursor = book_.venue_cursor; cursor < head; ++cursor) {
             const auto row = venue("VENUE_NEXT " + std::to_string(cursor));
             require(row.size() == 2 && number(row[0]) == cursor + 1, "BAD_VENUE_FEED");
-            const auto event = log_event(row[1]);
-            if (event.kind == 'S') {
-                if (const auto found = book_.orders.find(event.order); found != book_.orders.end()) {
-                    require(found->second.submission == event, "VENUE_SUBMISSION_CONFLICT");
-                } else {
-                    persist(event);
-                }
-            } else {
-                require(event.kind == 'R' && event.execution == cursor + 1, "BAD_VENUE_FEED");
-                report(event);
-            }
+            apply_venue_event(log_event(row[1]), cursor + 1);
         }
         if (head > book_.venue_cursor) {
             persist({'W', {}, {}, 0, head});
@@ -680,28 +764,129 @@ private:
         return head;
     }
 
+    void apply_venue_event(const Event& event, uint64_t position) {
+        if (event.kind == 'S') {
+            if (const auto found = book_.orders.find(event.order); found != book_.orders.end()) {
+                require(found->second.submission == event, "VENUE_SUBMISSION_CONFLICT");
+            } else {
+                persist(event);
+            }
+        } else {
+            require(event.kind == 'R' && event.execution == position, "BAD_VENUE_FEED");
+            report(event);
+        }
+    }
+
+    void check_desk_risk(const Event& event, bool scoped) {
+        const auto limit = *venue_config_.limits.desk_limit;
+        require(event.quantity <= limit, "RISK_DESK_EXPOSURE");
+        auto budget = limit - event.quantity;
+        const auto totals = desk_exposures(book_.orders);
+        struct UncertainSymbol {
+            std::string symbol;
+            uint64_t floor;
+            uint64_t residual;
+        };
+        std::vector<UncertainSymbol> uncertain;
+        // Charge the unavoidable part first. Only the residual can be released by replay.
+        for (const auto& [symbol, risk] : totals) {
+            const auto upper = risk.reserved();
+            const auto floor = scoped && symbol != event.instrument ? risk.minimum_position() : upper;
+            require(floor <= budget, "RISK_DESK_EXPOSURE");
+            budget -= floor;
+            if (upper > floor) {
+                uncertain.push_back({symbol, floor, upper - floor});
+            }
+        }
+        // Cache the remaining upper bounds. A positive order leaves budget < limit,
+        // so saturation at limit preserves every comparison without overflowing.
+        std::vector<uint64_t> suffix(uncertain.size() + 1);
+        for (size_t i = uncertain.size(); i > 0; --i) {
+            suffix[i - 1] = suffix[i] + std::min(limit - suffix[i], uncertain[i - 1].residual);
+        }
+        for (size_t i = 0; i < uncertain.size() && suffix[i] > budget; ++i) {
+            const auto& [symbol, floor, residual] = uncertain[i];
+            refresh_instrument(symbol);
+            const auto observed = exposure(book_.orders, symbol).reserved();
+            require(observed >= floor && observed - floor <= residual, "DESK_BOUND_CONFLICT");
+            require(observed - floor <= budget, "RISK_DESK_EXPOSURE");
+            budget -= observed - floor;
+        }
+    }
+
+    void refresh_instrument(const std::string& instrument) {
+        check_id(instrument);
+        if (instrument_term_ != raft_term_) {
+            claim_gateway();
+            instrument_cursors_.clear();
+            instrument_term_ = raft_term_;
+        }
+        auto& verified = instrument_cursors_[instrument];
+        auto cursor = std::max(verified, book_.venue_cursor);
+        const auto cut = venue("INSTRUMENT_CUT " + instrument + " " + std::to_string(cursor));
+        require(cut.size() == 2, "BAD_INSTRUMENT_CUT");
+        const auto through = number(cut[0]);
+        auto remaining = number(cut[1]);
+        require(through >= cursor && remaining <= through - cursor, "BAD_INSTRUMENT_CUT");
+        while (remaining > 0) {
+            const auto page = venue("INSTRUMENT_EVENTS " + instrument + " " +
+                                    std::to_string(cursor) + " " + std::to_string(through));
+            const auto entries = std::min<uint64_t>(remaining, VenueConfig::instrument_page_size);
+            require(page.size() == 2 * entries, "BAD_INSTRUMENT_PAGE");
+            for (size_t row = 0; row < page.size(); row += 2) {
+                const auto position = number(page[row]);
+                require(cursor < position && position <= through, "BAD_INSTRUMENT_PAGE");
+                const auto event = log_event(page[row + 1]);
+                const auto& symbol = event.kind == 'S' ? event.instrument :
+                    book_.order(event.order).submission.instrument;
+                require(symbol == instrument, "VENUE_INSTRUMENT_CONFLICT");
+                apply_venue_event(event, position);
+                cursor = position;
+            }
+            remaining -= entries;
+        }
+        // Resolve uncertain effects using their committed request IDs. Already
+        // established orders are covered by the complete instrument feed.
+        for (const auto& [id, order] : book_.orders) {
+            if (order.submission.instrument == instrument && !order.terminal() &&
+                (order.reports.empty() || !order.cancel_id.empty())) {
+                reconcile(order);
+            }
+        }
+        verified = through;
+    }
+
     void verify_open_orders(uint64_t watermark) const {
         uint64_t cursor = 0;
         size_t count = 0;
+        const auto page_size = venue_config_.snapshot_page;
         while (cursor < watermark) {
-            const auto row = venue("OPEN_AT " + std::to_string(cursor) + " " +
-                                   std::to_string(watermark));
-            if (row.size() == 1 && row.front() == "NONE") {
+            const auto range = std::to_string(cursor) + " " + std::to_string(watermark);
+            const auto page = page_size == 1 ? venue("OPEN_AT " + range) :
+                venue("OPEN_PAGE " + range + " " + std::to_string(page_size));
+            if (page_size == 1 && page.size() == 1 && page.front() == "NONE") {
                 break;
             }
-            require(row.size() == 3, "BAD_VENUE_SNAPSHOT");
-            const auto next = number(row[0]);
-            require(cursor < next && next <= watermark, "BAD_VENUE_SNAPSHOT");
-            const auto submission = log_event(row[1]);
-            const auto report = log_event(row[2]);
-            require(submission.kind == 'S' && report.kind == 'R' && report.execution > 0 &&
-                        report.execution <= watermark && !terminal(report.state),
-                    "BAD_VENUE_SNAPSHOT");
-            const auto& local = book_.order(submission.order);
-            require(local.submission == submission && !local.reports.empty() &&
-                        same_report(local.reports.back(), report), "VENUE_SNAPSHOT_CONFLICT");
-            cursor = next;
-            ++count;
+            const auto entries = page.size() / 3;
+            require(page.size() % 3 == 0 && entries <= page_size &&
+                        (page_size != 1 || entries == 1), "BAD_VENUE_SNAPSHOT");
+            for (size_t row = 0; row < page.size(); row += 3) {
+                const auto next = number(page[row]);
+                require(cursor < next && next <= watermark, "BAD_VENUE_SNAPSHOT");
+                const auto submission = log_event(page[row + 1]);
+                const auto report = log_event(page[row + 2]);
+                require(submission.kind == 'S' && report.kind == 'R' && report.execution > 0 &&
+                            report.execution <= watermark && !terminal(report.state),
+                        "BAD_VENUE_SNAPSHOT");
+                const auto& local = book_.order(submission.order);
+                require(local.submission == submission && !local.reports.empty() &&
+                            same_report(local.reports.back(), report), "VENUE_SNAPSHOT_CONFLICT");
+                cursor = next;
+                ++count;
+            }
+            if (entries < page_size) {
+                break;
+            }
         }
         const auto known_open = std::count_if(book_.orders.begin(), book_.orders.end(),
             [](const auto& entry) {
@@ -794,14 +979,35 @@ private:
         return reply;
     }
 
-    bool recover() {
+    void measure_recovery(auto action, RecoveryTrace::Stage* stage) {
+        if (!stage) {
+            action();
+            return;
+        }
+        const auto requests = venue_requests_;
+        const auto start = std::chrono::steady_clock::now();
+        action();
+        stage->ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
+            std::chrono::steady_clock::now() - start).count();
+        stage->requests = venue_requests_ - requests;
+    }
+
+    bool recover(RecoveryTrace* trace = nullptr) {
         try {
             sync_if_required();
             if (venue_config_.recovery) {
                 claim_gateway();
-                verify_open_orders(sync_venue_feed());
+                uint64_t watermark = 0;
+                measure_recovery([&] { watermark = sync_venue_feed(); },
+                                 trace ? &trace->replay : nullptr);
+                measure_recovery([&] { verify_open_orders(watermark); },
+                                 trace ? &trace->snapshot : nullptr);
             }
-            reconcile_all(venue_config_.recovery);
+            measure_recovery([&] { reconcile_all(venue_config_.recovery); },
+                             trace ? &trace->reconcile : nullptr);
+            if (trace) {
+                trace->ran = true;
+            }
             return true;
         } catch (const TransportError& error) {
             std::cerr << "Recovery reconciliation deferred: " << error.what() << '\n';
@@ -825,6 +1031,10 @@ private:
     VenueConfig venue_config_;
     std::string gateway_owner_;
     uint64_t claimed_term_ = 0;
+    uint64_t instrument_term_ = 0;
+    std::map<std::string, uint64_t> instrument_cursors_;
+    // Only the OMS client listener executes venue RPCs, one request at a time.
+    mutable uint64_t venue_requests_ = 0;
     bool safe_to_submit_ = false;
 };
 
