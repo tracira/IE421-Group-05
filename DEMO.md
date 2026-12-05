@@ -11,7 +11,7 @@ make
 make test
 ```
 
-The 19 integration suites and three selective-recovery fault schedules cover WAL corruption and recovery, both primary-backup modes, Raft failover and partitions, venue replay and snapshots, stale gateway writes, and pre-trade risk. The automated venue recovery case also tests asynchronous promotion when the replacement has no local record of the order.
+The 22 integration suites and three selective-recovery fault schedules cover WAL corruption and recovery, both primary-backup modes, Raft failover and partitions, venue replay and snapshots, stale gateway writes, and pre-trade risk. The automated venue recovery case also tests asynchronous promotion when the replacement has no local record of the order.
 
 ## Start a fenced Raft cluster
 

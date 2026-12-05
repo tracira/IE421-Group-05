@@ -8,6 +8,8 @@
 
 namespace oms {
 
+inline constexpr uint32_t max_wal_payload = 512;
+
 struct LogEntry {
     std::string payload;
     uint64_t digest;

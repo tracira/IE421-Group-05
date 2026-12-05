@@ -13,7 +13,7 @@ const char* usage =
     "  oms node --listen IPv4:port --wal FILE --exchange IPv4:port\n"
     "           [--role primary|backup] [--peer IPv4:port] [--mode sync|async] [--venue-recovery on]\n"
     "  oms node --listen IPv4:port --wal FILE --exchange IPv4:port\n"
-    "           --raft-id ID --raft-listen IPv4:port --raft-peers ID@IPv4:port,ID@IPv4:port\n"
+    "           --raft-id ID --raft-listen IPv4:port --raft-peers ID@IPv4:port,ID@IPv4:port[,...]\n"
     "           [--venue-recovery on] [--gateway-session ID] [--snapshot-page-size 1..32]\n"
     "           [--selective-recovery on]\n"
     "           [--risk-max-quantity N] [--risk-min-price N] [--risk-max-price N]\n"
@@ -61,7 +61,7 @@ std::optional<oms::RaftConfig> raft_options(Flags& flags, const oms::Endpoint& c
     oms::require(!same_endpoint(config.listen, client) && !same_endpoint(config.listen, exchange),
                  "BAD_RAFT_LISTEN");
     const auto peer_list = oms::split(peers, ',');
-    oms::require(peer_list.size() == 2, "RAFT_REQUIRES_THREE_NODES");
+    oms::require(peer_list.size() >= 2, "RAFT_REQUIRES_AT_LEAST_THREE_NODES");
     for (const auto& peer : peer_list) {
         const auto parts = oms::split(peer, '@');
         oms::require(parts.size() == 2, "EXPECTED_RAFT_PEER");
@@ -70,9 +70,8 @@ std::optional<oms::RaftConfig> raft_options(Flags& flags, const oms::Endpoint& c
         const auto endpoint = oms::Endpoint::parse(parts[1]);
         oms::require(!same_endpoint(endpoint, client) && !same_endpoint(endpoint, exchange) &&
                          !same_endpoint(endpoint, config.listen), "BAD_RAFT_PEER_ENDPOINT");
-        if (!config.peers.empty()) {
-            oms::require(parts[0] != config.peers.front().first &&
-                             !same_endpoint(endpoint, config.peers.front().second),
+        for (const auto& [other_id, other_endpoint] : config.peers) {
+            oms::require(parts[0] != other_id && !same_endpoint(endpoint, other_endpoint),
                          "DUPLICATE_RAFT_PEER");
         }
         config.peers.emplace_back(parts[0], endpoint);

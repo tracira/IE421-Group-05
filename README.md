@@ -1,6 +1,6 @@
 # Fault-Tolerant Order Management System
 
-IE 421 Group 05 built a C++20 order management system (OMS) that processes submissions, cancellations, and execution reports over TCP. It uses a write-ahead log (WAL) to recover after a crash. It supports synchronous and asynchronous primary-backup replication and three-node Raft consensus. A simulated exchange and synthetic workloads let you run the full system on one machine.
+IE 421 Group 05 built a C++20 order management system (OMS) that processes submissions, cancellations, and execution reports over TCP. It uses a write-ahead log (WAL) to recover after a crash. It supports synchronous and asynchronous primary-backup replication and Raft consensus across three or more nodes. A simulated exchange and synthetic workloads let you run the full system on one machine.
 
 ## Quick start
 
@@ -126,9 +126,11 @@ build/oms rpc 127.0.0.1:27003 SYNC
 
 ## Run a Raft cluster
 
-Raft mode uses three fixed members, each with a client endpoint, a peer RPC endpoint, and a separate WAL. An election starts with a pre-vote to check whether a majority is reachable before a node advances its term. The elected leader replicates to both followers independently and commits order intents and execution reports after two nodes persist them. Followers learn the new commit position on their next append or scheduled heartbeat. The leader's first client command also reconciles known orders with the exchange. The new leader repairs uncommitted suffixes when an old leader rejoins. [Raft paper, Sections 5.2–5.4](https://raft.github.io/raft.pdf) · [etcd Raft reference](https://github.com/etcd-io/raft/blob/main/raft.go)
+Raft mode uses a fixed set of three or more members, each with a client endpoint, a peer RPC endpoint, and a separate WAL. An election starts with a pre-vote to check whether a majority is reachable before a node advances its term. The elected leader replicates to each follower independently and commits order intents and execution reports after a majority of members persist them. Followers learn the new commit position on their next append or scheduled heartbeat. The leader's first client command also reconciles known orders with the exchange. The new leader repairs uncommitted suffixes when an old leader rejoins. [Raft paper, Sections 5.2–5.4](https://raft.github.io/raft.pdf) · [etcd Raft reference](https://github.com/etcd-io/raft/blob/main/raft.go)
 
-Start the exchange and the nodes in four terminals. Reuse each member's ID and WAL path when restarting it.
+For a larger cluster, list every other member in each node's `--raft-peers`. A cluster stays available while a majority is up: five members tolerate two failures, seven tolerate three. An even size tolerates no more failures than the next smaller odd size. Each additional member adds replication traffic. Choose the size when you create the cluster, since an existing WAL rejects a different member list, and the list must fit in one 512-byte log record.
+
+The example below uses three members. Start the exchange and the nodes in four terminals. Reuse each member's ID and WAL path when restarting it.
 
 ```sh
 mkdir -p build/raft-demo
@@ -195,7 +197,7 @@ The last response is `OK RISK ES 4 6 0 10`. The OMS holds a net long position of
 
 ## Tests and benchmark
 
-`make test` runs 19 integration suites and three selective-recovery fault schedules. They cover WAL integrity, idempotent retries, primary-backup and Raft failover, quorum reads during a partition, slow followers, venue-driven recovery, snapshot pagination, stale gateway ownership, and risk limits. The lost-client-reply tests verify that retrying a committed `SUBMIT` or `CANCEL` after failover adds no duplicate exchange operation.
+`make test` runs 22 integration suites and three selective-recovery fault schedules. They cover WAL integrity, idempotent retries, primary-backup and Raft failover, quorum reads during a partition, clusters of four to nine members, slow followers, venue-driven recovery, snapshot pagination, stale gateway ownership, and risk limits. The lost-client-reply tests verify that retrying a committed `SUBMIT` or `CANCEL` after failover adds no duplicate exchange operation.
 
 ```sh
 make benchmark BENCHMARK_ARGS='--include-raft --orders 250 --trials 4 --fault-trials 12 --output build/final_modes_results.json'
@@ -225,7 +227,7 @@ The report also includes the [stalled-follower experiment](REPORT.md#stalled-fol
 
 ## Project scope and layout
 
-The prototype uses a trusted TCP interface and evaluates synthetic orders, loopback networking, and process crashes. Primary-backup failover relies on operator fencing. Raft uses static three-node membership and retains the full WAL history. The fenced gateway and risk settings model one simulated venue session.
+The prototype uses a trusted TCP interface and evaluates synthetic orders, loopback networking, and process crashes. Primary-backup failover relies on operator fencing. Raft uses static membership and retains the full WAL history. The fenced gateway and risk settings model one simulated venue session.
 
 | Path | Contents |
 | --- | --- |
