@@ -17,6 +17,135 @@ The executable is `build/oms`. Run `build/oms --help` for process and client opt
 
 For a live walkthrough covering risk checks, a lost acknowledgment, automatic failover, and stale-writer fencing, follow the [demo and presentation guide](DEMO.md). The [technical report](REPORT.md) includes the system design, benchmark methodology, and results.
 
+## Get started with any cluster size
+
+A Raft cluster needs at least three members. The OMS has no separate size setting: a cluster is each node plus the members listed in its `--raft-peers`. It stays available while more than half of its members are up.
+
+| Members | Majority | Failures tolerated |
+| ---: | ---: | ---: |
+| 3 | 2 | 1 |
+| 5 | 3 | 2 |
+| 7 | 4 | 3 |
+| 10 | 6 | 4 |
+
+Choose the size when you create a cluster. A WAL records the member list, so an existing cluster cannot be resized. Pick either option below.
+
+### Option 1: local processes
+
+Run `make`, then run these blocks in one `bash` or `zsh` terminal from the repository root. Set `N` to the number of nodes. Each size gets its own WAL directory, and the nodes are named `n1`, `n2`, and so on.
+
+```sh
+N=5
+dir=build/cluster-$N
+mkdir -p "$dir"
+
+build/oms exchange --listen 127.0.0.1:27101 --wal "$dir/exchange.wal" --gateway-session desk &
+
+for i in $(seq 1 $N); do
+  peers=""
+  for j in $(seq 1 $N); do
+    if [ "$j" -ne "$i" ]; then
+      peers="$peers${peers:+,}n$j@127.0.0.1:$((27210 + j))"
+    fi
+  done
+  build/oms node --listen "127.0.0.1:$((27110 + i))" --wal "$dir/n$i.wal" \
+    --exchange 127.0.0.1:27101 --gateway-session desk --raft-id "n$i" \
+    --raft-listen "127.0.0.1:$((27210 + i))" --raft-peers "$peers" &
+done
+```
+
+Show every node's role and remember the leader's client address. If no node reports `LEADER` yet, run the block again.
+
+```sh
+leader=""
+for i in $(seq 1 $N); do
+  addr=127.0.0.1:$((27110 + i))
+  line=$(build/oms rpc "$addr" STATUS 2>&1)
+  echo "n$i  $line"
+  case "$line" in *" LEADER "*) leader=$addr ;; esac
+done
+echo "leader: $leader"
+```
+
+Submit a 10-unit order and fill 4 units at the exchange. The last command returns `OK order1 PARTIAL 4 10 2`.
+
+```sh
+build/oms rpc "$leader" READY
+build/oms rpc "$leader" SUBMIT r1 order1 10 ES BUY 100
+build/oms rpc 127.0.0.1:27101 FILL f1 order1 4
+build/oms rpc "$leader" RECONCILE
+build/oms rpc "$leader" GET order1
+```
+
+To try failover, stop the leader.
+
+```sh
+pkill -f "$dir/n$(( ${leader##*:} - 27110 )).wal"
+```
+
+Run the role block again until another node leads, then check that it has the order.
+
+```sh
+build/oms rpc "$leader" READY
+build/oms rpc "$leader" GET order1
+```
+
+Stop every process before you try another size. Delete the WAL directory if you want to repeat the same size from an empty state.
+
+```sh
+pkill -f "$dir/"
+```
+
+### Option 2: one Linux VM per node
+
+This option needs Vagrant and VirtualBox. The [Vagrantfile](Vagrantfile) supports 3 to 10 nodes plus one exchange VM. Nodes take their names in this order: `alpha bravo charlie delta echo foxtrot golf hotel india juliett`. `OMS_NODES` sets the node count (default 3) and `OMS_MEMORY` sets the memory of each VM in MB (default 1536). Each VM also gets 2 virtual CPUs. Ten nodes at 1024 MB need about 11 GB of memory.
+
+For five nodes, set both variables and name every VM. A plain `vagrant up` starts only the single `test` VM.
+
+```sh
+export OMS_NODES=5
+export OMS_MEMORY=1024
+vagrant up exchange alpha bravo charlie delta echo
+vagrant ssh exchange
+```
+
+Inside the exchange VM, set `N` to the same node count and show the roles. The first node is `192.168.56.11`, the second `.12`, and so on.
+
+```sh
+N=5
+oms=/vagrant/build/oms
+leader=""
+for ip in $(seq 11 $((10 + N))); do
+  addr=192.168.56.$ip:27111
+  line=$(timeout 2 $oms rpc "$addr" STATUS 2>&1)
+  echo "$addr  ${line:-(no response)}"
+  case "$line" in *" LEADER "*) leader=$addr ;; esac
+done
+echo "leader: $leader"
+```
+
+Place the same order. The last command returns `OK order1 PARTIAL 4 10 2`.
+
+```sh
+$oms rpc "$leader" READY
+$oms rpc "$leader" SUBMIT r1 order1 10 ES BUY 100
+$oms rpc 192.168.56.10:27101 FILL f1 order1 4
+$oms rpc "$leader" RECONCILE
+$oms rpc "$leader" GET order1
+```
+
+Type `exit` to return to your own machine. `vagrant halt` shuts the VMs down and keeps their data. To change the size, delete the exchange together with the old nodes, then create the new cluster.
+
+```sh
+vagrant destroy -f exchange alpha bravo charlie delta echo
+export OMS_NODES=7
+vagrant up exchange alpha bravo charlie delta echo foxtrot golf
+```
+
+- Set `OMS_NODES` again in every new terminal. Without it, Vagrant assumes three nodes and skips the rest.
+- If startup is interrupted, run the same `vagrant up` command with `--provision` added.
+- For more than 10 VMs, add names to `NAMES` in the Vagrantfile.
+
 ## Architecture
 
 The two-node primary-backup deployment uses this layout.
@@ -234,6 +363,7 @@ The prototype uses a trusted TCP interface and evaluates synthetic orders, loopb
 | [`src/`](src/) | C++ order state machine, WAL, TCP transport, exchange, and replication services |
 | [`src/raft.cpp`](src/raft.cpp) | Raft elections, quorum commits, durable term and vote, and log repair |
 | [`src/risk.cpp`](src/risk.cpp) | Order limits and per-instrument exposure |
+| [`Vagrantfile`](Vagrantfile) | Linux VMs for the tests and for clusters of three to ten nodes |
 | [`experiments/evaluate.py`](experiments/evaluate.py) | Integration tests, fault injection, and benchmark driver |
 | [`experiments/final_modes_results.json`](experiments/final_modes_results.json) | Final four-mode steady-state and recovery trials |
 | [`experiments/venue_evaluation.json`](experiments/venue_evaluation.json) | Time to safe trading and fixed-arrival-rate load |
