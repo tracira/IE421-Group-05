@@ -47,6 +47,8 @@ private:
         uint64_t next = 1;
         Clock::time_point heartbeat{};
         bool pending = false;
+        uint64_t match = 0;  // highest log index this follower stored in the current term
+        uint64_t read = 0;   // highest read generation it acknowledged in the current term
     };
 
     void replay(const std::string& membership);
@@ -66,6 +68,9 @@ private:
     void elect(Lock& lock);
     bool vote_round(Lock& lock, bool pre_vote);
     void replicate(Peer& peer, Lock& lock);
+    // Followers that form a majority of the cluster together with this node.
+    size_t followers_for_majority() const { return (peers_.size() + 1) / 2; }
+    uint64_t reached_by_majority(uint64_t Peer::*progress) const;
     std::string handle(std::string_view line);
     std::string request_vote(const std::vector<std::string>& words, bool pre_vote);
     std::string append_entries(const std::vector<std::string>& words);

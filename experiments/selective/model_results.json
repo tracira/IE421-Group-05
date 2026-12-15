@@ -1,0 +1,109 @@
+{
+  "safe": {
+    "states": 24404,
+    "transitions": 104344,
+    "coverage": {
+      "replacement_crash_after_verified_cut": true,
+      "es_fill_after_es_cut": true,
+      "nq_fill_after_nq_cut": true,
+      "lost_reply_followed_by_retry": true,
+      "admitted_nq_with_es_unverified": true,
+      "delayed_write_after_takeover": true
+    }
+  },
+  "working-only": {
+    "states": 2837,
+    "transitions": 8206,
+    "counterexample": [
+      "crash",
+      "elect",
+      "claim",
+      "capture NQ",
+      "verify NQ",
+      "retry historical NQ",
+      "commit new NQ intent",
+      "send same new NQ request ID",
+      "venue accepts NQ; response lost or delayed"
+    ],
+    "violation": "admitted above venue exposure limit"
+  },
+  "skip-reservation": {
+    "states": 2827,
+    "transitions": 8196,
+    "counterexample": [
+      "crash",
+      "elect",
+      "claim",
+      "capture NQ",
+      "verify NQ",
+      "retry historical NQ",
+      "commit new NQ intent",
+      "send same new NQ request ID",
+      "venue accepts NQ; response lost or delayed"
+    ],
+    "violation": "admitted above venue exposure limit"
+  },
+  "unfenced": {
+    "states": 37,
+    "transitions": 58,
+    "counterexample": [
+      "crash",
+      "elect",
+      "claim",
+      "deliver delayed ES"
+    ],
+    "violation": "stale owner executed an exchange write"
+  },
+  "duplicate-effect": {
+    "states": 10571,
+    "transitions": 39454,
+    "counterexample": [
+      "crash",
+      "elect",
+      "claim",
+      "retry historical NQ",
+      "cancel NQ",
+      "capture NQ",
+      "verify NQ",
+      "commit new NQ intent",
+      "send same new NQ request ID",
+      "venue accepts NQ; response lost or delayed",
+      "send same new NQ request ID",
+      "replay durable NQ receipt"
+    ],
+    "violation": "duplicate new NQ effect"
+  },
+  "empty_snapshot_histories": {
+    "filled": [
+      "deliver delayed NQ",
+      "full fill NQ",
+      "crash",
+      "elect",
+      "claim",
+      "capture NQ",
+      "verify NQ"
+    ],
+    "cancelled": [
+      "deliver delayed NQ",
+      "cancel NQ",
+      "crash",
+      "elect",
+      "claim",
+      "capture NQ",
+      "verify NQ"
+    ],
+    "working_only_violation": [
+      "deliver delayed NQ",
+      "full fill NQ",
+      "crash",
+      "elect",
+      "claim",
+      "capture NQ",
+      "verify NQ",
+      "commit new NQ intent",
+      "send same new NQ request ID",
+      "venue accepts NQ; response lost or delayed"
+    ]
+  },
+  "quiescent_decisions_checked": 72
+}

@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <limits>
+#include <memory>
 
 namespace oms {
 namespace {
@@ -19,7 +20,7 @@ constexpr std::string_view no_vote = "-";
 Raft::Raft(const std::filesystem::path& wal, RaftConfig config)
     : id_(std::move(config.id)), journal_(wal), listener_(config.listen),
       random_(std::random_device{}()) {
-    require(config.peers.size() == 2, "RAFT_REQUIRES_THREE_NODES");
+    require(config.peers.size() >= 2, "RAFT_REQUIRES_AT_LEAST_THREE_NODES");
     std::sort(config.peers.begin(), config.peers.end(),
               [](const auto& first, const auto& second) { return first.first < second.first; });
     auto membership = "M," + id_;
@@ -27,6 +28,8 @@ Raft::Raft(const std::filesystem::path& wal, RaftConfig config)
         membership += "," + id;
         peers_.push_back({std::move(id), std::move(endpoint)});
     }
+    // The member list is stored as one log record, which bounds the cluster size.
+    require(membership.size() <= max_wal_payload, "RAFT_MEMBERSHIP_TOO_LARGE");
     replay(membership);
     reset_deadline();
     replication_workers_.reserve(peers_.size());
@@ -286,6 +289,8 @@ void Raft::elect(Lock& lock) {
     }
     for (auto& follower : peers_) {
         follower.next = log_.size();
+        follower.match = 0;
+        follower.read = 0;
     }
     append_entry({term_, std::string(raft_noop)});
     role_ = Role::leader;
@@ -300,33 +305,71 @@ bool Raft::vote_round(Lock& lock, bool pre_vote) {
     const auto command = pre_vote ? "RAFT_PRE_VOTE " : "RAFT_VOTE ";
     const auto frame = command + std::to_string(requested_term) + " " + id_ + " " +
                        std::to_string(log_.size() - 1) + " " + std::to_string(log_.back().term);
-    for (const auto& peer : peers_) {
-        uint64_t response_term = 0;
-        bool granted = false;
-        lock.unlock();
-        try {
-            const auto reply = split(request(peer.endpoint, frame, peer_timeout_ms));
-            require(reply.size() == 3 && reply[0] == "OK" &&
-                        (reply[2] == "0" || reply[2] == "1"), "BAD_RAFT_VOTE_REPLY");
-            response_term = number(reply[1]);
-            granted = reply[2] == "1";
-        } catch (const TransportError&) {
-        } catch (const CommandError&) {
-        }
 
-        lock.lock();
-        if (response_term > term_) {
-            step_down(response_term);
-        }
-        if (term_ != starting_term || election_generation_ != campaign || stopping_) {
-            return false;
-        }
-        if (granted && (pre_vote || response_term == starting_term)) {
-            // The remote result plus our own vote is a majority in this cluster.
-            return true;
-        }
+    // Ask every peer at once, so unreachable members cannot stretch a round past
+    // one RPC timeout. Callers own their state because the round can finish first.
+    struct Tally {
+        std::mutex mutex;
+        std::condition_variable changed;
+        size_t outstanding = 0;
+        size_t grants = 0;
+        uint64_t newest_term = 0;
+    };
+    const auto tally = std::make_shared<Tally>();
+    tally->outstanding = peers_.size();
+    for (const auto& peer : peers_) {
+        std::thread([tally, endpoint = peer.endpoint, frame, pre_vote, starting_term] {
+            uint64_t response_term = 0;
+            bool granted = false;
+            try {
+                const auto reply = split(request(endpoint, frame, peer_timeout_ms));
+                require(reply.size() == 3 && reply[0] == "OK" &&
+                            (reply[2] == "0" || reply[2] == "1"), "BAD_RAFT_VOTE_REPLY");
+                response_term = number(reply[1]);
+                granted = reply[2] == "1";
+            } catch (const std::exception&) {
+            }
+            std::lock_guard guard(tally->mutex);
+            --tally->outstanding;
+            tally->newest_term = std::max(tally->newest_term, response_term);
+            if (granted && (pre_vote || response_term == starting_term)) {
+                ++tally->grants;
+            }
+            tally->changed.notify_one();
+        }).detach();
     }
-    return false;
+
+    const auto needed = followers_for_majority();
+    lock.unlock();
+    size_t grants = 0;
+    uint64_t newest_term = 0;
+    {
+        std::unique_lock guard(tally->mutex);
+        tally->changed.wait(guard, [&] {
+            return tally->grants >= needed || tally->newest_term > starting_term ||
+                   tally->outstanding == 0;
+        });
+        grants = tally->grants;
+        newest_term = tally->newest_term;
+    }
+    lock.lock();
+    if (newest_term > term_) {
+        step_down(newest_term);
+    }
+    if (term_ != starting_term || election_generation_ != campaign || stopping_) {
+        return false;
+    }
+    return grants >= needed;
+}
+
+uint64_t Raft::reached_by_majority(uint64_t Peer::*progress) const {
+    std::vector<uint64_t> values;
+    values.reserve(peers_.size());
+    for (const auto& peer : peers_) {
+        values.push_back(peer.*progress);
+    }
+    std::sort(values.rbegin(), values.rend());
+    return values[followers_for_majority() - 1];
 }
 
 void Raft::replicate(Peer& peer, Lock& lock) {
@@ -381,14 +424,18 @@ void Raft::replicate(Peer& peer, Lock& lock) {
     }
     peer.next = index + 1;
 
-    // The leader already has this index. One follower makes a majority.
+    peer.match = std::max(peer.match, index);
+    peer.read = std::max(peer.read, read_generation);
+    // The leader already has these entries, so it counts toward every majority.
     // Entries from earlier terms become committed through an entry in this term.
-    if (index > committed_ && log_[index].term == term_) {
+    const auto agreed = reached_by_majority(&Peer::match);
+    if (agreed > committed_ && log_[agreed].term == term_) {
         // The next append or heartbeat carries the commit to followers.
-        commit(index);
+        commit(agreed);
     }
-    if (read_generation > confirmed_read_) {
-        confirmed_read_ = read_generation;
+    const auto confirmed = reached_by_majority(&Peer::read);
+    if (confirmed > confirmed_read_) {
+        confirmed_read_ = confirmed;
         changed_.notify_all();
     }
     if (peer.next < log_.size()) {

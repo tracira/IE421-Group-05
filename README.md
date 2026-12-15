@@ -1,6 +1,6 @@
 # Fault-Tolerant Order Management System
 
-IE 421 Group 05 built a C++20 order management system (OMS) that processes submissions, cancellations, and execution reports over TCP. It uses a write-ahead log (WAL) to recover after a crash. It supports synchronous and asynchronous primary-backup replication and three-node Raft consensus. A simulated exchange and synthetic workloads let you run the full system on one machine.
+IE 421 Group 05 built a C++20 order management system (OMS) that processes submissions, cancellations, and execution reports over TCP. It uses a write-ahead log (WAL) to recover after a crash. It supports synchronous and asynchronous primary-backup replication and Raft consensus across three or more nodes. A simulated exchange and synthetic workloads let you run the full system on one machine.
 
 ## Quick start
 
@@ -16,6 +16,135 @@ make test
 The executable is `build/oms`. Run `build/oms --help` for process and client options.
 
 For a live walkthrough covering risk checks, a lost acknowledgment, automatic failover, and stale-writer fencing, follow the [demo and presentation guide](DEMO.md). The [technical report](REPORT.md) includes the system design, benchmark methodology, and results.
+
+## Get started with any cluster size
+
+A Raft cluster needs at least three members. The OMS has no separate size setting: a cluster is each node plus the members listed in its `--raft-peers`. It stays available while more than half of its members are up.
+
+| Members | Majority | Failures tolerated |
+| ---: | ---: | ---: |
+| 3 | 2 | 1 |
+| 5 | 3 | 2 |
+| 7 | 4 | 3 |
+| 10 | 6 | 4 |
+
+Choose the size when you create a cluster. A WAL records the member list, so an existing cluster cannot be resized. Pick either option below.
+
+### Option 1: local processes
+
+Run `make`, then run these blocks in one `bash` or `zsh` terminal from the repository root. Set `N` to the number of nodes. Each size gets its own WAL directory, and the nodes are named `n1`, `n2`, and so on.
+
+```sh
+N=5
+dir=build/cluster-$N
+mkdir -p "$dir"
+
+build/oms exchange --listen 127.0.0.1:27101 --wal "$dir/exchange.wal" --gateway-session desk &
+
+for i in $(seq 1 $N); do
+  peers=""
+  for j in $(seq 1 $N); do
+    if [ "$j" -ne "$i" ]; then
+      peers="$peers${peers:+,}n$j@127.0.0.1:$((27210 + j))"
+    fi
+  done
+  build/oms node --listen "127.0.0.1:$((27110 + i))" --wal "$dir/n$i.wal" \
+    --exchange 127.0.0.1:27101 --gateway-session desk --raft-id "n$i" \
+    --raft-listen "127.0.0.1:$((27210 + i))" --raft-peers "$peers" &
+done
+```
+
+Show every node's role and remember the leader's client address. If no node reports `LEADER` yet, run the block again.
+
+```sh
+leader=""
+for i in $(seq 1 $N); do
+  addr=127.0.0.1:$((27110 + i))
+  line=$(build/oms rpc "$addr" STATUS 2>&1)
+  echo "n$i  $line"
+  case "$line" in *" LEADER "*) leader=$addr ;; esac
+done
+echo "leader: $leader"
+```
+
+Submit a 10-unit order and fill 4 units at the exchange. The last command returns `OK order1 PARTIAL 4 10 2`.
+
+```sh
+build/oms rpc "$leader" READY
+build/oms rpc "$leader" SUBMIT r1 order1 10 ES BUY 100
+build/oms rpc 127.0.0.1:27101 FILL f1 order1 4
+build/oms rpc "$leader" RECONCILE
+build/oms rpc "$leader" GET order1
+```
+
+To try failover, stop the leader.
+
+```sh
+pkill -f "$dir/n$(( ${leader##*:} - 27110 )).wal"
+```
+
+Run the role block again until another node leads, then check that it has the order.
+
+```sh
+build/oms rpc "$leader" READY
+build/oms rpc "$leader" GET order1
+```
+
+Stop every process before you try another size. Delete the WAL directory if you want to repeat the same size from an empty state.
+
+```sh
+pkill -f "$dir/"
+```
+
+### Option 2: one Linux VM per node
+
+This option needs Vagrant and VirtualBox. The [Vagrantfile](Vagrantfile) supports 3 to 10 nodes plus one exchange VM. Nodes take their names in this order: `alpha bravo charlie delta echo foxtrot golf hotel india juliett`. `OMS_NODES` sets the node count (default 3) and `OMS_MEMORY` sets the memory of each VM in MB (default 1536). Each VM also gets 2 virtual CPUs. Ten nodes at 1024 MB need about 11 GB of memory.
+
+For five nodes, set both variables and name every VM. A plain `vagrant up` starts only the single `test` VM.
+
+```sh
+export OMS_NODES=5
+export OMS_MEMORY=1024
+vagrant up exchange alpha bravo charlie delta echo
+vagrant ssh exchange
+```
+
+Inside the exchange VM, set `N` to the same node count and show the roles. The first node is `192.168.56.11`, the second `.12`, and so on.
+
+```sh
+N=5
+oms=/vagrant/build/oms
+leader=""
+for ip in $(seq 11 $((10 + N))); do
+  addr=192.168.56.$ip:27111
+  line=$(timeout 2 $oms rpc "$addr" STATUS 2>&1)
+  echo "$addr  ${line:-(no response)}"
+  case "$line" in *" LEADER "*) leader=$addr ;; esac
+done
+echo "leader: $leader"
+```
+
+Place the same order. The last command returns `OK order1 PARTIAL 4 10 2`.
+
+```sh
+$oms rpc "$leader" READY
+$oms rpc "$leader" SUBMIT r1 order1 10 ES BUY 100
+$oms rpc 192.168.56.10:27101 FILL f1 order1 4
+$oms rpc "$leader" RECONCILE
+$oms rpc "$leader" GET order1
+```
+
+Type `exit` to return to your own machine. `vagrant halt` shuts the VMs down and keeps their data. To change the size, delete the exchange together with the old nodes, then create the new cluster.
+
+```sh
+vagrant destroy -f exchange alpha bravo charlie delta echo
+export OMS_NODES=7
+vagrant up exchange alpha bravo charlie delta echo foxtrot golf
+```
+
+- Set `OMS_NODES` again in every new terminal. Without it, Vagrant assumes three nodes and skips the rest.
+- If startup is interrupted, run the same `vagrant up` command with `--provision` added.
+- For more than 10 VMs, add names to `NAMES` in the Vagrantfile.
 
 ## Architecture
 
@@ -126,9 +255,11 @@ build/oms rpc 127.0.0.1:27003 SYNC
 
 ## Run a Raft cluster
 
-Raft mode uses three fixed members, each with a client endpoint, a peer RPC endpoint, and a separate WAL. An election starts with a pre-vote to check whether a majority is reachable before a node advances its term. The elected leader replicates to both followers independently and commits order intents and execution reports after two nodes persist them. Followers learn the new commit position on their next append or scheduled heartbeat. The leader's first client command also reconciles known orders with the exchange. The new leader repairs uncommitted suffixes when an old leader rejoins. [Raft paper, Sections 5.2–5.4](https://raft.github.io/raft.pdf) · [etcd Raft reference](https://github.com/etcd-io/raft/blob/main/raft.go)
+Raft mode uses a fixed set of three or more members, each with a client endpoint, a peer RPC endpoint, and a separate WAL. An election starts with a pre-vote to check whether a majority is reachable before a node advances its term. The elected leader replicates to each follower independently and commits order intents and execution reports after a majority of members persist them. Followers learn the new commit position on their next append or scheduled heartbeat. The leader's first client command also reconciles known orders with the exchange. The new leader repairs uncommitted suffixes when an old leader rejoins. [Raft paper, Sections 5.2–5.4](https://raft.github.io/raft.pdf) · [etcd Raft reference](https://github.com/etcd-io/raft/blob/main/raft.go)
 
-Start the exchange and the nodes in four terminals. Reuse each member's ID and WAL path when restarting it.
+For a larger cluster, list every other member in each node's `--raft-peers`. A cluster stays available while a majority is up: five members tolerate two failures, seven tolerate three. An even size tolerates no more failures than the next smaller odd size. Each additional member adds replication traffic. Choose the size when you create the cluster, since an existing WAL rejects a different member list, and the list must fit in one 512-byte log record.
+
+The example below uses three members. Start the exchange and the nodes in four terminals. Reuse each member's ID and WAL path when restarting it.
 
 ```sh
 mkdir -p build/raft-demo
@@ -170,9 +301,15 @@ Enable `--venue-recovery on` on every OMS node in a primary-backup or Raft deplo
 
 The exchange's `VENUE_HEAD` returns the latest durable feed sequence. `VENUE_NEXT <after>` returns the next submission or identified execution report. `OPEN_AT <after> <watermark>` pages through working orders as of the selected watermark. The OMS journals its replay cursor and matches reports by order sequence, venue order ID, and execution ID. With venue recovery enabled, generate simulated fills with `FILL` and ingest them through `RECONCILE` or the refresh before the next submission.
 
+Use `--snapshot-page-size 32` on the nodes to fetch up to 32 working orders per snapshot request. The default is one working order per request. In a Raft deployment with venue recovery, `PROFILE READY` appends `RECOVERY <ran> <replay_ns> <replay_requests> <snapshot_ns> <snapshot_requests> <reconciliation_ns> <reconciliation_requests>` to the readiness reply. A value of zero for `ran` indicates the leader was already recovered and the stage counters are zero. [Controlled recovery study](REPORT.md#controlled-recovery-study)
+
+In a fenced Raft deployment, `--selective-recovery on` lets submissions and `READY <instrument>` reconcile just the requested instrument. `READY` checks global recovery. [Selective recovery protocol and assumptions](experiments/selective/PROTOCOL.md)
+
 For fenced order entry, add `--gateway-session desk` to the exchange and all three Raft nodes in the demo. Use a fresh WAL directory for the fenced demo or reuse WALs from the same session. The simulator records the leader's term and owner and checks both on every submission and cancel at the gateway. A new leader claims the gateway only after it commits an entry in its term. The gateway rejects messages from a superseded owner even if the old leader is still running. This setup assumes trusted processes and models one venue session per exchange instance.
 
 Send a limit order with `SUBMIT <request_id> <order_id> <quantity> <instrument> <BUY|SELL> <price_ticks>`. Set identical risk limits on all three nodes. The defaults are 1,000 units per order, a price band of 1–100,000 ticks, 1,000,000 tick-units of per-order notional, and 2,000 units of reserved exposure per instrument. Override them with `--risk-max-quantity`, `--risk-min-price`, `--risk-max-price`, `--risk-max-notional`, and `--risk-max-exposure`. Reserved exposure is the absolute net filled position plus working buy and sell quantities. A pending cancel continues to reserve its remaining quantity until the execution report arrives.
+
+Add `--risk-max-desk-exposure 10` to **all three fenced Raft nodes** to cap the sum of per-instrument reservations at 10 contracts. This optional cap charges each contract one unit and nets fills only within an instrument. A new order that cannot fit returns `ERR RISK_DESK_EXPOSURE`. Retries use the original ID and consume the original reservation. Treat limit and session configuration as fixed across the deployment. With selective recovery enabled, a new leader can admit an order within the conservative desk reservation before replaying other symbols. If the decision depends on another symbol, it fetches that history first. [Desk admission experiment](REPORT.md#shared-desk-risk-during-recovery)
 
 Use the client port of the elected leader for this example.
 
@@ -189,7 +326,7 @@ The last response is `OK RISK ES 4 6 0 10`. The OMS holds a net long position of
 
 ## Tests and benchmark
 
-`make test` runs 18 integration suites. They cover WAL integrity, idempotent retries, primary-backup and Raft failover, quorum reads during a partition, slow followers, venue-driven recovery, stale gateway ownership, and risk limits. The lost-client-reply tests verify that retrying a committed `SUBMIT` or `CANCEL` after failover adds no duplicate exchange operation.
+`make test` runs 22 integration suites and three selective-recovery fault schedules. They cover WAL integrity, idempotent retries, primary-backup and Raft failover, quorum reads during a partition, clusters of four to nine members, slow followers, venue-driven recovery, snapshot pagination, stale gateway ownership, and risk limits. The lost-client-reply tests verify that retrying a committed `SUBMIT` or `CANCEL` after failover adds no duplicate exchange operation.
 
 ```sh
 make benchmark BENCHMARK_ARGS='--include-raft --orders 250 --trials 4 --fault-trials 12 --output build/final_modes_results.json'
@@ -219,13 +356,14 @@ The report also includes the [stalled-follower experiment](REPORT.md#stalled-fol
 
 ## Project scope and layout
 
-The prototype uses a trusted TCP interface and evaluates synthetic orders, loopback networking, and process crashes. Primary-backup failover relies on operator fencing. Raft uses static three-node membership and retains the full WAL history. The fenced gateway and risk settings model one simulated venue session.
+The prototype uses a trusted TCP interface and evaluates synthetic orders, loopback networking, and process crashes. Primary-backup failover relies on operator fencing. Raft uses static membership and retains the full WAL history. The fenced gateway and risk settings model one simulated venue session.
 
 | Path | Contents |
 | --- | --- |
 | [`src/`](src/) | C++ order state machine, WAL, TCP transport, exchange, and replication services |
 | [`src/raft.cpp`](src/raft.cpp) | Raft elections, quorum commits, durable term and vote, and log repair |
 | [`src/risk.cpp`](src/risk.cpp) | Order limits and per-instrument exposure |
+| [`Vagrantfile`](Vagrantfile) | Linux VMs for the tests and for clusters of three to ten nodes |
 | [`experiments/evaluate.py`](experiments/evaluate.py) | Integration tests, fault injection, and benchmark driver |
 | [`experiments/final_modes_results.json`](experiments/final_modes_results.json) | Final four-mode steady-state and recovery trials |
 | [`experiments/venue_evaluation.json`](experiments/venue_evaluation.json) | Time to safe trading and fixed-arrival-rate load |

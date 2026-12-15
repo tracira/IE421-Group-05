@@ -12,7 +12,6 @@
 namespace oms {
 namespace {
 
-constexpr uint32_t max_payload = 512;
 constexpr size_t legacy_header_size = 12;
 constexpr size_t header_size = legacy_header_size + 4;
 constexpr uint64_t initial_digest = 14695981039346656037ULL;
@@ -149,7 +148,7 @@ Journal::Journal(const std::filesystem::path& path)
                 }
             }
             const auto length = decode32(header.data() + 4);
-            if (length == 0 || length > max_payload) {
+            if (length == 0 || length > max_wal_payload) {
                 throw std::runtime_error("invalid WAL length at record " +
                                          std::to_string(entries_.size() + 1));
             }
@@ -187,7 +186,7 @@ Journal::~Journal() {
 }
 
 void Journal::append(const std::string& payload) {
-    if (payload.empty() || payload.size() > max_payload) {
+    if (payload.empty() || payload.size() > max_wal_payload) {
         throw std::logic_error("invalid WAL payload size");
     }
     std::lock_guard lock(mutex_);

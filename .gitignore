@@ -2,3 +2,4 @@
 __pycache__/
 *.wal
 *.wal.promoted
+.vagrant/

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OMS · Incident console</title>
+  <link rel="stylesheet" href="/guided.css">
+  <script type="module" src="/guided.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell">
+      <span class="brand"><span class="mark" aria-hidden="true">▥</span> OMS Console</span>
+      <nav aria-label="Demo modes"><a href="/" aria-current="page">Guided incident</a><a href="/demo">One-click demo</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">IE 421 / GROUP 05</p>
+        <h1>Trading incident console</h1>
+        <p class="intro">Follow an ES order through a lost acknowledgment, leader crash, and recovery.</p>
+      </div>
+      <div id="connection" role="status">Connecting</div>
+    </section>
+    <section class="panel recordings" aria-labelledby="recordings-heading">
+      <div>
+        <h2 id="recordings-heading">Incident recordings</h2>
+        <p id="recording-status" class="muted" role="status">Save a run or open a JSON recording.</p>
+      </div>
+      <div id="recording-actions" class="actions">
+        <button type="button" id="open-recording">View recording</button>
+        <input type="file" id="recording-file" accept=".json,application/json" hidden>
+        <button type="button" id="export-recording" hidden>Download recording</button>
+        <button type="button" id="rerun-recording" class="primary" hidden>Rerun on fresh cluster</button>
+        <button type="button" id="original-recording" hidden>View original</button>
+        <button type="button" id="exit-recording" hidden>Return to console</button>
+      </div>
+    </section>
+    <section class="control panel" aria-labelledby="control-heading">
+      <div>
+        <h2 id="control-heading">Live controls</h2>
+        <p id="instruction">Checking for an active incident…</p>
+        <p id="outcome" role="status"></p>
+        <p id="error" role="alert" hidden></p>
+      </div>
+      <div id="actions" class="actions"></div>
+    </section>
+    <div class="workspace">
+      <div class="main-column">
+        <section class="cluster panel" aria-labelledby="cluster-heading">
+          <div class="panel-heading"><h2 id="cluster-heading">Raft cluster</h2><span id="term">Awaiting incident</span></div>
+          <ul id="nodes" aria-label="Raft nodes"></ul>
+          <div class="clock">
+            <div><span>Crash to observed election</span><strong id="election">—</strong></div>
+            <div><span>Crash to READY</span><strong id="ready">—</strong></div>
+          </div>
+          <p id="timing-note" class="muted fine">Guided timings include presenter pauses.</p>
+        </section>
+        <section class="order panel" aria-labelledby="order-heading">
+          <div class="panel-heading"><h2 id="order-heading">Order <code>trade</code></h2><span>ES · BUY 10 @ 100</span></div>
+          <div class="order-views">
+            <section class="order-view">
+              <h3>Trader view</h3><p id="trader-state" class="order-state">—</p>
+              <dl><div><dt>Filled</dt><dd id="trader-filled">—</dd></div><div><dt>Working</dt><dd id="trader-working">—</dd></div></dl>
+            </section>
+            <section class="order-view">
+              <h3>Exchange view</h3><p id="venue-state" class="order-state">—</p>
+              <dl><div><dt>Filled</dt><dd id="venue-filled">—</dd></div><div><dt>Working</dt><dd id="venue-working">—</dd></div></dl>
+            </section>
+          </div>
+          <p id="comparison" class="muted"></p>
+          <details id="proof" hidden>
+            <summary>Why is trading ready?</summary>
+            <ol id="proof-steps"></ol>
+            <details><summary>Venue replay and snapshot replies</summary><ul id="wire"></ul></details>
+          </details>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><h2>Submission attempts</h2><span>Request <code>s1</code></span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th scope="col">Attempt</th><th scope="col">Node</th><th scope="col">Client result</th></tr></thead><tbody id="attempts"></tbody></table>
+          </div>
+          <p class="muted" id="no-attempts">No submissions observed.</p>
+        </section>
+      </div>
+      <section class="panel timeline" aria-labelledby="timeline-heading">
+        <div class="panel-heading"><h2 id="timeline-heading">Incident timeline</h2><button id="live" class="small-button" hidden>Back to live</button></div>
+        <p id="view" class="muted" role="status">Live view</p>
+        <ol id="events"></ol>
+        <p class="muted" id="empty-timeline">Start the lab to see cluster and order events.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

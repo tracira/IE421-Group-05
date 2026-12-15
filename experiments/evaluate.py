@@ -135,14 +135,16 @@ class Link(socketserver.ThreadingTCPServer):
 
     daemon_threads = True
 
-    def __init__(self, target, drop_success_for=None):
+    def __init__(self, target, drop_success_for=None, observe_reply=None):
         self.target = target
         self.drop_success_for = drop_success_for
+        self.observe_reply = observe_reply
         self.dropped_reply = None
         self.cut = threading.Event()
         self.drop_append_reply = threading.Event()
         self.stall_raft_appends = threading.Event()
         self.raft_append_stalled = threading.Event()
+        self.blackhole = threading.Event()
         super().__init__(("127.0.0.1", 0), LinkHandler)
 
     @property
@@ -156,6 +158,9 @@ class LinkHandler(socketserver.StreamRequestHandler):
         frame = self.rfile.readline(16386)
         if not frame.endswith(b"\n") or self.server.cut.is_set():
             return
+        if self.server.blackhole.is_set():
+            time.sleep(0.25)  # Longer than a peer RPC deadline, so the caller times out.
+            return
         if frame.startswith(b"RAFT_APPEND ") and self.server.stall_raft_appends.is_set():
             self.server.raft_append_stalled.set()
             time.sleep(0.25)
@@ -163,6 +168,8 @@ class LinkHandler(socketserver.StreamRequestHandler):
         try:
             command = frame.decode("ascii").rstrip("\n")
             reply = rpc(self.server.target, command, timeout=2)
+            if self.server.observe_reply is not None:
+                self.server.observe_reply(command, reply)
             if frame.startswith(b"APPEND ") and self.server.drop_append_reply.is_set():
                 self.server.drop_append_reply.clear()
                 return
@@ -176,8 +183,8 @@ class LinkHandler(socketserver.StreamRequestHandler):
 
 
 @contextmanager
-def link_to(target, *, drop_success_for=None):
-    with Link(target, drop_success_for) as link:
+def link_to(target, *, drop_success_for=None, observe_reply=None):
+    with Link(target, drop_success_for, observe_reply) as link:
         worker = threading.Thread(target=link.serve_forever, kwargs={"poll_interval": 0.02})
         worker.start()
         try:
@@ -457,9 +464,12 @@ def replicated_restart(binary):
                (cluster.directory / "backup.wal").read_bytes())
 
 
-def raft_addresses(cluster):
-    return {name: (cluster.reserve_port(), cluster.reserve_port())
-            for name in ("alpha", "bravo", "charlie")}
+RAFT_NAMES = ("alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india",
+              "juliett")
+
+
+def raft_addresses(cluster, size=3):
+    return {name: (cluster.reserve_port(), cluster.reserve_port()) for name in RAFT_NAMES[:size]}
 
 
 def raft_links(stack, addresses):
@@ -807,6 +817,89 @@ def raft_partition(binary):
         expect(rpc(leader, "GET absent"), "ERR UNKNOWN_ORDER")
 
 
+def raft_cluster_sizes(binary):
+    for size in (4, 5, 7):
+        with lab(binary) as cluster:
+            exchange = cluster.start("exchange", "exchange")
+            addresses = raft_addresses(cluster, size)
+            for member in addresses:
+                start_raft_node(cluster, member, addresses, exchange)
+            old_name, old, term = raft_leader(addresses)
+            expect(rpc(old, "SUBMIT s1 stable 12"), "OK stable OPEN 0 12 1")
+            cluster.kill(old_name)
+            name, leader, _ = raft_leader(addresses, excluded=(old_name,), after_term=term)
+            expect(rpc(leader, "GET stable"), "OK stable OPEN 0 12 1")
+            start_raft_node(cluster, old_name, addresses, exchange)
+            wait_for_raft_commit(addresses, int(ok(rpc(leader, "STATUS")).split()[5]))
+
+            minority = (size - 1) // 2
+            followers = [member for member in addresses if member != name]
+            for member in followers[:minority]:
+                cluster.kill(member)
+            expect(rpc(leader, "SUBMIT s2 minority 7"), "OK minority OPEN 0 7 1")
+            # One more failure leaves the leader short of a majority.
+            last = followers[minority]
+            cluster.kill(last)
+            expect(rpc(leader, "GET stable"), "ERR RAFT_NO_QUORUM")
+            expect(rpc(leader, "SUBMIT s3 blocked 5"), "ERR RAFT_NO_QUORUM")
+            expect(rpc(exchange, "GET blocked"), "ERR UNKNOWN_ORDER")
+            start_raft_node(cluster, last, addresses, exchange)
+            _, leader, _ = raft_leader(addresses, excluded=followers[:minority])
+            expect(rpc(leader, "SUBMIT s3 blocked 5"), "OK blocked OPEN 0 5 1")
+
+
+def raft_minority_partition(binary):
+    with lab(binary) as cluster, ExitStack() as stack:
+        exchange = cluster.start("exchange", "exchange")
+        addresses = raft_addresses(cluster, 5)
+        links = raft_links(stack, addresses)
+        for member in addresses:
+            start_raft_node(cluster, member, addresses, exchange, links)
+        old_name, old, term = raft_leader(addresses)
+        expect(rpc(old, "SUBMIT s1 stable 12"), "OK stable OPEN 0 12 1")
+        wait_for_raft_commit(addresses, int(ok(rpc(old, "STATUS")).split()[5]))
+
+        # The old leader keeps one follower: two of five nodes.
+        side = {old_name, next(member for member in addresses if member != old_name)}
+        for (sender, receiver), link in links.items():
+            if (sender in side) != (receiver in side):
+                link.cut.set()
+        expect(rpc(old, "GET stable"), "ERR RAFT_NO_QUORUM")
+        expect(rpc(old, "SUBMIT isolated absent 11"), "ERR RAFT_NO_QUORUM")
+        expect(rpc(exchange, "GET absent"), "ERR UNKNOWN_ORDER")
+        _, leader, _ = raft_leader(addresses, excluded=side, after_term=term)
+        expect(rpc(leader, "SUBMIT s2 safe 7"), "OK safe OPEN 0 7 1")
+
+        for link in links.values():
+            link.cut.clear()
+        wait_for_raft_commit(addresses, int(ok(rpc(leader, "STATUS")).split()[5]))
+        for client, _ in addresses.values():
+            expect(rpc(client, "INSPECT safe"), "OK safe OPEN 0 7 1")
+            expect(rpc(client, "INSPECT absent"), "ERR UNKNOWN_ORDER")
+
+
+def raft_election_with_unreachable_members(binary):
+    with lab(binary) as cluster, ExitStack() as stack:
+        exchange = cluster.start("exchange", "exchange")
+        addresses = raft_addresses(cluster, 9)
+        links = raft_links(stack, addresses)
+        for member in addresses:
+            start_raft_node(cluster, member, addresses, exchange, links)
+        old_name, old, term = raft_leader(addresses)
+        expect(rpc(old, "SUBMIT s1 stable 12"), "OK stable OPEN 0 12 1")
+        wait_for_raft_commit(addresses, int(ok(rpc(old, "STATUS")).split()[5]))
+
+        # Traffic with these members times out. Without the old leader, exactly a majority remains.
+        silent = [member for member in addresses if member != old_name][:3]
+        for members, link in links.items():
+            if set(members) & set(silent):
+                link.blackhole.set()
+        cluster.kill(old_name)
+        _, leader, _ = raft_leader(addresses, excluded=(old_name, *silent), after_term=term)
+        expect(rpc(leader, "SUBMIT s2 quorum 7"), "OK quorum OPEN 0 7 1")
+        expect(rpc(leader, "GET stable"), "OK stable OPEN 0 12 1")
+
+
 def raft_pre_vote(binary):
     with lab(binary) as cluster, ExitStack() as stack:
         exchange = cluster.start("exchange", "exchange")
@@ -1132,6 +1225,41 @@ def venue_working_count(exchange, watermark):
         cursor = next_cursor
         count += 1
     return count
+
+
+def venue_snapshot_pages(binary):
+    with lab(binary) as cluster:
+        exchange = cluster.start("exchange", "exchange")
+        for index in range(34):
+            # Exercise a full page with maximum-length client identifiers.
+            order = f"{index:064d}"
+            request = f"s{order[1:]}"
+            ok(rpc(exchange, f"SUBMIT {request} {order} 10 {'E' * 64} BUY 100"))
+        watermark = int(ok(rpc(exchange, "VENUE_HEAD")).split()[1])
+        for index in (0, 32):
+            venue_fill(exchange, f"fill-{index}", f"{index:064d}", 10)
+        head = int(ok(rpc(exchange, "VENUE_HEAD")).split()[1])
+
+        def snapshot(through, page_size):
+            cursor = 0
+            records = []
+            while cursor < through:
+                command = (f"OPEN_AT {cursor} {through}" if page_size == 1 else
+                           f"OPEN_PAGE {cursor} {through} {page_size}")
+                page = ok(rpc(exchange, command)).split()[1:]
+                if page == ["NONE"]:
+                    page = []
+                records.extend(page)
+                if len(page) < 3 * page_size:
+                    break
+                cursor = int(page[-3])
+            return records
+
+        for through, count in ((watermark, 34), (head, 32)):
+            legacy = snapshot(through, 1)
+            expect(len(legacy), 3 * count)
+            expect(snapshot(through, 32), legacy)
+        expect(rpc(exchange, f"OPEN_PAGE 0 {head} 33"), "ERR BAD_SNAPSHOT_PAGE_SIZE")
 
 
 def audit_failover_orders(exchange, leader, commands, *, require_all=False):
@@ -1474,7 +1602,14 @@ def main():
             ("Raft quorum reads, partition, suffix replacement and full restart", raft_partition),
             ("Raft pre-vote keeps the leader when an isolated follower rejoins", raft_pre_vote),
             ("Raft healthy quorum progresses with a stalled follower", raft_parallel_replication),
+            ("Raft clusters of 4, 5 and 7 nodes tolerate exactly a minority of failures",
+             raft_cluster_sizes),
+            ("Raft five-node leader with one follower cannot commit during a partition",
+             raft_minority_partition),
+            ("Raft nine-node election completes while three members are unreachable",
+             raft_election_with_unreachable_members),
             ("Venue replay recovers missing partially filled orders before new trading", venue_recovery_scenario),
+            ("Batched venue snapshots match single-row snapshots at fixed watermarks", venue_snapshot_pages),
             ("Gateway fencing survives restart and risk retains pending-cancel exposure", gateway_fencing_and_risk),
             ("Raft recovers a fill after leader crash and validates exposure before new orders",
              raft_venue_recovery_scenario),

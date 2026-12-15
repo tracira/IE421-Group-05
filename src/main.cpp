@@ -13,10 +13,11 @@ const char* usage =
     "  oms node --listen IPv4:port --wal FILE --exchange IPv4:port\n"
     "           [--role primary|backup] [--peer IPv4:port] [--mode sync|async] [--venue-recovery on]\n"
     "  oms node --listen IPv4:port --wal FILE --exchange IPv4:port\n"
-    "           --raft-id ID --raft-listen IPv4:port --raft-peers ID@IPv4:port,ID@IPv4:port\n"
-    "           [--venue-recovery on] [--gateway-session ID]\n"
+    "           --raft-id ID --raft-listen IPv4:port --raft-peers ID@IPv4:port,ID@IPv4:port[,...]\n"
+    "           [--venue-recovery on] [--gateway-session ID] [--snapshot-page-size 1..32]\n"
+    "           [--selective-recovery on]\n"
     "           [--risk-max-quantity N] [--risk-min-price N] [--risk-max-price N]\n"
-    "           [--risk-max-notional N] [--risk-max-exposure N]\n"
+    "           [--risk-max-notional N] [--risk-max-exposure N] [--risk-max-desk-exposure N]\n"
     "  oms rpc IPv4:port COMMAND [ARGS...]\n";
 
 using Flags = std::map<std::string, std::string>;
@@ -60,7 +61,7 @@ std::optional<oms::RaftConfig> raft_options(Flags& flags, const oms::Endpoint& c
     oms::require(!same_endpoint(config.listen, client) && !same_endpoint(config.listen, exchange),
                  "BAD_RAFT_LISTEN");
     const auto peer_list = oms::split(peers, ',');
-    oms::require(peer_list.size() == 2, "RAFT_REQUIRES_THREE_NODES");
+    oms::require(peer_list.size() >= 2, "RAFT_REQUIRES_AT_LEAST_THREE_NODES");
     for (const auto& peer : peer_list) {
         const auto parts = oms::split(peer, '@');
         oms::require(parts.size() == 2, "EXPECTED_RAFT_PEER");
@@ -69,9 +70,8 @@ std::optional<oms::RaftConfig> raft_options(Flags& flags, const oms::Endpoint& c
         const auto endpoint = oms::Endpoint::parse(parts[1]);
         oms::require(!same_endpoint(endpoint, client) && !same_endpoint(endpoint, exchange) &&
                          !same_endpoint(endpoint, config.listen), "BAD_RAFT_PEER_ENDPOINT");
-        if (!config.peers.empty()) {
-            oms::require(parts[0] != config.peers.front().first &&
-                             !same_endpoint(endpoint, config.peers.front().second),
+        for (const auto& [other_id, other_endpoint] : config.peers) {
+            oms::require(parts[0] != other_id && !same_endpoint(endpoint, other_endpoint),
                          "DUPLICATE_RAFT_PEER");
         }
         config.peers.emplace_back(parts[0], endpoint);
@@ -85,12 +85,26 @@ oms::VenueConfig venue_options(Flags& flags, bool raft) {
     oms::require(recovery == "on" || recovery == "off", "BAD_VENUE_RECOVERY_OPTION");
     config.gateway_session = option(flags, "--gateway-session");
     config.recovery = recovery == "on" || !config.gateway_session.empty();
+    const auto selective = option(flags, "--selective-recovery", "off");
+    oms::require(selective == "on" || selective == "off", "BAD_SELECTIVE_RECOVERY_OPTION");
+    config.selective_recovery = selective == "on";
+    oms::require(!config.selective_recovery || (raft && !config.gateway_session.empty()),
+                 "SELECTIVE_RECOVERY_REQUIRES_FENCED_RAFT");
+    config.snapshot_page = oms::number(option(flags, "--snapshot-page-size", "1"));
+    oms::require(config.snapshot_page >= 1 &&
+                     config.snapshot_page <= oms::VenueConfig::max_snapshot_page,
+                 "BAD_SNAPSHOT_PAGE_SIZE");
     if (config.gateway_session.empty()) {
         return config;
     }
     oms::require(raft, "GATEWAY_REQUIRES_RAFT");
     oms::check_id(config.gateway_session);
     auto& limits = config.limits;
+    const auto desk_limit = option(flags, "--risk-max-desk-exposure");
+    if (!desk_limit.empty()) {
+        limits.desk_limit = oms::number(desk_limit);
+        oms::require(*limits.desk_limit > 0, "BAD_RISK_LIMIT");
+    }
     limits.max_quantity = oms::number(option(flags, "--risk-max-quantity", "1000"));
     limits.min_price = oms::number(option(flags, "--risk-min-price", "1"));
     limits.max_price = oms::number(option(flags, "--risk-max-price", "100000"));

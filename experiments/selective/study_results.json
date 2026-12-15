@@ -1,0 +1,3372 @@
+{
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "binary_sha256": "dd119b6ab3b4127b0741823254b4e55991dd9c78609deb3fdb07f4b59f88fa5a",
+  "seed": 42107,
+  "blocks": 10,
+  "working_per_symbol": 30,
+  "missed_reports": 48,
+  "continuing_reports": 16,
+  "first_admission_deadline_ms": 250,
+  "trials": [
+    {
+      "block": 1,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 75.37,
+        "NQ": 18.647
+      },
+      "first_request_wait_ms": {
+        "ES": 70.37,
+        "NQ": 18.647
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 76.193,
+        "NQ": 20.157
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 821.576,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 1,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 26.853,
+        "NQ": 48.09
+      },
+      "first_request_wait_ms": {
+        "ES": 26.853,
+        "NQ": 43.09
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 27.683,
+        "NQ": 48.955
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 104.842,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 1,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 87.658,
+        "NQ": 84.944
+      },
+      "first_request_wait_ms": {
+        "ES": 82.658,
+        "NQ": 84.944
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 88.015,
+        "NQ": 85.303
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 98.928,
+      "venue_requests_until_full_ready": 158,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 1,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 82.122,
+        "NQ": 84.568
+      },
+      "first_request_wait_ms": {
+        "ES": 82.122,
+        "NQ": 79.568
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 82.47,
+        "NQ": 84.877
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 94.721,
+      "venue_requests_until_full_ready": 157,
+      "ongoing_fills_before_full_ready": 11,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 1,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 126.635,
+        "NQ": 128.602
+      },
+      "first_request_wait_ms": {
+        "ES": 126.635,
+        "NQ": 123.602
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 126.986,
+        "NQ": 128.95
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 138.655,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 1,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 764.437,
+        "NQ": 788.64
+      },
+      "first_request_wait_ms": {
+        "ES": 764.437,
+        "NQ": 783.64
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 765.952,
+        "NQ": 790.079
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 904.098,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 1,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 48.565,
+        "NQ": 43.312
+      },
+      "first_request_wait_ms": {
+        "ES": 43.565,
+        "NQ": 43.312
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 49.261,
+        "NQ": 44.052
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 105.076,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 1,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 63.525,
+        "NQ": 35.033
+      },
+      "first_request_wait_ms": {
+        "ES": 58.525,
+        "NQ": 35.033
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 64.064,
+        "NQ": 35.97
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 865.034,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 1,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 688.765,
+        "NQ": 665.429
+      },
+      "first_request_wait_ms": {
+        "ES": 683.765,
+        "NQ": 665.429
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 690.133,
+        "NQ": 666.752
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 809.552,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 1,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 884.878,
+        "NQ": 860.463
+      },
+      "first_request_wait_ms": {
+        "ES": 879.878,
+        "NQ": 860.463
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 886.962,
+        "NQ": 863.755
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 996.865,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 1,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 23.325,
+        "NQ": 84.809
+      },
+      "first_request_wait_ms": {
+        "ES": 23.325,
+        "NQ": 79.809
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 24.595,
+        "NQ": 85.776
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 914.961,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 1,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 41.906,
+        "NQ": 47.13
+      },
+      "first_request_wait_ms": {
+        "ES": 41.906,
+        "NQ": 42.13
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 42.849,
+        "NQ": 47.844
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 103.502,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 849.481,
+        "NQ": 827.646
+      },
+      "first_request_wait_ms": {
+        "ES": 844.481,
+        "NQ": 827.646
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 850.767,
+        "NQ": 829.185
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 968.444,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 90.791,
+        "NQ": 46.48
+      },
+      "first_request_wait_ms": {
+        "ES": 85.791,
+        "NQ": 46.48
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 91.963,
+        "NQ": 47.715
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 941.334,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 70.91,
+        "NQ": 15.414
+      },
+      "first_request_wait_ms": {
+        "ES": 65.91,
+        "NQ": 15.414
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 71.86,
+        "NQ": 16.466
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 928.373,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 82.301,
+        "NQ": 80.307
+      },
+      "first_request_wait_ms": {
+        "ES": 77.301,
+        "NQ": 80.307
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 82.661,
+        "NQ": 80.669
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 93.449,
+      "venue_requests_until_full_ready": 157,
+      "ongoing_fills_before_full_ready": 11,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 48.775,
+        "NQ": 55.958
+      },
+      "first_request_wait_ms": {
+        "ES": 48.775,
+        "NQ": 50.958
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 49.794,
+        "NQ": 56.934
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 128.007,
+      "venue_requests_until_full_ready": 173,
+      "ongoing_fills_before_full_ready": 15,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 720.398,
+        "NQ": 744.362
+      },
+      "first_request_wait_ms": {
+        "ES": 720.398,
+        "NQ": 739.362
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 721.677,
+        "NQ": 745.534
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 871.159,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 24.173,
+        "NQ": 82.865
+      },
+      "first_request_wait_ms": {
+        "ES": 24.173,
+        "NQ": 77.865
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 25.414,
+        "NQ": 83.729
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 909.451,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 29.124,
+        "NQ": 26.534
+      },
+      "first_request_wait_ms": {
+        "ES": 24.124,
+        "NQ": 26.534
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 29.54,
+        "NQ": 26.969
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 103.65,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 46.777,
+        "NQ": 26.747
+      },
+      "first_request_wait_ms": {
+        "ES": 41.777,
+        "NQ": 26.747
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 47.383,
+        "NQ": 27.625
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 106.146,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 13,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 104.36,
+        "NQ": 106.363
+      },
+      "first_request_wait_ms": {
+        "ES": 104.36,
+        "NQ": 101.363
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 104.687,
+        "NQ": 106.701
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 117.193,
+      "venue_requests_until_full_ready": 163,
+      "ongoing_fills_before_full_ready": 14,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 144.93,
+        "NQ": 142.834
+      },
+      "first_request_wait_ms": {
+        "ES": 139.93,
+        "NQ": 142.834
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 145.404,
+        "NQ": 143.183
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 154.974,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 2,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 870.433,
+        "NQ": 852.381
+      },
+      "first_request_wait_ms": {
+        "ES": 865.433,
+        "NQ": 852.381
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 871.284,
+        "NQ": 853.154
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 965.382,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 772.749,
+        "NQ": 797.708
+      },
+      "first_request_wait_ms": {
+        "ES": 772.749,
+        "NQ": 792.708
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 773.905,
+        "NQ": 798.938
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 918.264,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 94.993,
+        "NQ": 97.298
+      },
+      "first_request_wait_ms": {
+        "ES": 94.993,
+        "NQ": 92.298
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 95.331,
+        "NQ": 97.652
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 108.208,
+      "venue_requests_until_full_ready": 161,
+      "ongoing_fills_before_full_ready": 13,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 62.79,
+        "NQ": 47.773
+      },
+      "first_request_wait_ms": {
+        "ES": 57.79,
+        "NQ": 47.773
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 63.434,
+        "NQ": 48.656
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 809.929,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 62.482,
+        "NQ": 64.488
+      },
+      "first_request_wait_ms": {
+        "ES": 62.482,
+        "NQ": 59.488
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 62.834,
+        "NQ": 64.83
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 75.675,
+      "venue_requests_until_full_ready": 153,
+      "ongoing_fills_before_full_ready": 9,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 767.807,
+        "NQ": 743.638
+      },
+      "first_request_wait_ms": {
+        "ES": 762.807,
+        "NQ": 743.638
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 769.796,
+        "NQ": 744.9
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 887.734,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 771.641,
+        "NQ": 793.744
+      },
+      "first_request_wait_ms": {
+        "ES": 771.641,
+        "NQ": 788.744
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 772.87,
+        "NQ": 796.657
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 905.781,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 63.595,
+        "NQ": 81.339
+      },
+      "first_request_wait_ms": {
+        "ES": 63.595,
+        "NQ": 76.339
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 64.688,
+        "NQ": 82.501
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 980.362,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 5.991,
+        "NQ": 48.489
+      },
+      "first_request_wait_ms": {
+        "ES": 5.991,
+        "NQ": 43.489
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 7.323,
+        "NQ": 49.285
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 107.362,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 13,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 49.757,
+        "NQ": 26.558
+      },
+      "first_request_wait_ms": {
+        "ES": 44.757,
+        "NQ": 26.558
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 50.791,
+        "NQ": 27.446
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 113.833,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 14,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 41.899,
+        "NQ": 74.991
+      },
+      "first_request_wait_ms": {
+        "ES": 41.899,
+        "NQ": 69.991
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 42.894,
+        "NQ": 75.811
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 911.808,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 55.794,
+        "NQ": 65.315
+      },
+      "first_request_wait_ms": {
+        "ES": 55.794,
+        "NQ": 60.315
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 56.867,
+        "NQ": 66.934
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 167.087,
+      "venue_requests_until_full_ready": 174,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 3,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 98.507,
+        "NQ": 96.377
+      },
+      "first_request_wait_ms": {
+        "ES": 93.507,
+        "NQ": 96.377
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 98.86,
+        "NQ": 96.736
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 109.289,
+      "venue_requests_until_full_ready": 161,
+      "ongoing_fills_before_full_ready": 13,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 793.88,
+        "NQ": 814.886
+      },
+      "first_request_wait_ms": {
+        "ES": 793.88,
+        "NQ": 809.886
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 795.269,
+        "NQ": 816.207
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 921.526,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 56.286,
+        "NQ": 90.859
+      },
+      "first_request_wait_ms": {
+        "ES": 56.286,
+        "NQ": 85.859
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 57.311,
+        "NQ": 91.627
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 920.704,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 43.181,
+        "NQ": 46.638
+      },
+      "first_request_wait_ms": {
+        "ES": 43.181,
+        "NQ": 41.638
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 43.734,
+        "NQ": 47.159
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 100.517,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 651.81,
+        "NQ": 676.06
+      },
+      "first_request_wait_ms": {
+        "ES": 651.81,
+        "NQ": 671.06
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 653.157,
+        "NQ": 677.606
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 787.665,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 116.975,
+        "NQ": 119.528
+      },
+      "first_request_wait_ms": {
+        "ES": 116.975,
+        "NQ": 114.528
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 117.326,
+        "NQ": 119.884
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 130.526,
+      "venue_requests_until_full_ready": 166,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 737.963,
+        "NQ": 762.464
+      },
+      "first_request_wait_ms": {
+        "ES": 737.963,
+        "NQ": 757.464
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 739.683,
+        "NQ": 763.722
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 878.411,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 9.615,
+        "NQ": 46.897
+      },
+      "first_request_wait_ms": {
+        "ES": 9.615,
+        "NQ": 41.897
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 10.818,
+        "NQ": 47.556
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 100.865,
+      "venue_requests_until_full_ready": 167,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 26.853,
+        "NQ": 87.413
+      },
+      "first_request_wait_ms": {
+        "ES": 26.853,
+        "NQ": 82.413
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 28.257,
+        "NQ": 88.159
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 917.036,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 69.705,
+        "NQ": 86.352
+      },
+      "first_request_wait_ms": {
+        "ES": 69.705,
+        "NQ": 81.352
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 70.7,
+        "NQ": 87.065
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 924.265,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 89.485,
+        "NQ": 92.022
+      },
+      "first_request_wait_ms": {
+        "ES": 89.485,
+        "NQ": 87.022
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 89.869,
+        "NQ": 92.357
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 102.674,
+      "venue_requests_until_full_ready": 159,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 88.4,
+        "NQ": 90.452
+      },
+      "first_request_wait_ms": {
+        "ES": 88.4,
+        "NQ": 85.452
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 88.709,
+        "NQ": 90.793
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 101.143,
+      "venue_requests_until_full_ready": 159,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 4,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 21.893,
+        "NQ": 40.257
+      },
+      "first_request_wait_ms": {
+        "ES": 21.893,
+        "NQ": 35.257
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 22.601,
+        "NQ": 40.879
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 93.889,
+      "venue_requests_until_full_ready": 167,
+      "ongoing_fills_before_full_ready": 11,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 88.33,
+        "NQ": 90.419
+      },
+      "first_request_wait_ms": {
+        "ES": 88.33,
+        "NQ": 85.419
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 88.676,
+        "NQ": 90.793
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 107.662,
+      "venue_requests_until_full_ready": 160,
+      "ongoing_fills_before_full_ready": 13,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 933.142,
+        "NQ": 909.526
+      },
+      "first_request_wait_ms": {
+        "ES": 928.142,
+        "NQ": 909.526
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 934.049,
+        "NQ": 910.848
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 1063.687,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 63.092,
+        "NQ": 79.206
+      },
+      "first_request_wait_ms": {
+        "ES": 63.092,
+        "NQ": 74.206
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 63.964,
+        "NQ": 80.115
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 965.763,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 748.929,
+        "NQ": 728.705
+      },
+      "first_request_wait_ms": {
+        "ES": 743.929,
+        "NQ": 728.705
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 750.048,
+        "NQ": 729.686
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 846.323,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 53.534,
+        "NQ": 7.017
+      },
+      "first_request_wait_ms": {
+        "ES": 48.534,
+        "NQ": 7.017
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 54.348,
+        "NQ": 8.212
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 118.165,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 14,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 72.201,
+        "NQ": 74.821
+      },
+      "first_request_wait_ms": {
+        "ES": 72.201,
+        "NQ": 69.821
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 72.639,
+        "NQ": 75.178
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 85.105,
+      "venue_requests_until_full_ready": 155,
+      "ongoing_fills_before_full_ready": 10,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 61.383,
+        "NQ": 35.799
+      },
+      "first_request_wait_ms": {
+        "ES": 56.383,
+        "NQ": 35.799
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 62.019,
+        "NQ": 36.469
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 892.518,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 27.054,
+        "NQ": 51.58
+      },
+      "first_request_wait_ms": {
+        "ES": 27.054,
+        "NQ": 46.58
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 27.967,
+        "NQ": 52.545
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 123.781,
+      "venue_requests_until_full_ready": 172,
+      "ongoing_fills_before_full_ready": 15,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 6.316,
+        "NQ": 49.324
+      },
+      "first_request_wait_ms": {
+        "ES": 6.316,
+        "NQ": 44.324
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 7.286,
+        "NQ": 50.438
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 124.801,
+      "venue_requests_until_full_ready": 172,
+      "ongoing_fills_before_full_ready": 15,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 73.354,
+        "NQ": 57.307
+      },
+      "first_request_wait_ms": {
+        "ES": 68.354,
+        "NQ": 57.307
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 74.15,
+        "NQ": 58.127
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 901.403,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 972.256,
+        "NQ": 999.273
+      },
+      "first_request_wait_ms": {
+        "ES": 972.256,
+        "NQ": 994.273
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 975.743,
+        "NQ": 1000.591
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 1123.287,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 5,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 79.709,
+        "NQ": 77.605
+      },
+      "first_request_wait_ms": {
+        "ES": 74.709,
+        "NQ": 77.605
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 80.065,
+        "NQ": 77.952
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 90.495,
+      "venue_requests_until_full_ready": 157,
+      "ongoing_fills_before_full_ready": 11,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 118.259,
+        "NQ": 121.898
+      },
+      "first_request_wait_ms": {
+        "ES": 118.259,
+        "NQ": 116.898
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 118.663,
+        "NQ": 122.338
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 133.511,
+      "venue_requests_until_full_ready": 165,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 92.651,
+        "NQ": 90.143
+      },
+      "first_request_wait_ms": {
+        "ES": 87.651,
+        "NQ": 90.143
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 92.994,
+        "NQ": 90.484
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 102.875,
+      "venue_requests_until_full_ready": 160,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 90.305,
+        "NQ": 51.752
+      },
+      "first_request_wait_ms": {
+        "ES": 85.305,
+        "NQ": 51.752
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 91.043,
+        "NQ": 52.592
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 154.459,
+      "venue_requests_until_full_ready": 172,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 720.295,
+        "NQ": 737.724
+      },
+      "first_request_wait_ms": {
+        "ES": 720.295,
+        "NQ": 732.724
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 721.024,
+        "NQ": 738.539
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 822.531,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 88.901,
+        "NQ": 38.952
+      },
+      "first_request_wait_ms": {
+        "ES": 83.901,
+        "NQ": 38.952
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 89.579,
+        "NQ": 40.253
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 842.742,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 92.565,
+        "NQ": 89.979
+      },
+      "first_request_wait_ms": {
+        "ES": 87.565,
+        "NQ": 89.979
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 92.925,
+        "NQ": 90.332
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 103.362,
+      "venue_requests_until_full_ready": 160,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 837.066,
+        "NQ": 816.194
+      },
+      "first_request_wait_ms": {
+        "ES": 832.066,
+        "NQ": 816.194
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 838.381,
+        "NQ": 817.363
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 984.694,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 20.906,
+        "NQ": 32.448
+      },
+      "first_request_wait_ms": {
+        "ES": 20.906,
+        "NQ": 27.448
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 21.425,
+        "NQ": 32.848
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 89.236,
+      "venue_requests_until_full_ready": 167,
+      "ongoing_fills_before_full_ready": 10,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 39.115,
+        "NQ": 68.261
+      },
+      "first_request_wait_ms": {
+        "ES": 39.115,
+        "NQ": 63.261
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 39.928,
+        "NQ": 69.031
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 885.449,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 85.451,
+        "NQ": 67.004
+      },
+      "first_request_wait_ms": {
+        "ES": 80.451,
+        "NQ": 67.004
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 86.491,
+        "NQ": 68.039
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 962.847,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 49.012,
+        "NQ": 6.324
+      },
+      "first_request_wait_ms": {
+        "ES": 44.012,
+        "NQ": 6.324
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 49.945,
+        "NQ": 7.607
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 110.578,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 13,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 6,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 841.646,
+        "NQ": 824.852
+      },
+      "first_request_wait_ms": {
+        "ES": 836.646,
+        "NQ": 824.852
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 842.587,
+        "NQ": 825.339
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 954.669,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 47.699,
+        "NQ": 62.714
+      },
+      "first_request_wait_ms": {
+        "ES": 47.699,
+        "NQ": 57.714
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 48.376,
+        "NQ": 63.39
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 885.204,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 83.296,
+        "NQ": 65.004
+      },
+      "first_request_wait_ms": {
+        "ES": 78.296,
+        "NQ": 65.004
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 84.316,
+        "NQ": 66.181
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 895.185,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 42.809,
+        "NQ": 77.618
+      },
+      "first_request_wait_ms": {
+        "ES": 42.809,
+        "NQ": 72.618
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 43.796,
+        "NQ": 78.566
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 895.069,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 835.312,
+        "NQ": 812.132
+      },
+      "first_request_wait_ms": {
+        "ES": 830.312,
+        "NQ": 812.132
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 836.534,
+        "NQ": 813.72
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 957.744,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 92.994,
+        "NQ": 90.222
+      },
+      "first_request_wait_ms": {
+        "ES": 87.994,
+        "NQ": 90.222
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 93.361,
+        "NQ": 90.562
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 103.239,
+      "venue_requests_until_full_ready": 160,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 789.177,
+        "NQ": 810.275
+      },
+      "first_request_wait_ms": {
+        "ES": 789.177,
+        "NQ": 805.275
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 790.355,
+        "NQ": 811.337
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 909.388,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 110.809,
+        "NQ": 108.29
+      },
+      "first_request_wait_ms": {
+        "ES": 105.809,
+        "NQ": 108.29
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 111.16,
+        "NQ": 108.645
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 120.888,
+      "venue_requests_until_full_ready": 164,
+      "ongoing_fills_before_full_ready": 14,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 49.49,
+        "NQ": 6.06
+      },
+      "first_request_wait_ms": {
+        "ES": 44.49,
+        "NQ": 6.06
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 50.592,
+        "NQ": 7.047
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 117.788,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 14,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 84.389,
+        "NQ": 81.856
+      },
+      "first_request_wait_ms": {
+        "ES": 79.389,
+        "NQ": 81.856
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 84.725,
+        "NQ": 82.201
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 94.71,
+      "venue_requests_until_full_ready": 157,
+      "ongoing_fills_before_full_ready": 11,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 50.642,
+        "NQ": 25.824
+      },
+      "first_request_wait_ms": {
+        "ES": 45.642,
+        "NQ": 25.824
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 51.597,
+        "NQ": 26.952
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 105.564,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 825.704,
+        "NQ": 851.975
+      },
+      "first_request_wait_ms": {
+        "ES": 825.704,
+        "NQ": 846.975
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 828.116,
+        "NQ": 853.272
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 955.562,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 7,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 53.799,
+        "NQ": 47.231
+      },
+      "first_request_wait_ms": {
+        "ES": 48.799,
+        "NQ": 47.231
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 54.731,
+        "NQ": 48.004
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 113.046,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 13,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 680.92,
+        "NQ": 660.371
+      },
+      "first_request_wait_ms": {
+        "ES": 675.92,
+        "NQ": 660.371
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 681.92,
+        "NQ": 661.402
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 798.883,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 95.384,
+        "NQ": 92.455
+      },
+      "first_request_wait_ms": {
+        "ES": 90.384,
+        "NQ": 92.455
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 95.751,
+        "NQ": 92.82
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 105.89,
+      "venue_requests_until_full_ready": 160,
+      "ongoing_fills_before_full_ready": 13,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 115.849,
+        "NQ": 118.357
+      },
+      "first_request_wait_ms": {
+        "ES": 115.849,
+        "NQ": 113.357
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 116.207,
+        "NQ": 118.718
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 129.628,
+      "venue_requests_until_full_ready": 166,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 77.98,
+        "NQ": 43.364
+      },
+      "first_request_wait_ms": {
+        "ES": 72.98,
+        "NQ": 43.364
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 78.925,
+        "NQ": 44.273
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 849.413,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 79.689,
+        "NQ": 18.369
+      },
+      "first_request_wait_ms": {
+        "ES": 74.689,
+        "NQ": 18.369
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 80.799,
+        "NQ": 20.099
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 956.87,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 51.769,
+        "NQ": 27.741
+      },
+      "first_request_wait_ms": {
+        "ES": 46.769,
+        "NQ": 27.741
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 52.603,
+        "NQ": 28.702
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 111.281,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 13,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 827.015,
+        "NQ": 801.994
+      },
+      "first_request_wait_ms": {
+        "ES": 822.015,
+        "NQ": 801.994
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 828.295,
+        "NQ": 803.183
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 946.37,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 50.76,
+        "NQ": 6.077
+      },
+      "first_request_wait_ms": {
+        "ES": 45.76,
+        "NQ": 6.077
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 51.64,
+        "NQ": 7.379
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 120.12,
+      "venue_requests_until_full_ready": 172,
+      "ongoing_fills_before_full_ready": 14,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 8.517,
+        "NQ": 53.965
+      },
+      "first_request_wait_ms": {
+        "ES": 8.517,
+        "NQ": 48.965
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 9.932,
+        "NQ": 54.906
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 130.748,
+      "venue_requests_until_full_ready": 172,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 829.114,
+        "NQ": 851.127
+      },
+      "first_request_wait_ms": {
+        "ES": 829.114,
+        "NQ": 846.127
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 830.764,
+        "NQ": 852.365
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 956.519,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 26.596,
+        "NQ": 86.902
+      },
+      "first_request_wait_ms": {
+        "ES": 26.596,
+        "NQ": 81.902
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 27.837,
+        "NQ": 87.996
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 935.49,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 8,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 110.773,
+        "NQ": 108.264
+      },
+      "first_request_wait_ms": {
+        "ES": 105.773,
+        "NQ": 108.264
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 111.112,
+        "NQ": 108.618
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 121.014,
+      "venue_requests_until_full_ready": 164,
+      "ongoing_fills_before_full_ready": 14,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 93.563,
+        "NQ": 90.997
+      },
+      "first_request_wait_ms": {
+        "ES": 88.563,
+        "NQ": 90.997
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 93.907,
+        "NQ": 91.325
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 103.512,
+      "venue_requests_until_full_ready": 160,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 842.986,
+        "NQ": 819.597
+      },
+      "first_request_wait_ms": {
+        "ES": 837.986,
+        "NQ": 819.597
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 844.668,
+        "NQ": 821.348
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 954.33,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 726.213,
+        "NQ": 747.979
+      },
+      "first_request_wait_ms": {
+        "ES": 726.213,
+        "NQ": 742.979
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 727.575,
+        "NQ": 749.394
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 874.663,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 14.711,
+        "NQ": 66.841
+      },
+      "first_request_wait_ms": {
+        "ES": 14.711,
+        "NQ": 61.84
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 15.653,
+        "NQ": 67.792
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 830.997,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 645.053,
+        "NQ": 662.764
+      },
+      "first_request_wait_ms": {
+        "ES": 645.053,
+        "NQ": 657.764
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 645.809,
+        "NQ": 663.528
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 750.666,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 31.341,
+        "NQ": 3.783
+      },
+      "first_request_wait_ms": {
+        "ES": 26.341,
+        "NQ": 3.783
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 31.679,
+        "NQ": 4.428
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 89.368,
+      "venue_requests_until_full_ready": 166,
+      "ongoing_fills_before_full_ready": 10,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 81.691,
+        "NQ": 45.345
+      },
+      "first_request_wait_ms": {
+        "ES": 76.691,
+        "NQ": 45.345
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 82.937,
+        "NQ": 46.39
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 924.552,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 109.599,
+        "NQ": 107.044
+      },
+      "first_request_wait_ms": {
+        "ES": 104.599,
+        "NQ": 107.044
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 109.925,
+        "NQ": 107.397
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 119.624,
+      "venue_requests_until_full_ready": 164,
+      "ongoing_fills_before_full_ready": 14,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 54.875,
+        "NQ": 29.741
+      },
+      "first_request_wait_ms": {
+        "ES": 49.875,
+        "NQ": 29.741
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 55.839,
+        "NQ": 30.698
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 136.702,
+      "venue_requests_until_full_ready": 174,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 93.21,
+        "NQ": 90.285
+      },
+      "first_request_wait_ms": {
+        "ES": 88.21,
+        "NQ": 90.285
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 93.554,
+        "NQ": 90.794
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 103.539,
+      "venue_requests_until_full_ready": 160,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 40.14,
+        "NQ": 35.775
+      },
+      "first_request_wait_ms": {
+        "ES": 35.14,
+        "NQ": 35.775
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 40.746,
+        "NQ": 36.408
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 115.967,
+      "venue_requests_until_full_ready": 172,
+      "ongoing_fills_before_full_ready": 14,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 9,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 80.107,
+        "NQ": 99.273
+      },
+      "first_request_wait_ms": {
+        "ES": 80.107,
+        "NQ": 94.273
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 81.198,
+        "NQ": 100.174
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 943.702,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 828.092,
+        "NQ": 805.903
+      },
+      "first_request_wait_ms": {
+        "ES": 823.092,
+        "NQ": 805.903
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 829.711,
+        "NQ": 807.303
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 951.788,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 113.496,
+        "NQ": 117.323
+      },
+      "first_request_wait_ms": {
+        "ES": 113.496,
+        "NQ": 112.323
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 113.892,
+        "NQ": 117.664
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 127.808,
+      "venue_requests_until_full_ready": 163,
+      "ongoing_fills_before_full_ready": 15,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "NQ only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 4.624,
+        "NQ": 36.67
+      },
+      "first_request_wait_ms": {
+        "ES": 4.624,
+        "NQ": 31.67
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 5.425,
+        "NQ": 37.126
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 96.089,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 11,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 105.255,
+        "NQ": 107.778
+      },
+      "first_request_wait_ms": {
+        "ES": 105.255,
+        "NQ": 102.778
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 105.602,
+        "NQ": 108.122
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 117.91,
+      "venue_requests_until_full_ready": 163,
+      "ongoing_fills_before_full_ready": 14,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "Split",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 24.391,
+        "NQ": 45.522
+      },
+      "first_request_wait_ms": {
+        "ES": 24.391,
+        "NQ": 40.522
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 25.333,
+        "NQ": 46.058
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 97.886,
+      "venue_requests_until_full_ready": 167,
+      "ongoing_fills_before_full_ready": 12,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "ES only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 55.207,
+        "NQ": 13.096
+      },
+      "first_request_wait_ms": {
+        "ES": 50.207,
+        "NQ": 13.096
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 55.778,
+        "NQ": 13.816
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 880.047,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 111.636,
+        "NQ": 113.56
+      },
+      "first_request_wait_ms": {
+        "ES": 111.636,
+        "NQ": 108.56
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 111.972,
+        "NQ": 113.929
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 125.03,
+      "venue_requests_until_full_ready": 165,
+      "ongoing_fills_before_full_ready": 15,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 875.242,
+        "NQ": 853.122
+      },
+      "first_request_wait_ms": {
+        "ES": 870.242,
+        "NQ": 853.122
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 877.172,
+        "NQ": 854.401
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 985.208,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "ES only",
+      "latency_ms": 0,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 47.838,
+        "NQ": 54.401
+      },
+      "first_request_wait_ms": {
+        "ES": 47.838,
+        "NQ": 49.401
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 48.742,
+        "NQ": 55.321
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 139.449,
+      "venue_requests_until_full_ready": 176,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Global",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 843.388,
+        "NQ": 865.498
+      },
+      "first_request_wait_ms": {
+        "ES": 843.388,
+        "NQ": 860.498
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 844.401,
+        "NQ": 866.537
+      },
+      "waited_past_deadline": {
+        "ES": true,
+        "NQ": true
+      },
+      "election_to_full_ready_ms": 1005.087,
+      "venue_requests_until_full_ready": 170,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "Split",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "ES",
+      "election_to_first_admission_ms": {
+        "ES": 44.766,
+        "NQ": 79.297
+      },
+      "first_request_wait_ms": {
+        "ES": 44.766,
+        "NQ": 74.297
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 45.657,
+        "NQ": 80.167
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 986.8,
+      "venue_requests_until_full_ready": 168,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    },
+    {
+      "block": 10,
+      "locality": "NQ only",
+      "latency_ms": 2.5,
+      "mode": "Selective",
+      "first_requested": "NQ",
+      "election_to_first_admission_ms": {
+        "ES": 85.47,
+        "NQ": 67.018
+      },
+      "first_request_wait_ms": {
+        "ES": 80.47,
+        "NQ": 67.018
+      },
+      "election_to_first_client_reply_ms": {
+        "ES": 86.342,
+        "NQ": 67.953
+      },
+      "waited_past_deadline": {
+        "ES": false,
+        "NQ": false
+      },
+      "election_to_full_ready_ms": 974.82,
+      "venue_requests_until_full_ready": 169,
+      "ongoing_fills_before_full_ready": 16,
+      "orders_checked": 66,
+      "admissions_audited": 66
+    }
+  ]
+}
